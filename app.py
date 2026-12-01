@@ -27,8 +27,8 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-    .stButton button[data-testid="baseButton-primary"]:enabled,
-    .stDownloadButton button[data-testid="baseButton-primary"]:enabled {
+    .stButton button:is([data-testid="baseButton-primary"], [data-testid="stBaseButton-primary"]):enabled,
+    .stDownloadButton button:is([data-testid="baseButton-primary"], [data-testid="stBaseButton-primary"]):enabled {
         background-color: #D32F2F;
         border-color: #D32F2F;
         color: #FFFFFF;
