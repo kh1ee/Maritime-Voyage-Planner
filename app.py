@@ -34,25 +34,25 @@ st.markdown(
         color: #FFFFFF;
     }
 
-    [data-testid="stHorizontalBlock"]:has(.st-key_calculate_port):has(.st-key_compare_port) {
+    [data-testid="stHorizontalBlock"]:has(:is(.st-key_calculate_port, .st-key-calculate_port)):has(:is(.st-key_compare_port, .st-key-compare_port)) {
         justify-content: flex-start;
         gap: 0.75rem;
         flex-wrap: wrap;
     }
 
-    [data-testid="stHorizontalBlock"]:has(.st-key_calculate_port):has(.st-key_compare_port)
+    [data-testid="stHorizontalBlock"]:has(:is(.st-key_calculate_port, .st-key-calculate_port)):has(:is(.st-key_compare_port, .st-key-compare_port))
     > [data-testid="stColumn"] {
         flex: 0 0 auto;
         width: auto;
         min-width: 0;
     }
 
-    :is(.st-key_calculate_port, .st-key_compare_port) button {
+    :is(.st-key_calculate_port, .st-key-calculate_port, .st-key_compare_port, .st-key-compare_port) button {
         min-height: 3rem;
         padding: 0.625rem 1.125rem;
     }
 
-    :is(.st-key_calculate_port, .st-key_compare_port) button p {
+    :is(.st-key_calculate_port, .st-key-calculate_port, .st-key_compare_port, .st-key-compare_port) button p {
         font-size: 1rem;
         font-weight: 600;
     }
