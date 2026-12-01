@@ -34,14 +34,15 @@ st.markdown(
         color: #FFFFFF;
     }
 
-    [data-testid="stHorizontalBlock"]:has(:is(.st-key_calculate_port, .st-key-calculate_port)):has(:is(.st-key_compare_port, .st-key-compare_port)) {
+    [data-testid="stHorizontalBlock"]:has(:is(.st-key_calculate_port, .st-key-calculate_port)):has(:is(.st-key_compare_port, .st-key-compare_port)),
+    [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"] .stDownloadButton) {
         justify-content: flex-start;
         gap: 0.75rem;
         flex-wrap: wrap;
     }
 
-    [data-testid="stHorizontalBlock"]:has(:is(.st-key_calculate_port, .st-key-calculate_port)):has(:is(.st-key_compare_port, .st-key-compare_port))
-    > [data-testid="stColumn"] {
+    [data-testid="stHorizontalBlock"]:has(:is(.st-key_calculate_port, .st-key-calculate_port)):has(:is(.st-key_compare_port, .st-key-compare_port)) > [data-testid="stColumn"],
+    [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"] .stDownloadButton) > [data-testid="stColumn"] {
         flex: 0 0 auto;
         width: auto;
         min-width: 0;
