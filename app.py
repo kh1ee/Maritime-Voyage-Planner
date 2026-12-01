@@ -57,12 +57,30 @@ st.markdown(
         font-size: 1rem;
         font-weight: 600;
     }
+
+    .voyage-title {
+        background: linear-gradient(115deg, #102a43 0%, #164962 60%, #17646e 100%);
+        border: 1px solid #3c7186;
+        border-radius: 0.75rem;
+        padding: clamp(1rem, 3vw, 2rem);
+    }
+
+    .voyage-title h1 {
+        color: #ffffff;
+        font-size: clamp(1.625rem, 4vw, 2.625rem);
+        line-height: 1.15;
+        margin: 0;
+        padding: 0;
+    }
     </style>
     """,
     unsafe_allow_html=True,
 )
 
-st.title("🚢 Maritime Voyage Planner")
+st.markdown(
+    '<div class="voyage-title"><h1 id="maritime-voyage-planner">🚢 Maritime Voyage Planner</h1></div>',
+    unsafe_allow_html=True,
+)
 
 
 # ============================================================
