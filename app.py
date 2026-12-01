@@ -716,7 +716,12 @@ with tab1:
         index=min(1, len(port_names) - 1)
     )
 
-    if persisted_action("calculate_port", (origin_name, destination_name, float(speed), tuple(restrictions)), st.button("Calculate Route", key="calculate_port", type="primary")):
+    calculate_column, compare_column = st.columns(2)
+    calculate_clicked = calculate_column.button("Calculate Route", key="calculate_port", type="primary")
+    compare_clicked = compare_column.button("Compare Routes", key="compare_port", type="primary")
+    route_inputs = (origin_name, destination_name, float(speed), tuple(restrictions))
+
+    if persisted_action("calculate_port", route_inputs, calculate_clicked):
 
         try:
 
@@ -793,7 +798,7 @@ with tab1:
     # PORT-TO-PORT ROUTE COMPARISON
     # --------------------------------------------------------
 
-    if persisted_action("compare_port", (origin_name, destination_name, float(speed), tuple(restrictions)), st.button("Compare Routes", key="compare_port", type="primary")):
+    if persisted_action("compare_port", route_inputs, compare_clicked):
 
         try:
 
