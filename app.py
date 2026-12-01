@@ -23,6 +23,21 @@ st.set_page_config(
     layout="wide"
 )
 
+# Scope the red treatment to primary action and download buttons.
+st.markdown(
+    """
+    <style>
+    .stButton button[data-testid="baseButton-primary"]:enabled,
+    .stDownloadButton button[data-testid="baseButton-primary"]:enabled {
+        background-color: #D32F2F;
+        border-color: #D32F2F;
+        color: #FFFFFF;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
 st.title("🚢 Maritime Voyage Planner")
 
 
@@ -445,7 +460,8 @@ def export_voyage_results(voyage_type, voyage_mode, rows, itinerary=None,
             data=csv_data,
             file_name=f"{voyage_type.lower().replace('-', '_')}_{voyage_mode.lower()}.csv",
             mime="text/csv",
-            key=f"export_{voyage_type}_{voyage_mode}_csv"
+            key=f"export_{voyage_type}_{voyage_mode}_csv",
+            type="primary"
         )
 
     with col2:
@@ -454,7 +470,8 @@ def export_voyage_results(voyage_type, voyage_mode, rows, itinerary=None,
             data=json_data,
             file_name=f"{voyage_type.lower().replace('-', '_')}_{voyage_mode.lower()}.json",
             mime="application/json",
-            key=f"export_{voyage_type}_{voyage_mode}_json"
+            key=f"export_{voyage_type}_{voyage_mode}_json",
+            type="primary"
         )
 
 
@@ -699,7 +716,7 @@ with tab1:
         index=min(1, len(port_names) - 1)
     )
 
-    if persisted_action("calculate_port", (origin_name, destination_name, float(speed), tuple(restrictions)), st.button("Calculate Route", key="calculate_port")):
+    if persisted_action("calculate_port", (origin_name, destination_name, float(speed), tuple(restrictions)), st.button("Calculate Route", key="calculate_port", type="primary")):
 
         try:
 
@@ -776,7 +793,7 @@ with tab1:
     # PORT-TO-PORT ROUTE COMPARISON
     # --------------------------------------------------------
 
-    if persisted_action("compare_port", (origin_name, destination_name, float(speed), tuple(restrictions)), st.button("Compare Routes", key="compare_port")):
+    if persisted_action("compare_port", (origin_name, destination_name, float(speed), tuple(restrictions)), st.button("Compare Routes", key="compare_port", type="primary")):
 
         try:
 
@@ -935,7 +952,8 @@ with tab2:
     # Calculate multi-leg voyage
     if persisted_action("calculate_multi", (tuple(st.session_state.voyage_stops), float(speed), tuple(restrictions)), st.button(
         "Calculate Multi-Leg Voyage",
-        key="calculate_multi"
+        key="calculate_multi",
+        type="primary"
     )):
 
         if len(st.session_state.voyage_stops) < 2:
@@ -1092,7 +1110,7 @@ with tab2:
     # MULTI-LEG ROUTE COMPARISON
     # --------------------------------------------------------
 
-    if persisted_action("compare_multi", (tuple(st.session_state.voyage_stops), float(speed), tuple(restrictions)), st.button("Compare Multi-Leg Routes", key="compare_multi")):
+    if persisted_action("compare_multi", (tuple(st.session_state.voyage_stops), float(speed), tuple(restrictions)), st.button("Compare Multi-Leg Routes", key="compare_multi", type="primary")):
 
         if len(st.session_state.voyage_stops) < 2:
 
@@ -1265,7 +1283,8 @@ with tab3:
 
     if persisted_action("calculate_position", (float(latitude), float(longitude), position_destination_name, float(speed), tuple(restrictions)), st.button(
         "Calculate Position-to-Port Route",
-        key="calculate_position"
+        key="calculate_position",
+        type="primary"
     )):
 
         try:
@@ -1405,7 +1424,7 @@ with tab3:
     # POSITION-TO-PORT ROUTE COMPARISON
     # --------------------------------------------------------
 
-    if persisted_action("compare_position", (float(latitude), float(longitude), position_destination_name, float(speed), tuple(restrictions)), st.button("Compare Routes", key="compare_position")):
+    if persisted_action("compare_position", (float(latitude), float(longitude), position_destination_name, float(speed), tuple(restrictions)), st.button("Compare Routes", key="compare_position", type="primary")):
 
         try:
 
