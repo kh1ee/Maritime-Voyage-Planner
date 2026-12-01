@@ -619,11 +619,11 @@ def validate_itinerary(stops):
 
 # RESULTS PERSISTENCE — STEP 8B
 # Retain a successful result only while its inputs remain unchanged.
-def persisted_action(action_key, signature, clicked):
+def persisted_action(action_key, signature, clicked, *, toggle=False):
     state_key = f"persist_{action_key}"
     if clicked:
-        st.session_state.pop(state_key, None)
-        return True
+        previous_signature = st.session_state.pop(state_key, None)
+        return not toggle or previous_signature != signature
     if state_key in st.session_state:
         if st.session_state[state_key] == signature:
             return True
@@ -746,7 +746,7 @@ with tab1:
     route_inputs = (origin_name, destination_name, float(speed), tuple(restrictions))
 
     standard_export = None
-    if persisted_action("calculate_port", route_inputs, calculate_clicked):
+    if persisted_action("calculate_port", route_inputs, calculate_clicked, toggle=True):
 
         try:
 
@@ -825,7 +825,7 @@ with tab1:
     # PORT-TO-PORT ROUTE COMPARISON
     # --------------------------------------------------------
 
-    if persisted_action("compare_port", route_inputs, compare_clicked):
+    if persisted_action("compare_port", route_inputs, compare_clicked, toggle=True):
 
         try:
 
