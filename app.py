@@ -1,3 +1,4 @@
+from base64 import b64encode
 import json
 import math
 import os
@@ -59,7 +60,10 @@ st.markdown(
     }
 
     .voyage-title {
-        background: linear-gradient(115deg, #102a43 0%, #164962 60%, #17646e 100%);
+        background:
+            linear-gradient(90deg, #102a43b3, #102a431f 70%),
+            var(--voyage-world-map) center 37% / max(100%, 42rem) auto no-repeat,
+            linear-gradient(115deg, #102a43 0%, #164962 60%, #17646e 100%);
         border: 1px solid #3c7186;
         border-radius: 0.75rem;
         padding: clamp(1rem, 3vw, 2rem);
@@ -77,8 +81,12 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+# Map silhouette derived from Natural Earth 1:110m land polygons (public domain).
+banner_map = Path(__file__).resolve().parent / "assets" / "banner-world-map.png"
+banner_map_url = "data:image/png;base64," + b64encode(banner_map.read_bytes()).decode("ascii")
 st.markdown(
-    '<div class="voyage-title"><h1 id="maritime-voyage-planner">🚢 Maritime Voyage Planner</h1></div>',
+    f'<div class="voyage-title" style="--voyage-world-map: url({banner_map_url})">'
+    '<h1 id="maritime-voyage-planner">🚢 Maritime Voyage Planner</h1></div>',
     unsafe_allow_html=True,
 )
 
