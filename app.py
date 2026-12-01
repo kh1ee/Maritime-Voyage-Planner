@@ -745,6 +745,7 @@ with tab1:
     compare_clicked = compare_column.button("Compare Routes", key="compare_port", type="primary")
     route_inputs = (origin_name, destination_name, float(speed), tuple(restrictions))
 
+    standard_export = None
     if persisted_action("calculate_port", route_inputs, calculate_clicked):
 
         try:
@@ -797,18 +798,20 @@ with tab1:
                 )
 
 
-                export_voyage_results(
-                    "Port-to-Port",
-                    "Standard",
-                    [{
-                        "Origin": origin["port_name"],
-                        "Destination": destination["port_name"],
-                        "Distance (NM)": round(distance, 2),
-                        "Duration (Hours)": round(hours, 2),
-                        "Duration (Days)": round(days, 2)
-                    }],
-                    itinerary=[origin["port_name"], destination["port_name"]]
-                )
+                standard_export = st.empty()
+                with standard_export.container():
+                    export_voyage_results(
+                        "Port-to-Port",
+                        "Standard",
+                        [{
+                            "Origin": origin["port_name"],
+                            "Destination": destination["port_name"],
+                            "Distance (NM)": round(distance, 2),
+                            "Duration (Hours)": round(hours, 2),
+                            "Duration (Days)": round(days, 2)
+                        }],
+                        itinerary=[origin["port_name"], destination["port_name"]]
+                    )
 
         except Exception as error:
             # ERROR RECOVERY — STEP 8C.2
@@ -913,6 +916,8 @@ with tab1:
                     ],
                     itinerary=[origin["port_name"], destination["port_name"]]
                 )
+                if standard_export is not None:
+                    standard_export.empty()
 
         except Exception as error:
             # ERROR RECOVERY — STEP 8C.2
