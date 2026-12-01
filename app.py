@@ -765,7 +765,7 @@ with tab1:
                     destination
                 )
 
-                st.session_state["persist_calculate_port"] = (origin_name, destination_name, float(speed), tuple(restrictions))
+                st.session_state["persist_calculate_port"] = route_inputs
                 st.success("Route calculated successfully!")
                 show_route_notes(route.warnings)
 
@@ -859,7 +859,7 @@ with tab1:
                     restrictions
                 )
 
-                st.session_state["persist_compare_port"] = (origin_name, destination_name, float(speed), tuple(restrictions))
+                st.session_state["persist_compare_port"] = route_inputs
                 st.success("Routes compared successfully!")
 
                 display_comparison_results(
@@ -924,6 +924,26 @@ with tab1:
             st.session_state.pop("persist_compare_port", None)
 
             st.error(f"Route comparison failed: {error}")
+
+
+    completed_buttons = [
+        f":is(.st-key_{key}, .st-key-{key}) .stButton button:enabled"
+        for key in ("calculate_port", "compare_port")
+        if st.session_state.get(f"persist_{key}") == route_inputs
+    ]
+    if completed_buttons:
+        st.markdown(
+            f"""
+            <style>
+            {", ".join(completed_buttons)} {{
+                background-color: #616161;
+                border-color: #616161;
+                color: #FFFFFF;
+            }}
+            </style>
+            """,
+            unsafe_allow_html=True,
+        )
 
 
 # ============================================================
