@@ -757,16 +757,23 @@ def load_route_search(inputs):
     st.toast("Search inputs loaded. Open the matching voyage tab to run the search.")
 
 
+def update_favourite(entry, *, save):
+    favourites = st.session_state.get("favourite_route_searches", [])
+    others = [item for item in favourites if item != entry]
+    st.session_state["favourite_route_searches"] = [deepcopy(entry), *others] if save else others
+
+
 history_panel = st.expander("Recent Route Searches")
 
 # APPLICATION TABS
 # ============================================================
 
-tab1, tab2, tab3, alternatives_tab = st.tabs([
+tab1, tab2, tab3, alternatives_tab, favourites_tab = st.tabs([
     "Port-to-Port",
     "Multi-Leg",
     "Position-to-Port",
     "Route Alternatives",
+    "Favourite Searches",
 ])
 
 with alternatives_tab:
@@ -1749,15 +1756,46 @@ with tab3:
                 f"Position-to-Port comparison failed: {error}"
             )
 
+favourites = st.session_state.get("favourite_route_searches", [])
 with history_panel:
     history = st.session_state.get("recent_route_searches", [])
     if history:
-        searches = {f"{number}. {entry['label']}": entry["inputs"] for number, entry in enumerate(history, 1)}
+        searches = {f"{number}. {entry['label']}": entry for number, entry in enumerate(history, 1)}
         selection = st.selectbox("Search", list(searches))
-        st.button(
+        entry = searches[selection]
+        load_column, save_column = st.columns(2)
+        load_column.button(
             "Load search inputs",
             on_click=load_route_search,
-            args=(searches[selection],),
+            args=(entry["inputs"],),
+        )
+        saved = entry in favourites
+        save_column.button(
+            "Favourited" if saved else "Favourite route",
+            disabled=saved,
+            on_click=update_favourite,
+            args=(entry,),
+            kwargs={"save": True},
         )
     else:
         st.caption("Successful route searches from this session will appear here.")
+
+with favourites_tab:
+    if favourites:
+        searches = {f"{number}. {entry['label']}": entry for number, entry in enumerate(favourites, 1)}
+        selection = st.selectbox("Favourite search", list(searches))
+        entry = searches[selection]
+        load_column, remove_column = st.columns(2)
+        load_column.button(
+            "Load favourite inputs",
+            on_click=load_route_search,
+            args=(entry["inputs"],),
+        )
+        remove_column.button(
+            "Remove favourite",
+            on_click=update_favourite,
+            args=(entry,),
+            kwargs={"save": False},
+        )
+    else:
+        st.caption("Favourite a route from Recent Route Searches to find it here.")
