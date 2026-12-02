@@ -76,6 +76,64 @@ st.markdown(
         margin: 0;
         padding: 0;
     }
+
+    .voyage-cover {
+        display: grid;
+        grid-template-rows: 1fr auto 1fr;
+        justify-items: center;
+        min-height: calc(100vh - 6rem);
+        min-height: calc(100svh - 6rem);
+        padding: clamp(1.25rem, 4vw, 3rem);
+        border-radius: 0.75rem;
+        text-align: center;
+        color: #ffffff;
+        background:
+            linear-gradient(180deg, #102a4380, #071827e6),
+            var(--voyage-world-map) center / cover no-repeat,
+            linear-gradient(120deg, #102a43, #17646e);
+    }
+
+    .voyage-cover-copy {
+        grid-row: 2;
+        max-width: 44rem;
+    }
+
+    .voyage-cover h1 {
+        color: inherit;
+        font-size: clamp(2rem, 6vw, 4.75rem);
+        line-height: 1.08;
+        padding: 0;
+        margin: 0 0 1rem;
+    }
+
+    .voyage-cover p {
+        color: #e1f1f6;
+        font-size: clamp(1rem, 2.4vw, 1.3rem);
+        line-height: 1.5;
+        margin: 0;
+    }
+
+    .voyage-cover a {
+        grid-row: 3;
+        align-self: end;
+        margin-top: 1.25rem;
+        padding: 0.5rem 1rem;
+        color: #ffffff;
+        text-decoration: none;
+        border: 1px solid #a3cbd9;
+        border-radius: 2rem;
+    }
+
+    .voyage-cover a:hover,
+    .voyage-cover a:focus-visible {
+        color: #ffffff;
+        background: #245970;
+        text-decoration: underline;
+    }
+
+    .voyage-title {
+        scroll-margin-top: 5rem;
+    }
     </style>
     """,
     unsafe_allow_html=True,
@@ -85,7 +143,18 @@ st.markdown(
 banner_map = Path(__file__).resolve().parent / "assets" / "banner-world-map.png"
 banner_map_url = "data:image/png;base64," + b64encode(banner_map.read_bytes()).decode("ascii")
 st.markdown(
-    f'<div class="voyage-title" style="--voyage-world-map: url({banner_map_url})">'
+    f'<section class="voyage-cover" aria-labelledby="voyage-cover-title" style="--voyage-world-map: url({banner_map_url})">'
+    '<div class="voyage-cover-copy">'
+    '<h1 id="voyage-cover-title">Maritime Voyage Planner</h1>'
+    '<p>Plan sea voyages between ports or from a vessel position. Compare routes with passage restrictions, '
+    'estimate distance and sailing time, and download your results.</p>'
+    '</div>'
+    '<a href="#voyage-planner">Scroll to the planner <span aria-hidden="true">↓</span></a>'
+    '</section>',
+    unsafe_allow_html=True,
+)
+st.markdown(
+    f'<div id="voyage-planner" class="voyage-title" style="--voyage-world-map: url({banner_map_url})">'
     '<h1 id="maritime-voyage-planner">🚢 Maritime Voyage Planner</h1></div>',
     unsafe_allow_html=True,
 )
