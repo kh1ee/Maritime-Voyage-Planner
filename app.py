@@ -65,6 +65,13 @@ st.markdown(
         min-width: 3rem;
     }
 
+    :is(.st-key_favourite_port, .st-key-favourite_port) button:disabled {
+        background-color: #D32F2F;
+        border-color: #D32F2F;
+        color: #FFFFFF;
+        opacity: 0.65;
+    }
+
     :is(.st-key_favourite_port, .st-key-favourite_port) button p {
         font-size: 1.4rem;
         line-height: 1;
@@ -1106,11 +1113,12 @@ with tab1:
     )
     saved = active_search in st.session_state.get("favourite_route_searches", [])
     if active_search is None:
-        favourite_column.button("♡", key="favourite_port", disabled=True, help="Run a route to favourite it.")
+        favourite_column.button("♡", key="favourite_port", type="primary", disabled=True, help="Run a route to favourite it.")
     else:
         favourite_column.button(
             "♥" if saved else "♡",
             key="favourite_port",
+            type="primary",
             help="Remove from Favourite Searches" if saved else "Add to Favourite Searches",
             on_click=update_favourite,
             args=(active_search,),
