@@ -60,6 +60,16 @@ st.markdown(
         font-weight: 600;
     }
 
+    :is(.st-key_favourite_port, .st-key-favourite_port) button {
+        min-height: 3rem;
+        min-width: 3rem;
+    }
+
+    :is(.st-key_favourite_port, .st-key-favourite_port) button p {
+        font-size: 1.4rem;
+        line-height: 1;
+    }
+
     .voyage-title {
         background:
             linear-gradient(90deg, #102a43b3, #102a431f 70%),
@@ -885,7 +895,7 @@ with tab1:
         index=min(1, len(port_names) - 1)
     )
 
-    calculate_column, compare_column = st.columns(2)
+    calculate_column, compare_column, favourite_column = st.columns(3)
     calculate_clicked = calculate_column.button("Calculate Route", key="calculate_port", type="primary")
     compare_clicked = compare_column.button("Compare Routes", key="compare_port", type="primary")
     route_inputs = (origin_name, destination_name, float(speed), tuple(restrictions))
@@ -1080,6 +1090,32 @@ with tab1:
 
             st.error(f"Route comparison failed: {error}")
 
+
+    active_actions = {
+        action for action in ("calculate_port", "compare_port")
+        if st.session_state.get(f"persist_{action}") == route_inputs
+    }
+    active_search = next(
+        (entry for entry in st.session_state.get("recent_route_searches", [])
+         if entry["action"] in active_actions
+         and entry["inputs"]["origin"] == origin_name
+         and entry["inputs"]["destination"] == destination_name
+         and entry["inputs"]["voyage_speed"] == speed
+         and entry["inputs"]["selected_passages"] == selected_passages),
+        None,
+    )
+    saved = active_search in st.session_state.get("favourite_route_searches", [])
+    if active_search is None:
+        favourite_column.button("♡", key="favourite_port", disabled=True, help="Run a route to favourite it.")
+    else:
+        favourite_column.button(
+            "♥" if saved else "♡",
+            key="favourite_port",
+            help="Remove from Favourite Searches" if saved else "Add to Favourite Searches",
+            on_click=update_favourite,
+            args=(active_search,),
+            kwargs={"save": not saved},
+        )
 
     completed_buttons = [
         f":is(.st-key_{key}, .st-key-{key}) .stButton button:enabled"
@@ -1763,20 +1799,20 @@ with history_panel:
         searches = {f"{number}. {entry['label']}": entry for number, entry in enumerate(history, 1)}
         selection = st.selectbox("Search", list(searches))
         entry = searches[selection]
-        load_column, save_column = st.columns(2)
-        load_column.button(
+        st.button(
             "Load search inputs",
             on_click=load_route_search,
             args=(entry["inputs"],),
         )
-        saved = entry in favourites
-        save_column.button(
-            "Favourited" if saved else "Favourite route",
-            disabled=saved,
-            on_click=update_favourite,
-            args=(entry,),
-            kwargs={"save": True},
-        )
+        if entry["action"] not in ("calculate_port", "compare_port"):
+            saved = entry in favourites
+            st.button(
+                "Favourited" if saved else "Favourite route",
+                disabled=saved,
+                on_click=update_favourite,
+                args=(entry,),
+                kwargs={"save": True},
+            )
     else:
         st.caption("Successful route searches from this session will appear here.")
 
@@ -1798,4 +1834,4 @@ with favourites_tab:
             kwargs={"save": False},
         )
     else:
-        st.caption("Favourite a route from Recent Route Searches to find it here.")
+        st.caption("Use the heart beside Compare Routes to save a Port-to-Port search. You can save searches from other tabs in Recent Route Searches.")
