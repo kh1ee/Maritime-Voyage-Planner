@@ -5,20 +5,18 @@ Good Hope, so there is nothing to block by name (see docs/T16_network_findings.m
 
 Solution: a cape is a *point where a ship rounds the southern tip of a
 continent*.  To forbid rounding it we draw a **gate**: the cape's meridian,
-running from the cape's reference point south to the pole.  Any route that goes
-from one ocean to the other round that cape must cross this line.  We make a
-private copy of the network, tag every edge that crosses the gate with a
-unique label, and block that label.  Routes that do not exclude a cape use the
-original network and are unaffected.
+running from the cape's reference point south to the pole.  The model treats encounters with this gate as cape traversal.
+The routing backend indexes each gate-crossing edge without changing its original tag. Exclusion blocks those edges; detection and requirements
+use the same predicate. Touching or following the gate is conservatively
+counted as a gate encounter; the definition is a team modelling rule.
 
 * Cape Horn gate        : meridian of the Cape Horn reference point, latitudes south of it.
   The Strait of Magellan and Beagle Channel lie north of the point, so they stay open
-  (exactly what "avoid Cape Horn" means to a mariner).
+  under this project definition.
 * Cape of Good Hope gate: same construction at the Cape of Good Hope reference point.
 """
 from __future__ import annotations
 
-import copy
 import math
 from dataclasses import dataclass
 from typing import Optional, Sequence, Tuple
@@ -36,11 +34,19 @@ def crossing_latitude(a: Sequence[float], b: Sequence[float], meridian: float) -
     """Latitude where the great-circle segment a-b crosses ``meridian`` (None if it does not)."""
     lon1, lat1 = _norm_lon(a[0]), a[1]
     lon2, lat2 = _norm_lon(b[0]), b[1]
+    # Unwrap the short great-circle arc, then use the equivalent gate longitude
+    # nearest its midpoint. Works for already-unwrapped paths as well.
+    lon2 += 360 * round((lon1 - lon2) / 360)
     m = _norm_lon(meridian)
-    if abs(lon1 - lon2) > 180:          # segment wraps round the antimeridian, not our gates
-        return None
+    m += 360 * round(((lon1 + lon2) / 2 - m) / 360)
+    if abs(lon1 - lon2) < 1e-10 and abs(lat1 - lat2) < 1e-10:
+        return None                     # stationary/duplicate point is not traversal
     d1, d2 = lon1 - m, lon2 - m
-    if d1 * d2 > 0:                      # both ends on the same side
+    if abs(d1) < 1e-10:
+        d1 = 0.0
+    if abs(d2) < 1e-10:
+        d2 = 0.0
+    if d1 * d2 > 0:
         return None
     if d1 == 0 and d2 == 0:
         return min(lat1, lat2)
@@ -62,10 +68,6 @@ class Gate:
     meridian: float
     lat_limit: float
 
-    @property
-    def tag(self) -> str:                # label written on the blocked edges
-        return f"gate_{self.passage_id.lower()}"
-
     def blocks_segment(self, a: Sequence[float], b: Sequence[float]) -> bool:
         lat = crossing_latitude(a, b, self.meridian)
         return lat is not None and lat <= self.lat_limit + 1e-9
@@ -81,15 +83,3 @@ def gate_for(passage) -> Gate:
     return Gate(passage.passage_id, passage.longitude, passage.latitude)
 
 
-def build_gated_marnet(base, gates: Sequence[Gate]):
-    """Deep copy of the searoute network with gate-crossing edges relabelled."""
-    graph = copy.deepcopy(base)
-    # searoute keeps a separate attribute dict for each direction (u->v and v->u);
-    # both must carry the label or the reverse direction would stay open.
-    for u, v in list(graph.edges()):
-        for gate in gates:
-            if gate.blocks_segment(u, v):
-                graph[u][v]["passage"] = gate.tag
-                graph[v][u]["passage"] = gate.tag
-                break
-    return graph

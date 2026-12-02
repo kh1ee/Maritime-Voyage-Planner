@@ -28,23 +28,16 @@ Other tags present (not part of the six project passages): `babalmandab`, `bospo
 
 **Design consequence.** Capes cannot be excluded by blocking a tag (evidence in the two rows above: blocking
 `south_africa` still rounds the Cape; blocking `chili` sends Houston→Tocopilla round Africa). Instead the engine uses a
-**gate** (`voyage_planner/gates.py`): the cape's meridian from its reference point south to the pole. Every route that
-rounds the cape must cross it, so the engine copies the network, labels every edge crossing the gate (both directions -
-searoute stores each edge as two separate records) and blocks that label. Without a cape exclusion the original network
-is used unchanged. The Strait of Magellan and Beagle Channel lie north of the Cape Horn point, so they stay open.
+**gate** (`voyage_planner/gates.py`): the cape's meridian from its reference point south to the pole. The corrected backend indexes every edge encountering the gate in either direction and blocks it via a request-local edge predicate. Native graph tags remain intact; the graph itself is not mutated. The Strait of Magellan and Beagle Channel lie north of the Cape Horn point, so they stay available under this definition.
 Results: Rotterdam→Durban excluding the Cape of Good Hope = 7,943.3 nm via Suez (identical to BM_007); Houston→Tocopilla
 excluding Panama and Cape Horn = 9,773.2 nm via Magellan. After every route the engine re-checks that the geometry does
 not cross the gate.
 
 ## 3. There is no "must pass through X" feature
 
-searoute can only *forbid* tagged edges. To **require** a passage the engine routes
-`origin → passage reference point → destination` and adds the two legs. That is exactly how Cargill built the
-baselines ("sum of routes through the waypoint"), and it reproduces them to within 0.4 nm.
+searoute can only *forbid* tagged edges. The historical implementation routed via snapped reference waypoints; it reproduced the old model-derived baselines, but T30 exposed a 160.4 NM Good Hope detour. The cape point snapped 29.9 NM north to the Cape Town area.
 
-Side effect: the passage reference point is snapped to the nearest node, which can be some way off
-(Cape of Good Hope 29.9 nm - it snaps next to Cape Town; Malacca 36.7 nm). The route goes through that node. The
-engine reports the snap distance in `routing_points` and warns above 10 nm (Member 1's T03 review trigger).
+**Corrected T30 implementation:** require actual native-tag traversal or cape-gate encounter. Reuse an already compliant shortest path; otherwise run state-aware Dijkstra. Detection uses exactly the same evidence, and required IDs are not automatically reported. See `T30_defect_resolution.md` and the freshly generated T30 results.
 
 ## 4. Behaviours that would silently give wrong answers (and how the engine handles them)
 
@@ -52,13 +45,13 @@ engine reports the snap distance in `routing_points` and warns above 10 nm (Memb
 |---|---|---|---|
 | 1 | If restrictions make the destination unreachable it returns `length = 0` and an **empty geometry**, only a Python `warning` | A 0 nm voyage reported as a success | Detected, raised as `ROUTE_NOT_FOUND` (Port Said→Rotterdam with Gibraltar+Suez blocked) |
 | 2 | Start/end are **snapped** to the nearest node and that gap is **not** in the distance | Distances too short for ports far from the network | Snap distance measured for every point, shown in `routing_points`, warning above 10 nm |
-| 3 | `searoute()` stores the restriction list on a **global graph object** | Two parallel API requests with different exclusions overwrite each other. Reproduced: with the lock removed, a request excluding Panama returned a route through Panama | All searoute calls are serialised with a lock; the engine also verifies after every call that no excluded tag was crossed |
+| 3 | `searoute()` stores the restriction list on a **global graph object** | Two parallel API requests with different exclusions overwrite each other. Reproduced: with the lock removed, a request excluding Panama returned a route through Panama | Corrected backend uses request-local weight predicates and never changes shared graph restrictions; traversal is verified |
 | 4 | Accepts out-of-range longitudes (e.g. 200°) | Garbage in, garbage out | Coordinates validated first → `INVALID_COORDINATES` |
 | 5 | Same start and end node gives a 1-point line | Invalid GeoJSON `LineString` | Point duplicated; warning issued |
 
 ## 5. How far are our points from the network?
 
-Every request point is moved to the nearest node. Largest gaps (full list in `results/t16_probe_output.txt`):
+Every actual routing endpoint is moved to the nearest node. The historical passage-point gaps below are diagnostics, not forced waypoint gaps in the corrected requirement method. Largest gaps (full list in `results/t16_probe_output.txt`):
 
 | Point | Gap (nm) | Note |
 |---|---:|---|
@@ -75,7 +68,7 @@ with) and the benchmark tolerances (100-300 nm) absorb them, but it should be st
 ## 6. `append_orig_dest` - why it is `False`
 
 Setting `append_orig_dest=True` adds a straight connector from the original coordinate to the snapped node.
-Tested on all 10 benchmarks: `False` reproduces the baseline to within 0.4 nm; `True` adds 2-128 nm (BM_009: 721 → 848).
+Historical pre-T30 experiment on all 10 benchmarks: `False` reproduced the old baseline to within 0.4 nm; `True` adds 2-128 nm (BM_009: 721 → 848).
 `False` is searoute's library default and what the baseline states it used (*"searoute-py 1.6.0 using the supplied port
 and passage coordinates"*), so it is used here. The choice was made on that basis; it was not tuned per route.
 (The straight connector can also cross land, so it is not a trustworthy distance either.)
@@ -83,7 +76,6 @@ and passage coordinates"*), so it is used here. The choice was made on that basi
 ## 7. Answering the T16 questions
 
 * **How are canals represented?** As short chains of tagged edges (Panama 10, Suez 5). Excludable.
-* **Capes?** Not represented - open-ocean edges only. Cape Horn / Good Hope exist only as our own waypoints; they are
-  required by routing through the point and excluded with a gate.
+* **Capes?** Not represented - open-ocean edges only. Cape Horn / Good Hope are represented by the same geographic gates for requirement, exclusion and detection.
 * **Straits?** Gibraltar (3 edges) and Malacca (1 edge) are tagged and excludable.
-* **What can the router do?** Shortest path avoiding tagged edges. Nothing else: no "required", no ordering.
+* **What can the router do?** Shortest path avoiding tagged edges. The team adds required-edge state search and actual traversal reporting.

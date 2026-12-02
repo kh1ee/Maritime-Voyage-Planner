@@ -181,21 +181,33 @@ def test_route_with_waypoints_is_sum_of_parts(planner):
 def test_required_panama_is_used(planner):
     r = planner.port_to_port("USHOU", "CLTOQ", required_passage="PANAMA")
     assert "PANAMA" in r["passages_used"] and r["required_passage"] == "PANAMA"
-    assert r["routing_points"][1]["role"] == "required_passage"
+    assert len(r["routing_points"]) == 2
+    assert r["passage_evidence"][0]["network_tag"] == "panama"
 
 
 @pytest.mark.parametrize("o,d,passage", [
     ("NLRTM", "ZADUR", "SUEZ"), ("NLRTM", "ZADUR", "CAPE_GOOD_HOPE"), ("USHOU", "CLTOQ", "CAPE_HORN"),
     ("SGSIN", "NLRTM", "MALACCA"), ("SGSIN", "NLRTM", "GIBRALTAR")])
-def test_required_passage_geometry_goes_through_point(planner, o, d, passage):
-    from voyage_planner.geo import distance_to_path_nm
+def test_required_passage_is_verified_by_actual_edge(planner, o, d, passage):
+    from voyage_planner.config import CAPE_GATE_PASSAGES, PASSAGE_TO_SEAROUTE_TAG
+    from voyage_planner.gates import gate_for
+    from searoute.searoute import get_graphs
     excl = "PANAMA" if passage == "CAPE_HORN" else None
     r = planner.port_to_port(o, d, required_passage=passage, excluded_passage=excl)
-    p = planner.data.passages[passage]
-    dist, _ = distance_to_path_nm((p.longitude, p.latitude), r["route_geometry"]["coordinates"])
-    snap = [x for x in r["routing_points"] if x["id"] == passage][0]["snap_distance_nm"]
-    assert dist <= snap + 1.0                      # route passes through the node the point snapped to
     assert passage in r["passages_used"]
+    assert len(r["routing_points"]) == 2  # no artificial stop
+    e = next(e for e in r["passage_evidence"] if e["passage_id"] == passage)
+    u, v = tuple(e["start_node"]), tuple(e["end_node"])
+    graph, _ = get_graphs(None, None, "networkx")
+    assert graph.has_edge(u, v)
+    if passage in CAPE_GATE_PASSAGES:
+        assert e["method"] == "cape_gate"
+        gate = gate_for(planner.data.passages[passage])
+        assert gate.blocks_segment(u, v)
+        assert gate.crossed_by(r["route_geometry"]["coordinates"])
+    else:
+        assert e["method"] == "network_edge_tag"
+        assert graph[u][v]["passage"] == PASSAGE_TO_SEAROUTE_TAG[passage]
 
 
 def test_multiple_required_passages_are_ordered_by_shortest(planner):
@@ -298,7 +310,7 @@ def test_cape_and_canal_exclusion_combined(planner):
 
 
 def test_excluded_cape_is_never_reported_as_used(planner):
-    # Cape Town is 27 nm from the Cape of Good Hope point: heuristic would flag it, exclusion must not
+    # Cape Town is close to the cape but does not cross the gate on this route.
     r = planner.port_to_port("NLRTM", "ZACPT", excluded_passage="CAPE_GOOD_HOPE")
     assert "CAPE_GOOD_HOPE" not in r["passages_used"]
 
@@ -542,3 +554,102 @@ def test_compare_unknown_preset_rejected(planner):
 def test_every_excludable_passage_can_be_excluded_in_the_ui_list(planner):
     ids = {p["passage_id"] for p in planner.list_passages() if p["can_be_excluded"]}
     assert ids == {"PANAMA", "SUEZ", "GIBRALTAR", "MALACCA", "CAPE_HORN", "CAPE_GOOD_HOPE"}
+
+# ---------------------------------------------------------------- T30 regression tests
+
+def test_t30_required_good_hope_does_not_detour(planner):
+    base = planner.port_to_port("NLRTM", "ZADUR")
+    required = planner.port_to_port("NLRTM", "ZADUR", required_passage="CAPE_GOOD_HOPE")
+    assert required["distance_nm"] == base["distance_nm"] == 7018.4
+    assert required["route_geometry"] == base["route_geometry"]
+    assert required["distance_by_leg_nm"] == [7018.4]
+    assert len(required["routing_points"]) == 2
+    assert "CAPE_GOOD_HOPE" in required["passages_used"]
+    assert required["routing_engine"]["revision"] == "0.1.0-t30.2"
+    assert required["route_id"] != base["route_id"]
+
+
+def test_t30_good_hope_exclusion_still_forces_suez(planner):
+    excluded = planner.port_to_port("NLRTM", "ZADUR", excluded_passage="CAPE_GOOD_HOPE")
+    assert excluded["distance_nm"] == 7943.3
+    assert excluded["passages_used"] == ["GIBRALTAR", "SUEZ"]
+
+
+def test_t30_cape_town_is_not_cape_rounding(planner):
+    from voyage_planner.geo import distance_to_path_nm
+    from voyage_planner.gates import gate_for
+    route = planner.port_to_port("BRRIO", "ZACPT")
+    gate = gate_for(planner.data.passages["CAPE_GOOD_HOPE"])
+    coords = route["route_geometry"]["coordinates"]
+    gap, _ = distance_to_path_nm((gate.meridian, gate.lat_limit), coords)
+    assert gap < 50 and not gate.crossed_by(coords)
+    assert "CAPE_GOOD_HOPE" not in route["passages_used"]
+
+
+def test_t30_far_south_cape_horn_detected_both_directions(planner):
+    from voyage_planner.geo import distance_to_path_nm
+    from voyage_planner.gates import gate_for
+    a = {"longitude": -70, "latitude": -60.0001}
+    b = {"longitude": -63.040836, "latitude": -60.00003}
+    gate = gate_for(planner.data.passages["CAPE_HORN"])
+    for start, end in ((a, b), (b, a)):
+        req = {"origin_coordinates": start, "destination_coordinates": end}
+        r = planner.route(req)
+        coords = r["route_geometry"]["coordinates"]
+        gap, _ = distance_to_path_nm((gate.meridian, gate.lat_limit), coords)
+        assert gap > 200 and gate.crossed_by(coords)
+        assert r["passages_used"] == ["CAPE_HORN"]
+        assert r["passage_evidence"][0]["method"] == "cape_gate"
+        assert planner.route(dict(req, required_passage="CAPE_HORN"))["distance_nm"] == r["distance_nm"]
+        alternate = planner.route(dict(req, excluded_passage="CAPE_HORN"))
+        assert not gate.crossed_by(alternate["route_geometry"]["coordinates"])
+        assert "CAPE_HORN" not in alternate["passages_used"]
+
+
+def test_t30_required_canal_is_not_claimed_if_unreachable(planner):
+    # Excluding Gibraltar and Suez isolates the Mediterranean; Panama cannot be reached.
+    r = planner.handle_route({"origin_port_id": "EGPSD", "destination_port_id": "GIIBZ",
+                              "required_passage": "PANAMA", "excluded_passage": ["SUEZ", "GIBRALTAR"]})
+    assert r["status"] == "error" and r["error_code"] == "ROUTE_NOT_FOUND"
+    assert "passages_used" not in r
+
+
+def test_t30_gate_semantics_handle_longitude_wrap_and_stationary_points():
+    from voyage_planner.gates import Gate
+    gate = Gate("example", -179.0, -40.0)
+    assert gate.blocks_segment((179, -50), (-177, -50))
+    assert gate.blocks_segment((179, -50), (183, -50))
+    assert gate.blocks_segment((183, -50), (179, -50))
+    assert not gate.blocks_segment((-179, -50), (-179, -50))
+    assert not gate.blocks_segment((179, -30), (-177, -30))
+
+
+def test_t30_state_search_chooses_shortest_compliant_path():
+    import networkx as nx
+    from voyage_planner.backend import SearouteBackend
+    g = nx.Graph()
+    g.add_weighted_edges_from([("O", "D", 2), ("O", "A", 2), ("A", "B", 2),
+                               ("B", "D", 3), ("A", "C", 1), ("C", "B", 8)])
+    labels = {frozenset(("A", "B")): ("X",), frozenset(("B", "D")): ("Y",)}
+    def events(u, v):
+        return labels.get(frozenset((u, v)), ())
+    path = SearouteBackend._required_path(g, "O", "D", lambda u, v, d: d["weight"], events, ("X", "Y"))
+    assert path == ["O", "A", "B", "D"]
+    with pytest.raises(VoyagePlannerError) as exc:
+        SearouteBackend._required_path(g, "O", "D", lambda u, v, d: None if "X" in events(u,v) else d["weight"], events, ("X",))
+    assert exc.value.error_code == "ROUTE_NOT_FOUND"
+
+
+def test_t30_passage_order_follows_actual_travel(planner):
+    a = planner.port_to_port("SGSIN", "NLRTM")
+    b = planner.port_to_port("NLRTM", "SGSIN")
+    assert a["passages_used"] == ["MALACCA", "SUEZ", "GIBRALTAR"]
+    assert b["passages_used"] == list(reversed(a["passages_used"]))
+    assert [e["edge_index"] for e in a["passage_evidence"]] == sorted(e["edge_index"] for e in a["passage_evidence"])
+
+
+def test_t30_multiple_required_passages_are_all_verified(planner):
+    r = planner.port_to_port("NLRTM", "ZADUR", required_passage=["SUEZ", "CAPE_GOOD_HOPE"])
+    assert {"SUEZ", "CAPE_GOOD_HOPE"}.issubset(r["passages_used"])
+    assert r["distance_nm"] > 7943.3
+    assert {e["passage_id"] for e in r["passage_evidence"]} == set(r["passages_used"])

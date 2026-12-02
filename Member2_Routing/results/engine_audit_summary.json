@@ -1,0 +1,72 @@
+{
+  "seed": 20261202,
+  "engine": {
+    "name": "searoute-py",
+    "version": "1.6.0",
+    "revision": "0.1.0-t30.2",
+    "units": "nautical miles",
+    "default_restrictions": [
+      "northwest"
+    ],
+    "append_orig_dest": false,
+    "snapping_method": "nearest spherical network node",
+    "network_nodes": 9708,
+    "network_edges": 15970,
+    "required_passage_method": "verified edge traversal (state-aware Dijkstra)",
+    "cape_detection_method": "same geographic gate predicate as exclusion"
+  },
+  "categories": {
+    "all_directed_ports": {
+      "passed": 812,
+      "total": 812
+    },
+    "all_synthetic_port_directions": {
+      "passed": 348,
+      "total": 348
+    },
+    "arbitrary_coordinates": {
+      "passed": 73,
+      "total": 73
+    },
+    "concurrency_repeatability": {
+      "passed": 24,
+      "total": 24
+    },
+    "gate_edge_scan": {
+      "passed": 2,
+      "total": 2
+    },
+    "graph_immutability": {
+      "passed": 1,
+      "total": 1
+    },
+    "invalid_request": {
+      "passed": 8,
+      "total": 8
+    },
+    "random_comparison": {
+      "passed": 12,
+      "total": 12
+    },
+    "random_constraints": {
+      "passed": 48,
+      "total": 48
+    },
+    "random_multi_leg": {
+      "passed": 24,
+      "total": 24
+    },
+    "reverse_pair": {
+      "passed": 406,
+      "total": 406
+    }
+  },
+  "total": 1758,
+  "passed": 1758,
+  "failures": [],
+  "limitations": [
+    "Oracle uses a separately constructed graph but the same underlying Marnet data and rounded edge weights, not nautical charts or published distance references.",
+    "Canal/strait usage means tagged-edge traversal; cape usage means a team-defined gate encounter.",
+    "Coordinates may be on land; no navigable access is certified."
+  ]
+}

@@ -8,6 +8,9 @@ from __future__ import annotations
 # Value required by API_SPECIFICATION.md (appears in every request/response).
 CALCULATION_VERSION = "0.1.0"
 
+# Preserve the client API contract; distinguish corrected calculations and IDs.
+ROUTING_REVISION = "0.1.0-t30.2"
+
 # The searoute-py release Cargill used to generate the benchmark baselines.
 EXPECTED_SEAROUTE_VERSION = "1.6.0"
 
@@ -25,12 +28,7 @@ EARTH_RADIUS_NM = 3440.065
 # tolerance); it was 25 nm before the T03 re-run showed eight ports above 10 nm.
 SNAP_WARNING_NM = 10.0
 
-# A route is reported as "using" a reference passage when its geometry passes
-# within this distance of the passage reference point (or traverses a network
-# edge tagged with that passage).
-PASSAGE_DETECTION_NM = 50.0
-
-# Required passages are tried in every order (n!) to find the shortest; cap n.
+# Bound the state-aware required-passage search to at most 2**4 masks.
 MAX_REQUIRED_PASSAGES = 4
 
 # Safety cap on voyage size.

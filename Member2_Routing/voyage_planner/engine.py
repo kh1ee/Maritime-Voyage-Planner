@@ -16,7 +16,6 @@ The class only deals with *plain dictionaries* in and out, so the API layer
 from __future__ import annotations
 
 import hashlib
-import itertools
 import json
 import math
 from dataclasses import dataclass, field
@@ -25,13 +24,13 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 from . import errors
 from .backend import LegResult, SearouteBackend
 from .config import (CALCULATION_VERSION, EXPECTED_SEAROUTE_VERSION, MAX_LEGS,
-                     MAX_REQUIRED_PASSAGES, PASSAGE_DETECTION_NM,
+                     MAX_REQUIRED_PASSAGES, ROUTING_REVISION,
                      CAPE_GATE_PASSAGES, EXCLUDABLE_PASSAGES, PASSAGE_TO_SEAROUTE_TAG,
                      SNAP_WARNING_NM, STANDARD_WARNING)
 from .data import ReferenceData, load_reference_data
 from .errors import VoyagePlannerError
 from .gates import Gate, gate_for
-from .geo import distance_to_path_nm
+from .geo import standard_geojson
 
 
 # --------------------------------------------------------------------------
@@ -53,7 +52,7 @@ class _Stop:
         return (self.route_lon, self.route_lat)
 
     def key(self) -> List[Any]:    # used to build deterministic ids
-        return [self.kind, self.ident] if self.ident else [self.kind, self.lat, self.lon]
+        return [self.kind, self.ident, self.lat, self.lon, self.route_lat, self.route_lon]
 
     def describe(self) -> Dict[str, Any]:
         """The 'origin' / 'destination' object of the response."""
@@ -210,7 +209,7 @@ class VoyagePlanner:
         self._check_request(request)
         leg = self._parse_leg(request, default_excluded=None, allow_via_key=True)
         outcome = self._compute_leg(leg)
-        payload = {"v": CALCULATION_VERSION, "leg": self._leg_key(leg)}
+        payload = {"v": ROUTING_REVISION, "leg": self._leg_key(leg)}
         required = self._echo(leg.required)
         excluded = self._echo(leg.excluded)
         return {
@@ -221,12 +220,14 @@ class VoyagePlanner:
             "destination": leg.destination.describe(),
             "routing_points": self._routing_points(outcome),
             "passages_used": outcome.passages_used,
+            "passage_evidence": self._passage_evidence(outcome),
             "required_passage": required,
             "excluded_passage": excluded,
             "distance_by_leg_nm": outcome.segment_nm,
             "unconstrained_distance_nm": outcome.unconstrained_nm,
             "network_passages_traversed": outcome.network_tags,
             "route_geometry": {"type": "LineString", "coordinates": outcome.coordinates},
+            "route_geometry_geojson": standard_geojson(outcome.coordinates),
             "assumptions": outcome.assumptions,
             "warnings": [STANDARD_WARNING] + outcome.warnings,
             "calculation_version": CALCULATION_VERSION,
@@ -268,14 +269,20 @@ class VoyagePlanner:
                 routed = self.route(body)
             except VoyagePlannerError as exc:
                 raise VoyagePlannerError(exc.error_code, f"Option {number}: {exc.message}", exc.warnings)
-            name = option.get("route_name") or f"Option {number}"
+            name = option.get("route_name")
+            if name is not None and not isinstance(name, str):
+                raise VoyagePlannerError(errors.INVALID_REQUEST, f"Option {number}: route_name must be text.")
+            name = (name or "").strip() or f"Option {number}"
             results.append({
                 "route_name": name,
                 "required_passage": routed["required_passage"],
                 "excluded_passage": routed["excluded_passage"],
                 "distance_nm": routed["distance_nm"],
                 "passages_used": routed["passages_used"],
+                "passage_evidence": routed["passage_evidence"],
                 "route_geometry": routed["route_geometry"],
+                "route_geometry_geojson": routed["route_geometry_geojson"],
+                "route_id": routed["route_id"],
             })
             for w in routed["warnings"]:
                 if w not in warnings:
@@ -284,8 +291,8 @@ class VoyagePlanner:
         shortest = min(range(len(results)), key=lambda i: distances[i])
         for r in results:
             r["extra_distance_vs_shortest_nm"] = _jsonable_num(r["distance_nm"] - distances[shortest])
-        payload = {"v": CALCULATION_VERSION, "req": json.loads(json.dumps(base, sort_keys=True, default=str)),
-                   "options": [{k: r[k] for k in ("route_name", "required_passage", "excluded_passage")}
+        payload = {"v": ROUTING_REVISION, "req": json.loads(json.dumps(base, sort_keys=True, default=str)),
+                   "options": [{k: r[k] for k in ("route_name", "required_passage", "excluded_passage", "route_id")}
                                for r in results]}
         return {
             "comparison_id": self._stable_id("comparison", payload),
@@ -353,14 +360,23 @@ class VoyagePlanner:
         else:
             origin = self._resolve_endpoint(request, "origin")
             destination = self._resolve_endpoint(request, "destination")
-            stops_raw = request.get("intermediate_stops") or request.get("waypoints") or []
-            if not isinstance(stops_raw, list):
-                raise VoyagePlannerError(errors.INVALID_REQUEST, "'intermediate_stops' must be a list.")
+            stops_raw = self._waypoint_list(request)
             chain = [origin] + [self._resolve_via(t) for t in stops_raw] + [destination]
             if len(chain) - 1 > MAX_LEGS:
                 raise VoyagePlannerError(errors.INVALID_REQUEST, f"At most {MAX_LEGS} legs are supported.")
             excl = self._normalise_passages(default_excluded, "excluded_passage", exclusion=True)
             legs = [_ParsedLeg(a, b, [], [], list(excl)) for a, b in zip(chain[:-1], chain[1:])]
+
+        # A voyage is continuous at requested stops, not merely at snapped nodes.
+        for i, (previous, following) in enumerate(zip(legs, legs[1:]), start=2):
+            a, b = previous.destination, following.origin
+            same_position = (abs(a.lat - b.lat) < 1e-8 and
+                             (abs(a.lat) == 90 or abs((a.lon - b.lon + 180) % 360 - 180) < 1e-8))
+            same_route_point = (abs(a.route_lat - b.route_lat) < 1e-8 and
+                                (abs(a.route_lat) == 90 or abs((a.route_lon - b.route_lon + 180) % 360 - 180) < 1e-8))
+            if not (same_position and same_route_point):
+                raise VoyagePlannerError(errors.INVALID_REQUEST,
+                                         f"Leg {i}: origin must match the previous leg's destination.")
 
         outcomes: List[_LegOutcome] = []
         for i, leg in enumerate(legs, start=1):
@@ -378,11 +394,13 @@ class VoyagePlanner:
                 "destination": leg.destination.describe(),
                 "distance_nm": oc.distance_nm,
                 "passages_used": oc.passages_used,
+                "passage_evidence": self._passage_evidence(oc),
                 "required_passage": self._echo(leg.required),
                 "excluded_passage": self._echo(leg.excluded),
                 "routing_points": self._routing_points(oc),
                 "unconstrained_distance_nm": oc.unconstrained_nm,
                 "route_geometry": {"type": "LineString", "coordinates": oc.coordinates},
+                "route_geometry_geojson": standard_geojson(oc.coordinates),
             })
             for p in oc.passages_used:
                 if p not in used_union:
@@ -396,7 +414,7 @@ class VoyagePlanner:
                     warnings.append(tagged)
         distances = [oc.distance_nm for oc in outcomes]
         assumptions.append("total_distance_nm is the sum of the leg distances (each rounded to 0.1 nm).")
-        payload = {"v": CALCULATION_VERSION, "legs": [self._leg_key(l) for l in legs]}
+        payload = {"v": ROUTING_REVISION, "legs": [self._leg_key(l) for l in legs]}
         return {
             "voyage_id": self._stable_id("voyage", payload),
             "status": "success",
@@ -439,18 +457,11 @@ class VoyagePlanner:
         return {f"{side}_port_id": token}
 
     def _parse_leg(self, spec: Any, default_excluded: Any, allow_via_key: bool) -> _ParsedLeg:
-        if not isinstance(spec, dict):
-            raise VoyagePlannerError(errors.INVALID_REQUEST, "Each leg must be a JSON object.")
+        self._check_request(spec)
         origin = self._resolve_endpoint(spec, "origin")
         destination = self._resolve_endpoint(spec, "destination")
 
-        via_raw, alt_raw = spec.get("waypoints"), spec.get("intermediate_stops")
-        if via_raw and alt_raw:
-            raise VoyagePlannerError(errors.INVALID_REQUEST,
-                                     "Provide 'waypoints' or 'intermediate_stops', not both.")
-        via_raw = via_raw or alt_raw or []
-        if not isinstance(via_raw, list):
-            raise VoyagePlannerError(errors.INVALID_REQUEST, "'waypoints' must be a list.")
+        via_raw = self._waypoint_list(spec)
         via = [self._resolve_via(t) for t in via_raw]
 
         required = self._normalise_passages(spec.get("required_passage"), "required_passage", exclusion=False)
@@ -472,6 +483,25 @@ class VoyagePlanner:
                 "waypoints cannot be combined with required_passage on one route; "
                 "use /voyage with one leg per segment instead.")
         return _ParsedLeg(origin, destination, via, required, excluded)
+
+    @staticmethod
+    def _waypoint_list(spec):
+        supplied = []
+        for key in ("waypoints", "intermediate_stops"):
+            value = spec.get(key)
+            if value is None:
+                continue
+            if not isinstance(value, list):
+                raise VoyagePlannerError(errors.INVALID_REQUEST, f"'{key}' must be a list.")
+            if value:
+                supplied.append(value)
+        if len(supplied) > 1:
+            raise VoyagePlannerError(errors.INVALID_REQUEST,
+                                     "Provide 'waypoints' or 'intermediate_stops', not both.")
+        stops = supplied[0] if supplied else []
+        if len(stops) + 1 > MAX_LEGS:
+            raise VoyagePlannerError(errors.INVALID_REQUEST, f"At most {MAX_LEGS} routing segments are supported.")
+        return stops
 
     # ---- locations ---------------------------------------------------
     def _resolve_endpoint(self, spec: Dict[str, Any], side: str) -> _Stop:
@@ -513,7 +543,7 @@ class VoyagePlanner:
             raise bad("expected an object with 'latitude' and 'longitude'.")
         lat, lon = value["latitude"], value["longitude"]
         for name, v in (("latitude", lat), ("longitude", lon)):
-            if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v):
+            if isinstance(v, bool) or not isinstance(v, (int, float)) or (isinstance(v, float) and not math.isfinite(v)):
                 raise bad(f"{name} must be a finite number.")
         if not -90 <= lat <= 90:
             raise bad("latitude must be between -90 and 90.")
@@ -582,14 +612,13 @@ class VoyagePlanner:
     def _compute_leg(self, leg: _ParsedLeg) -> _LegOutcome:
         exclude_tags, gates = self._exclusion(leg)
 
-        # required passages become mandatory intermediate points (T18)
-        mid = leg.via
-        if leg.required:
-            mid = self._order_required(leg, exclude_tags, gates)
-        chain = [leg.origin] + list(mid) + [leg.destination]
-
+        # Required passages are traversal constraints, not physical stops.
+        # Explicit user waypoints still mean literal snapped waypoint visits.
+        chain = [leg.origin] + list(leg.via) + [leg.destination]
+        passage_gates = tuple(gate_for(self.data.passages[p]) for p in CAPE_GATE_PASSAGES)
         segments: List[LegResult] = [
-            self.backend.shortest_leg(a.route_point, b.route_point, exclude_tags, gates)
+            self.backend.shortest_leg(a.route_point, b.route_point, exclude_tags, gates,
+                                      required=leg.required, passage_gates=passage_gates)
             for a, b in zip(chain[:-1], chain[1:])]
         segment_nm = [_jsonable_num(s.distance_nm) for s in segments]
         distance = _jsonable_num(sum(segment_nm))
@@ -598,26 +627,41 @@ class VoyagePlanner:
         coords: List[List[float]] = []
         for seg in segments:
             pts = [list(c) for c in seg.coordinates]
-            if coords and coords[-1] == pts[0]:
-                pts = pts[1:]
+            if coords:
+                # A segment may start in a different longitude wrap after an
+                # antimeridian crossing. Re-align it before joining.
+                shift = 360 * round((coords[-1][0] - pts[0][0]) / 360)
+                pts = [[lon + shift, lat] for lon, lat in pts]
+                if coords[-1] == pts[0]:
+                    pts = pts[1:]
             coords.extend(pts)
 
         network_tags = sorted({t for s in segments for t in s.traversed_tags})
         warnings: List[str] = []
         assumptions = self._assumptions(leg, chain)
 
-        # exclusions must really be respected - verify, never trust
-        for pid in leg.excluded:
-            if pid in PASSAGE_TO_SEAROUTE_TAG and PASSAGE_TO_SEAROUTE_TAG[pid] in network_tags:
-                raise RuntimeError(f"Internal error: route uses excluded passage {pid}")
+        # Passage usage comes only from actual edge events in travel order.
+        passages_used = list(dict.fromkeys(e.passage_id for seg in segments for e in seg.passage_events))
+        if set(leg.excluded).intersection(passages_used) or not set(leg.required).issubset(passages_used):
+            raise VoyagePlannerError(errors.ROUTE_NOT_FOUND, "Calculated route failed passage compliance checks.")
         for gate in gates:
             if gate.crossed_by(coords):
-                raise RuntimeError(f"Internal error: route rounds excluded cape {gate.passage_id}")
+                raise VoyagePlannerError(errors.ROUTE_NOT_FOUND, f"Route crosses excluded cape {gate.passage_id}.")
+        # Check the same geometry rule for both detection and exclusion.
+        for gate in passage_gates:
+            if gate.crossed_by(coords) != (gate.passage_id in passages_used):
+                raise VoyagePlannerError(errors.ROUTE_NOT_FOUND, f"Passage evidence disagrees with geometry for {gate.passage_id}.")
 
-        # an excluded passage is never reported as used (e.g. a port next to the cape)
-        passages_used = [p for p in self._detect_passages(coords, network_tags, leg.required)
-                         if p not in leg.excluded]
-
+        # The mathematical optimum is a walk, not necessarily a simple path.
+        # A required tagged edge can be visited on an out-and-back excursion;
+        # warn rather than claiming full physical canal transit.
+        if leg.required:
+            for seg in segments:
+                canon = [(round((lon + 180) % 360 - 180, 7), round(lat, 7)) for lon, lat in seg.coordinates]
+                distinct = [n for i, n in enumerate(canon) if i == 0 or n != canon[i-1]]
+                if len(set(distinct)) < len(distinct):
+                    warnings.append("Required-passage route revisits network nodes; a tagged edge or gate encounter does not establish full physical passage transit.")
+                    break
         # same origin / destination
         if len(chain) == 2 and segments[0].distance_nm == 0:
             warnings.append("Origin and destination resolve to the same network location; distance is 0 nm.")
@@ -664,41 +708,23 @@ class VoyagePlanner:
         gates = tuple(gate_for(self.data.passages[p]) for p in leg.excluded if p in CAPE_GATE_PASSAGES)
         return tags, gates
 
-    def _order_required(self, leg: _ParsedLeg, exclude_tags: List[str],
-                        gates: Tuple[Gate, ...] = ()) -> List[_Stop]:
-        """Order the required passages along the voyage (shortest total distance wins)."""
-        stops = [self._passage_stop(p) for p in leg.required]
-        if len(stops) == 1:
-            return stops
-        best: Optional[Tuple[float, List[_Stop]]] = None
-        for perm in itertools.permutations(stops):          # at most 4! = 24 orders
-            chain = [leg.origin] + list(perm) + [leg.destination]
-            total = sum(self.backend.shortest_leg(a.route_point, b.route_point, exclude_tags, gates).distance_nm
-                        for a, b in zip(chain[:-1], chain[1:]))
-            if best is None or total < best[0] - 1e-9:      # ties keep the user's order
-                best = (total, list(perm))
-        return best[1]  # type: ignore[index]
-
-    def _detect_passages(self, coords: List[List[float]], network_tags: List[str],
-                         required: List[str]) -> List[str]:
-        """Which of the 6 reference passages does this route use, in travel order?
-
-        * canals / straits that exist as tagged network edges (Panama, Suez,
-          Gibraltar, Malacca) are detected from those tags - exact;
-        * capes have no tagged edges, so a cape counts as used when the route
-          passes within PASSAGE_DETECTION_NM of its reference point - heuristic;
-        * required passages are always listed.
-        """
-        found: List[Tuple[int, str]] = []
-        for pid, p in self.data.passages.items():
-            d, idx = distance_to_path_nm((p.longitude, p.latitude), coords)
-            if pid in PASSAGE_TO_SEAROUTE_TAG:
-                hit = PASSAGE_TO_SEAROUTE_TAG[pid] in network_tags
-            else:
-                hit = d <= PASSAGE_DETECTION_NM
-            if hit or pid in required:
-                found.append((idx, pid))
-        return [pid for _, pid in sorted(found)]
+    @staticmethod
+    def _passage_evidence(oc: _LegOutcome) -> List[Dict[str, Any]]:
+        """Actual first traversal per passage; segment indices are zero-based."""
+        evidence = []
+        seen = set()
+        for segment_number, seg in enumerate(oc.segments, start=1):
+            for event in seg.passage_events:
+                if event.passage_id in seen:
+                    continue
+                seen.add(event.passage_id)
+                item = {"passage_id": event.passage_id, "method": event.method,
+                        "routing_segment": segment_number, "edge_index": event.segment_index,
+                        "start_node": list(event.start_node), "end_node": list(event.end_node)}
+                if event.network_tag:
+                    item["network_tag"] = event.network_tag
+                evidence.append(item)
+        return evidence
 
     # ======================================================================
     # response helpers
@@ -712,8 +738,7 @@ class VoyagePlanner:
                 role = "origin"
             else:
                 node, snap = oc.segments[i - 1].destination_node, oc.segments[i - 1].destination_snap_nm
-                role = ("destination" if i == last else
-                        "required_passage" if stop.kind == "passage" and oc.parsed.required else "waypoint")
+                role = "destination" if i == last else "waypoint"
             pts.append({
                 "sequence": i + 1, "role": role, "type": stop.kind,
                 "id": stop.ident, "name": stop.name,
@@ -725,7 +750,7 @@ class VoyagePlanner:
 
     def _assumptions(self, leg: _ParsedLeg, chain: List[_Stop]) -> List[str]:
         a = ["Distances are shortest paths on the searoute-py maritime network, in nautical miles.",
-             "Each requested point is snapped to the nearest network node; the access distance to that "
+             "Each requested point is snapped to the nearest network node by spherical distance; the access distance to that "
              "node is not included in distance_nm.",
              "The Arctic 'northwest' passage is blocked by default (searoute-py default)."]
         kinds = {s.kind for s in chain}
@@ -743,9 +768,9 @@ class VoyagePlanner:
                 if note:
                     a.append(f"{s.ident} (data review, T02): {note}")
         for pid in leg.required:
-            p = self.data.passages[pid]
-            a.append(f"Required passage {pid} is enforced by routing via its reference point "
-                     f"({p.latitude}, {p.longitude}); the total is the sum of the legs either side of it.")
+            method = ("crossing its geographic cape gate" if pid in CAPE_GATE_PASSAGES else
+                      f"traversing a network edge tagged '{PASSAGE_TO_SEAROUTE_TAG[pid]}'")
+            a.append(f"Required passage {pid} is verified by {method}; no reference waypoint is forced.")
         for pid in leg.excluded:
             if pid in PASSAGE_TO_SEAROUTE_TAG:
                 a.append(f"Excluded passage {pid} is enforced by blocking the searoute network edges tagged "
@@ -754,6 +779,12 @@ class VoyagePlanner:
                 p = self.data.passages[pid]
                 a.append(f"Excluded cape {pid} is enforced by blocking every network edge that crosses the "
                          f"meridian {p.longitude} south of latitude {p.latitude} (a route cannot round the cape).")
+        a.append("Cape detection and exclusion use the same team-defined geographic gates; "
+                 "passage labels describe model traversal, not official navigational clearance.")
+        a.append("Canal and strait evidence means use of at least one tagged edge; it does not certify full end-to-end transit. The continuous route_geometry may unwrap longitude for maps; route_geometry_geojson is dateline-cut for standard GIS consumers.")
+        if leg.required:
+            a.append("Shortest permitted graph path is reused if compliant; otherwise a state-aware "
+                     "shortest-path search enforces actual traversal of all required passages.")
         if leg.via:
             a.append("User waypoints are visited in the order given; the distance is the sum of the legs.")
         return a

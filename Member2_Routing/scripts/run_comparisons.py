@@ -36,7 +36,7 @@ def main() -> int:
                          f"{', '.join(o['passages_used']) or '-'} | {o['extra_distance_vs_shortest_nm']:+,.1f} |")
         lines.append(f"| | **Difference** | **{r['distance_difference_nm']:,.1f}** | shortest: {r['shortest_option']} | |")
     lines += ["", "Rotterdam-Durban: the Cape of Good Hope route is *shorter* than the Suez route in this network, "
-              "so excluding Suez does not lengthen the voyage (see docs/T32).",
+              "so excluding Suez does not lengthen the ordinary voyage. Required Cape uses the already-compliant shortest path; see T30.",
               "Limitation: distances come from the same searoute-py 1.6.0 network as the benchmark baseline; "
               "they show consistency, not independent accuracy."]
     os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)

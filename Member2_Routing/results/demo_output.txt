@@ -1,0 +1,72 @@
+GET /health -> {'status': 'ok', 'calculation_version': '0.1.0'}
+
+### T06 port-to-port: Singapore -> Rotterdam
+  total: 8,368.2 nm   passages: ['MALACCA', 'SUEZ', 'GIBRALTAR']
+  by sub-leg: [8368.2] | unconstrained: None
+
+### T06 by name/alias: Port of Santos -> Singapore
+  total: 9,060.4 nm   passages: ['CAPE_GOOD_HOPE']
+  by sub-leg: [9060.4] | unconstrained: None
+
+### T07 position-to-port: POS_001 (South China Sea) -> Singapore
+  total: 720.8 nm   passages: []
+  by sub-leg: [720.8] | unconstrained: None
+  warning: South China Sea sample is 124.0 nm from the nearest routing-network node; that access distance is not included in distance_nm.
+
+### T07 raw coordinates -> Singapore
+  total: 720.8 nm   passages: []
+  by sub-leg: [720.8] | unconstrained: None
+  warning: 10.000, 114.000 is 124.0 nm from the nearest routing-network node; that access distance is not included in distance_nm.
+
+### T08 multi-leg: Singapore > Hong Kong > Colombo > Durban
+  total: 8,271.0 nm   passages: ['MALACCA']
+    leg 1: Singapore -> Hong Kong: 1,438.8 nm  []
+    leg 2: Hong Kong -> Colombo: 3,037.9 nm  ['MALACCA']
+    leg 3: Colombo -> Durban: 3,794.3 nm  []
+  warning: Leg 1: Hong Kong is 14.1 nm from the nearest routing-network node; that access distance is not included in distance_nm. Its approach point is pending geographic review (T03).
+  warning: Leg 2: Hong Kong is 14.1 nm from the nearest routing-network node; that access distance is not included in distance_nm. Its approach point is pending geographic review (T03).
+
+### T18 required: Rotterdam -> Durban via Suez
+  total: 7,943.3 nm   passages: ['GIBRALTAR', 'SUEZ']
+  by sub-leg: [7943.3] | unconstrained: 7018.4
+
+### T18 required: Rotterdam -> Durban via Cape of Good Hope
+  total: 7,018.4 nm   passages: ['CAPE_GOOD_HOPE']
+  by sub-leg: [7018.4] | unconstrained: 7018.4
+
+### T17 excluded: Houston -> Tocopilla, Panama excluded
+  total: 9,773.2 nm   passages: []
+  by sub-leg: [9773.2] | unconstrained: 3594.3
+  warning: Tocopilla is 114.2 nm from the nearest routing-network node; that access distance is not included in distance_nm. Its approach point is pending geographic review (T03).
+  warning: The constrained route is more than 50% longer than the unconstrained route; check that the passage constraints are intended.
+
+### T17+T18 BM_006: Houston -> Tocopilla via Cape Horn, Panama excluded
+  total: 9,972.6 nm   passages: ['CAPE_HORN']
+  by sub-leg: [9972.6] | unconstrained: 3594.3
+  warning: Tocopilla is 114.2 nm from the nearest routing-network node; that access distance is not included in distance_nm. Its approach point is pending geographic review (T03).
+  warning: The constrained route is more than 50% longer than the unconstrained route; check that the passage constraints are intended.
+
+### T17 excluded cape: Rotterdam -> Durban, Cape of Good Hope excluded (forces Suez)
+  total: 7,943.3 nm   passages: ['GIBRALTAR', 'SUEZ']
+  by sub-leg: [7943.3] | unconstrained: 7018.4
+
+### T17 excluded cape: Houston -> Tocopilla, Panama + Cape Horn excluded (Strait of Magellan)
+  total: 9,773.2 nm   passages: []
+  by sub-leg: [9773.2] | unconstrained: 3594.3
+  warning: Tocopilla is 114.2 nm from the nearest routing-network node; that access distance is not included in distance_nm. Its approach point is pending geographic review (T03).
+  warning: The constrained route is more than 50% longer than the unconstrained route; check that the passage constraints are intended.
+
+### Synopsis example: Houston > Tocopilla (Panama), Tocopilla > Durban (Cape Horn)
+  total: 10,652.2 nm   passages: ['PANAMA', 'CAPE_HORN', 'CAPE_GOOD_HOPE']
+    leg 1: Houston -> Tocopilla: 3,594.3 nm  ['PANAMA']
+    leg 2: Tocopilla -> Durban: 7,057.9 nm  ['CAPE_HORN', 'CAPE_GOOD_HOPE']
+  warning: Leg 1: Tocopilla is 114.2 nm from the nearest routing-network node; that access distance is not included in distance_nm. Its approach point is pending geographic review (T03).
+  warning: Leg 2: Tocopilla is 114.2 nm from the nearest routing-network node; that access distance is not included in distance_nm. Its approach point is pending geographic review (T03).
+
+--- error handling (API spec section 8) ---
+              unknown port: {"status": "error", "error_code": "PORT_NOT_FOUND", "message": "The supplied origin port ID was not found: 'XXXXX'.", "warnings": []}
+       missing destination: {"status": "error", "error_code": "MISSING_DESTINATION", "message": "No destination was supplied (use destination_port_id or destination_coordinates).
+           bad coordinates: {"status": "error", "error_code": "INVALID_COORDINATES", "message": "Invalid origin coordinates: latitude must be between -90 and 90.", "warnings": []
+           unknown passage: {"status": "error", "error_code": "INVALID_PASSAGE", "message": "Unknown passage 'ATLANTIS' in required_passage. Valid passages: PANAMA, SUEZ, CAPE_HO
+       required = excluded: {"status": "error", "error_code": "INVALID_REQUEST", "message": "SUEZ cannot be both required and excluded.", "warnings": []}
+           no route exists: {"status": "error", "error_code": "ROUTE_NOT_FOUND", "message": "No sea route exists with the current passage restrictions.", "warnings": []}

@@ -19,17 +19,17 @@ searoute-py 1.6.0: 9708 nodes, 15970 edges
 
 == 2. Distance from each requested point to the nearest network node (nm) ==
 (searoute silently starts/ends the route at that node; the distance is NOT in the result)
-   114.2  port     CLTOQ           Tocopilla  <-- above 25 nm warning threshold
-    51.0  port     ZARCB           Richards Bay  <-- above 25 nm warning threshold
-    36.7  passage  MALACCA         Strait of Malacca  <-- above 25 nm warning threshold
-    32.4  port     PECLL           Callao  <-- above 25 nm warning threshold
-    29.9  passage  CAPE_GOOD_HOPE  Cape of Good Hope  <-- above 25 nm warning threshold
-    18.8  port     CLVAP           Valparaiso
-    17.2  port     ARBUE           Buenos Aires
-    17.2  port     CNSHA           Shanghai
-    15.2  port     EGSUZ           Suez
-    14.1  port     HKHKG           Hong Kong
-    11.0  passage  SUEZ            Suez Canal
+   114.2  port     CLTOQ           Tocopilla  <-- above 10 nm warning threshold
+    51.0  port     ZARCB           Richards Bay  <-- above 10 nm warning threshold
+    36.7  passage  MALACCA         Strait of Malacca  <-- above 10 nm warning threshold
+    32.4  port     PECLL           Callao  <-- above 10 nm warning threshold
+    29.9  passage  CAPE_GOOD_HOPE  Cape of Good Hope  <-- above 10 nm warning threshold
+    18.8  port     CLVAP           Valparaiso  <-- above 10 nm warning threshold
+    17.2  port     ARBUE           Buenos Aires  <-- above 10 nm warning threshold
+    17.2  port     CNSHA           Shanghai  <-- above 10 nm warning threshold
+    15.2  port     EGSUZ           Suez  <-- above 10 nm warning threshold
+    14.1  port     HKHKG           Hong Kong  <-- above 10 nm warning threshold
+    11.0  passage  SUEZ            Suez Canal  <-- above 10 nm warning threshold
      9.1  port     PAMIT           Colon
      7.7  passage  GIBRALTAR       Gibraltar Strait
      7.2  port     ZADUR           Durban

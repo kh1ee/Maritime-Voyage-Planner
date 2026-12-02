@@ -41,7 +41,7 @@ for p in planner.data.passages.values():
     node = M.kdtree.query([p.longitude, p.latitude])
     rows.append((haversine_nm((p.longitude, p.latitude), tuple(node)), "passage", p.passage_id, p.passage_name))
 for d, kind, ident, name in sorted(rows, reverse=True):
-    flag = "  <-- above 25 nm warning threshold" if d > 25 else ""
+    flag = "  <-- above 10 nm warning threshold" if d > 10 else ""
     print(f"  {d:6.1f}  {kind:<8} {ident:<15} {name}{flag}")
 
 print("\n== 3. Effect of blocking one tag (nautical miles) ==")

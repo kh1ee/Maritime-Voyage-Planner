@@ -151,11 +151,14 @@ def local_engine():
 
 
 def route_namespace(result):
+    excluded = result.get("excluded_passage") or []
+    if isinstance(excluded, str):
+        excluded = [excluded]
     return SimpleNamespace(
         properties={"length": result["distance_nm"]},
         geometry=result["route_geometry"],
         passages_used=list(result.get("passages_used") or []),
-        excluded=list(result.get("excluded_passage") or []),
+        excluded=list(excluded),
         warnings=[w for w in result.get("warnings", []) if not w.startswith("Academic estimate")],
         unconstrained_nm=result.get("unconstrained_distance_nm"),
     )
@@ -166,7 +169,7 @@ def api_route(origin, destination, excluded_passages):
     if excluded_passages:
         payload["excluded_passage"] = [passage.upper() for passage in excluded_passages]
     api_url = os.environ.get(
-        "VOYAGE_API_URL", "https://maritime-voyage-planner.onrender.com"
+        "VOYAGE_API_URL", "local"
     ).rstrip("/")
     if api_url.lower() == "local":
         # VOYAGE_API_URL=local runs the engine in this process (no network);
@@ -193,6 +196,8 @@ def api_route(origin, destination, excluded_passages):
     except (URLError, TimeoutError) as error:
         raise ValueError("Could not reach the routing API. Please try again shortly.") from error
 
+    if result.get("status") == "error":
+        raise ValueError(result.get("message", "Routing failed."))
     return route_namespace(result)
 
 
@@ -656,10 +661,12 @@ def validate_route_result(route):
                 "The route contains an invalid coordinate."
             )
 
-        validate_coordinates(
-            coordinate[0],
-            coordinate[1]
-        )
+        # The map LineString deliberately unwraps longitudes at the dateline.
+        # Validate the equivalent canonical input longitude, not its world copy.
+        lon, lat = coordinate[:2]
+        if not math.isfinite(lon):
+            raise ValueError("The route contains an invalid longitude.")
+        validate_coordinates((lon + 180) % 360 - 180, lat)
 
     return distance
 

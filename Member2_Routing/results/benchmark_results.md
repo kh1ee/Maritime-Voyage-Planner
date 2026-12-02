@@ -1,4 +1,4 @@
-# Benchmark validation - routing engine 0.1.0
+# Benchmark validation - routing engine 0.1.0-t30.2
 
 Routing library: searoute-py 1.6.0 (9708 nodes / 15970 edges), units: nautical miles, default restrictions: ['northwest'], endpoint snapping not added to distance.
 
@@ -11,7 +11,7 @@ Routing library: searoute-py 1.6.0 (9708 nodes / 15970 edges), units: nautical m
 | BM_005 | Houston to Tocopilla via Panama | via PANAMA | 3,594 | 3,594.3 | +0.3 | ±250 | PASS |
 | BM_006 | Houston to Tocopilla via Cape Horn | via CAPE_HORN, excl. PANAMA | 9,973 | 9,972.6 | -0.4 | ±250 | PASS |
 | BM_007 | Rotterdam to Durban via Suez | via SUEZ | 7,943 | 7,943.3 | +0.3 | ±250 | PASS |
-| BM_008 | Rotterdam to Durban via Cape | via CAPE_GOOD_HOPE | 7,179 | 7,178.8 | -0.2 | ±250 | PASS |
+| BM_008 | Rotterdam to Durban via Cape | via CAPE_GOOD_HOPE | 7,179 | 7,018.4 | -160.6 | ±250 | PASS |
 | BM_009 | Synthetic position to Singapore | - | 721 | 720.8 | -0.2 | ±150 | PASS |
 | BM_010 | Multi-leg Asia-Africa voyage | - | 8,271 | 8,271.0 | +0.0 | ±300 | PASS |
 

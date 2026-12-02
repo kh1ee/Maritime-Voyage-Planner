@@ -23,10 +23,10 @@ def main() -> int:
 
     engine = planner.backend.engine_info()
     with open(os.path.join(ROOT, "results", "benchmark_results.json"), "w") as fh:
-        json.dump({"engine": engine, "workbook": planner.data.source_path,
+        json.dump({"engine": engine, "workbook": os.path.relpath(planner.data.source_path, ROOT),
                    "data_notes": planner.data.data_notes, "benchmarks": rows}, fh, indent=2, default=str)
 
-    lines = [f"# Benchmark validation - routing engine {planner.health()['calculation_version']}", "",
+    lines = [f"# Benchmark validation - routing engine {engine['revision']}", "",
              f"Routing library: {engine['name']} {engine['version']} "
              f"({engine.get('network_nodes')} nodes / {engine.get('network_edges')} edges), units: nautical miles, "
              f"default restrictions: {engine['default_restrictions']}, endpoint snapping not added to distance.", "",

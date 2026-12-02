@@ -59,3 +59,48 @@ def distance_to_path_nm(p: LonLat, path: Sequence[Sequence[float]]) -> Tuple[flo
         if d < best:
             best, best_i = d, i
     return best, best_i
+
+
+def standard_geojson(path: Sequence[Sequence[float]]) -> dict:
+    """Dateline-cut geometry for strict GeoJSON consumers.
+
+    Preserve the original continuous LineString separately for map clients and
+    edge-index evidence. Cut only at the antimeridian; add a great-circle
+    intersection on each side. This does not alter the routed distance.
+    """
+    from .gates import crossing_latitude
+    if len(path) < 2:
+        raise ValueError("A route requires at least two coordinates")
+    parts = []
+    # Use the first non-stationary edge to select the initial longitude wrap.
+    x0, y0 = path[0]
+    shift = 360 * math.floor((x0 + 180) / 360)
+    if abs(x0-shift+180) < 1e-9:
+        next_x = next((x for x, _ in path[1:] if abs(x-x0)>1e-9), x0)
+        if next_x < x0:
+            shift -= 360
+    part = [[x0-shift,y0]]
+    for (a,b),(x,y) in zip(path,path[1:]):
+        local = x-shift
+        if local > 180+1e-9 or local < -180-1e-9:
+            boundary = 180 if local>180 else -180
+            seam = shift+boundary
+            cy = crossing_latitude((a,b),(x,y),seam)
+            if cy is None:  # defensive only; the segment straddles the seam
+                cy = b+(y-b)*(seam-a)/(x-a)
+            end = [boundary,cy]
+            if part[-1] != end:
+                part.append(end)
+            if len(part)>=2:
+                parts.append(part)
+            part = [[-boundary,cy]]
+            shift += 360 if boundary==180 else -360
+            local = x-shift
+        point=[max(-180,min(180,local)),y]
+        if point!=part[-1] or len(path)==2:
+            part.append(point)
+    if len(part)==1 and not parts:
+        part.append(part[0][:])
+    if len(part)>=2:
+        parts.append(part)
+    return {"type":"LineString","coordinates":parts[0]} if len(parts)==1 else {"type":"MultiLineString","coordinates":parts}

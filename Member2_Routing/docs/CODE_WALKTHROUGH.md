@@ -25,7 +25,7 @@ middle: it turns "Houston to Tocopilla via Panama" into numbers + a line to draw
 | T08 | Multi-leg + total | `VoyagePlanner.multi_leg()` → `voyage()` |
 | T16 | Understand the searoute network | `scripts/t16_network_probe.py`, `docs/T16_network_findings.md` |
 | T17 | Exclude passages | `excluded_passage` handling in `_compute_leg()`; capes via `gates.py` |
-| T18 | Require passages | `required_passage` handling, `_order_required()` |
+| T18 | Require passages | `required_passage` handling, `backend._required_path()` |
 | T32 | Routing methodology document | `docs/T32_routing_methodology.md` (draft) |
 
 ## 3. How `searoute` works - the one idea you must have
@@ -36,27 +36,21 @@ Consequences that shaped every design decision:
 
 * It does **not** start at your exact coordinate - it starts at the nearest dot. Tocopilla's nearest dot is **114 nm**
   away. That gap is not in the distance. (We measure and report it.)
-* It has **no concept of "go through Suez"**. A few lines are *labelled* ("panama", "suez"…) and you may *forbid* labelled
-  lines. To force a passage we route A→passage→B ourselves and add the two distances (that is also how Cargill built the
-  benchmark answers).
-* Capes (Cape Horn, Good Hope) have **no labelled lines at all**. They can be forced like any passage (route through the
-  point). To *forbid* one we draw a **gate** - a line down the cape's meridian from the cape to the pole - and block every
-  network line that crosses it in a private copy of the map (`gates.py`). A route cannot get from one ocean to the other
-  round the cape without crossing that line. Without a cape exclusion the normal map is used.
+* Native searoute has no **must-use** feature. Our corrected code first checks whether its shortest permitted path traverses every required passage. If not, state-aware Dijkstra searches for the shortest qualifying path, rather than forcing reference waypoints.
+* Capes have no dedicated native labels. We define gates from each cape south to the pole. The same crossing predicate governs requiring, excluding and detecting capes. Exclusions hide edges without mutating their native tags.
 * If everything is forbidden it quietly returns **0 nm** instead of an error - dangerous, so we catch it.
 
 ## 4. File-by-file
 
 | File | Role |
 |---|---|
-| `voyage_planner/config.py` | All constants/decisions in one place: version `0.1.0`, passage→tag table, thresholds (10 nm snap warning = Member 1's T03 trigger, 50 nm cape detection) |
+| `voyage_planner/config.py` | All constants/decisions in one place: API version `0.1.0`, routing revision, passage→tag table and 10 NM snap-warning threshold |
 | `voyage_planner/errors.py` | `VoyagePlannerError` with the 7 spec error codes; `.to_dict()` is the exact JSON error body |
-| `voyage_planner/gates.py` | Cape exclusion: builds a "gate" along a cape's meridian and a private network copy with the crossing edges blocked |
-| `voyage_planner/geo.py` | Haversine distance and point-to-line distance (used to see if a route passes near a cape) |
+| `voyage_planner/gates.py` | Shared geographic gate predicate for detection, requirement and exclusion |
+| `voyage_planner/geo.py` | Haversine distance for snapping and point-to-line distance for diagnostic comparisons |
 | `voyage_planner/data.py` | Reads the Excel workbook. Cleans the oddities (numbers stored as text, `" "` blanks), builds the lookup by id / UN-LOCODE / name / alias (also accepts the team's decided aliases: GIGIB for Gibraltar, CNSGH for Shanghai, Manzanillo for PAMIT), and loads Member 1's T02/T03 review flags from `data/port_review.json` - flags only, supplied IDs and coordinates are never changed |
-| `voyage_planner/backend.py` | The **only** file that talks to searoute. Adds: no-path detection, snap measurement, caching, a thread lock, coordinate validation |
+| `voyage_planner/backend.py` | The **only** file that talks to searoute. Adds: graph search with request-local restrictions, state-aware required traversal, no-path detection, snapping and caching |
 | `voyage_planner/engine.py` | The service: parsing/validation, leg planning, required/excluded passages, aggregation, building the response, and `compare()` (spec section 7) |
-| `voyage_planner/gates.py` | Cape exclusion: builds a private copy of the network with the lines that round a cape blocked |
 | `app.py` | Streamlit app: port-to-port, multi-leg, position-to-port; exclusion selector for all six passages; highlighted exclusion routes |
 | `voyage_planner/benchmarks.py` | Turns each benchmark row into a request and compares with Cargill's expected value |
 | `scripts/run_benchmarks.py` | Produces `results/benchmark_results.md/json` (evidence for the validation report) |
@@ -64,7 +58,7 @@ Consequences that shaped every design decision:
 | `scripts/build_port_review.py` | Rebuilds `data/port_review.json` from Member 1's results |
 | `scripts/demo.py` | Prints example calls; good for rehearsing the midterm/final demo |
 | `scripts/t16_network_probe.py` | Re-creates the T16 evidence |
-| `tests/test_engine.py` | 117 tests: data, benchmarks, spec shapes, errors, passages, capes, concurrency, Member 1 review flags, comparison |
+| `tests/test_engine.py` | 126 tests: data, benchmarks, spec shapes, errors, passages, capes, concurrency, Member 1 review flags, comparison |
 | `tests/test_ui.py` | 24 tests that click through the real app (AppTest): exclusion selector, highlighting, Calculate then Compare, errors, exports |
 | `member1_review/` | Member 1's reviewed T02/T03/T13 scripts, tests and results, kept as supplied |
 
@@ -75,9 +69,9 @@ Consequences that shaped every design decision:
 1. **`route()`** → `_check_request` (is it a dict? version OK?).
 2. **`_parse_leg`** → `_resolve_endpoint` looks up "USHOU" (Houston 29.73, −95.0) and "CLTOQ" (Tocopilla −22.09, −70.2);
    `_normalise_passages` turns `"PANAMA"` into `["PANAMA"]` and checks it exists.
-3. **`_compute_leg`** builds the chain `Houston → Panama Canal point (9.08, −79.68) → Tocopilla`.
-4. For each pair it calls **`backend.shortest_leg()`** → searoute. Results: 1,534.6 nm + 2,059.7 nm.
-5. Segment distances are rounded and summed → **3,594.3 nm**; the two polylines are joined into one GeoJSON line.
+3. **`_compute_leg`** keeps Houston and Tocopilla as actual routing endpoints, without inserting Panama as a physical waypoint.
+4. **`backend.shortest_leg()`** finds the shortest permitted graph path and checks tagged edges. The ordinary route already traverses Panama, so it is reused.
+5. Geometry length is measured in nautical miles and rounded to 0.1 NM → **3,594.3 NM**.
 6. Checks & labels: tags crossed = `panama` → `passages_used: ["PANAMA"]`; Tocopilla snaps 114.2 nm → warning;
    unconstrained route computed for comparison (3,594.3 - Panama is already shortest).
 7. Response assembled in the spec's shape + `routing_points`, `assumptions`, `warnings`, `calculation_version`, engine info.
@@ -87,8 +81,8 @@ the south of South America (9,773 nm).
 
 ## 6. Things you can say confidently in the team
 
-* "All 10 benchmarks pass, max deviation 0.4 nm - but that is expected because Cargill generated them with the same library."
-* "Capes can be required (waypoint) or excluded (a meridian gate blocks every line that rounds them); canals are excluded by blocking labelled lines."
+* "All 10 benchmarks remain within tolerance; BM_008 differs by −160.6 NM from the old baseline after removing the unnecessary waypoint detour."
+* "Capes use the same meridian gate for requirements, exclusions and detection; canals use native edge tags."
 * "Tocopilla is 114 nm from the nearest network node, so BM_005/BM_006 distances to Tocopilla may be understated by up to
   roughly that much (only on the access leg; well inside the ±250 nm tolerance)."
 * "Member 1's reviewed T03 shows all 29 ports route, but eight start more than 10 nm from the network; the approach points are still unapproved. The engine warns on each of those routes."
@@ -100,7 +94,7 @@ the south of South America (9,773 nm).
 pip install -r requirements.txt           # searoute==1.6.0, openpyxl, pytest (+ streamlit, pandas, folium for the app)
 python3 scripts/run_benchmarks.py          # 10/10 table
 python3 scripts/demo.py                    # guided tour
-python3 -m pytest -q                       # 148 tests (117 engine, 24 app, 7 Member 1)
+python3 -m pytest -q                       # 133 engine/data tests passed here; UI module skipped
 python3 scripts/run_comparisons.py         # T20 comparisons
 streamlit run app.py                       # the app (VOYAGE_API_URL=local runs the engine in-process)
 ```
@@ -125,6 +119,6 @@ p.handle_route({"origin_port_id": "XX", "destination_port_id": "SGSIN"})      # 
   warnings (such as the 114 nm Tocopilla snap).
 * **Compare Routes** (all modes) calls the engine twice - no exclusions, then your exclusions - and shows both, the difference,
   and a "Passages used" column; the restricted route is the highlighted one.
-* **Where results come from.** Default: the hosted API (`VOYAGE_API_URL`, as in PR #3). `VOYAGE_API_URL=local`: the same engine
+* **Where results come from.** Default: `VOYAGE_API_URL=local`; set an explicit URL for the final hosted API. Local mode uses the same engine
   in-process. Either way the app only formats what the engine returns; it never calculates a distance itself (other than
   dividing by speed for sailing time).

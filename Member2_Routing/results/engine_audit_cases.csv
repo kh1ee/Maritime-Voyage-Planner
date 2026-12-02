@@ -1,0 +1,1759 @@
+case,category,details,distance_nm,graph_weight,oracle_weight,passages,passed,status
+CAPE_HORN,gate_edge_scan,15970 edges; 0 disagreements,,,,,True,
+CAPE_GOOD_HOPE,gate_edge_scan,15970 edges; 0 disagreements,,,,,True,
+SGSIN->USHOU,all_directed_ports,,11757.0,21773.8,21773.8,MALACCA|SUEZ|GIBRALTAR,True,success
+SGSIN->NLRTM,all_directed_ports,,8368.2,15497.7,15497.7,MALACCA|SUEZ|GIBRALTAR,True,success
+SGSIN->ZADUR,all_directed_ports,,4943.3,9155.0,9155.0,MALACCA,True,success
+SGSIN->CLTOQ,all_directed_ports,,10898.2,20183.3,20183.3,,True,success
+SGSIN->USNYC,all_directed_ports,,10181.7,18856.6,18856.6,MALACCA|SUEZ|GIBRALTAR,True,success
+SGSIN->BRSSZ,all_directed_ports,,9060.4,16779.6,16779.6,CAPE_GOOD_HOPE,True,success
+SGSIN->CNSHA,all_directed_ports,,2213.5,4099.2,4099.2,,True,success
+SGSIN->HKHKG,all_directed_ports,,1438.8,2664.7,2664.7,,True,success
+SGSIN->LKCMB,all_directed_ports,,1604.9,2972.2,2972.2,MALACCA,True,success
+SGSIN->INBOM,all_directed_ports,,2510.9,4650.1,4650.1,MALACCA,True,success
+SGSIN->AEFJR,all_directed_ports,,3362.8,6227.7,6227.7,MALACCA,True,success
+SGSIN->EGPSD,all_directed_ports,,5072.4,9394.0,9394.0,MALACCA|SUEZ,True,success
+SGSIN->EGSUZ,all_directed_ports,,4968.9,9202.3,9202.3,MALACCA|SUEZ,True,success
+SGSIN->GIIBZ,all_directed_ports,,6992.8,12950.6,12950.6,MALACCA|SUEZ|GIBRALTAR,True,success
+SGSIN->ESALG,all_directed_ports,,6997.3,12959.0,12959.0,MALACCA|SUEZ|GIBRALTAR,True,success
+SGSIN->ZACPT,all_directed_ports,,5712.5,10579.5,10579.5,CAPE_GOOD_HOPE,True,success
+SGSIN->ZARCB,all_directed_ports,,4922.9,9117.2,9117.2,MALACCA,True,success
+SGSIN->AUFRE,all_directed_ports,,2332.9,4320.7,4320.7,,True,success
+SGSIN->AUMEL,all_directed_ports,,3936.0,7289.5,7289.5,,True,success
+SGSIN->AUSYD,all_directed_ports,,4222.5,7820.0,7820.0,,True,success
+SGSIN->PAPTY,all_directed_ports,,10669.3,19759.6,19759.6,PANAMA,True,success
+SGSIN->PAMIT,all_directed_ports,,10694.1,19805.4,19805.4,PANAMA,True,success
+SGSIN->CLVAP,all_directed_ports,,10302.9,19081.1,19081.1,,True,success
+SGSIN->PECLL,all_directed_ports,,10857.6,20108.0,20108.0,,True,success
+SGSIN->ARBUE,all_directed_ports,,9264.4,17157.9,17157.9,CAPE_GOOD_HOPE,True,success
+SGSIN->BRRIO,all_directed_ports,,8919.3,16518.4,16518.4,CAPE_GOOD_HOPE,True,success
+SGSIN->DEHAM,all_directed_ports,,8634.2,15990.4,15990.4,MALACCA|SUEZ|GIBRALTAR,True,success
+SGSIN->BEANR,all_directed_ports,,8361.7,15485.8,15485.8,MALACCA|SUEZ|GIBRALTAR,True,success
+USHOU->SGSIN,all_directed_ports,,11757.0,21773.8,21773.8,GIBRALTAR|SUEZ|MALACCA,True,success
+USHOU->NLRTM,all_directed_ports,,5041.2,9335.9,9335.9,,True,success
+USHOU->ZADUR,all_directed_ports,,8315.5,15400.1,15400.1,CAPE_GOOD_HOPE,True,success
+USHOU->CLTOQ,all_directed_ports,,3594.3,6656.6,6656.6,PANAMA,True,success
+USHOU->USNYC,all_directed_ports,,1909.7,3536.3,3536.3,,True,success
+USHOU->BRSSZ,all_directed_ports,,5611.9,10393.1,10393.1,,True,success
+USHOU->CNSHA,all_directed_ports,,10197.9,18886.4,18886.4,PANAMA,True,success
+USHOU->HKHKG,all_directed_ports,,10875.1,20140.3,20140.3,PANAMA,True,success
+USHOU->LKCMB,all_directed_ports,,10209.7,18908.5,18908.5,GIBRALTAR|SUEZ,True,success
+USHOU->INBOM,all_directed_ports,,9754.2,18064.8,18064.8,GIBRALTAR|SUEZ,True,success
+USHOU->AEFJR,all_directed_ports,,9515.2,17622.1,17622.1,GIBRALTAR|SUEZ,True,success
+USHOU->EGPSD,all_directed_ports,,6684.6,12379.8,12379.8,GIBRALTAR,True,success
+USHOU->EGSUZ,all_directed_ports,,6788.1,12571.5,12571.5,GIBRALTAR|SUEZ,True,success
+USHOU->GIIBZ,all_directed_ports,,4782.2,8856.6,8856.6,GIBRALTAR,True,success
+USHOU->ESALG,all_directed_ports,,4781.3,8854.8,8854.8,GIBRALTAR,True,success
+USHOU->ZACPT,all_directed_ports,,7601.3,14077.4,14077.4,,True,success
+USHOU->ZARCB,all_directed_ports,,8436.3,15623.7,15623.7,CAPE_GOOD_HOPE,True,success
+USHOU->AUFRE,all_directed_ports,,11248.9,20832.7,20832.7,PANAMA,True,success
+USHOU->AUMEL,all_directed_ports,,9686.2,17938.8,17938.8,PANAMA,True,success
+USHOU->AUSYD,all_directed_ports,,9377.8,17367.5,17367.5,PANAMA,True,success
+USHOU->PAPTY,all_directed_ports,,1543.9,2859.0,2859.0,PANAMA,True,success
+USHOU->PAMIT,all_directed_ports,,1519.1,2813.2,2813.2,PANAMA,True,success
+USHOU->CLVAP,all_directed_ports,,4201.9,7781.7,7781.7,PANAMA,True,success
+USHOU->PECLL,all_directed_ports,,2930.3,5426.7,5426.7,PANAMA,True,success
+USHOU->ARBUE,all_directed_ports,,6502.3,12042.1,12042.1,,True,success
+USHOU->BRRIO,all_directed_ports,,5419.2,10036.1,10036.1,,True,success
+USHOU->DEHAM,all_directed_ports,,5241.3,9706.2,9706.2,,True,success
+USHOU->BEANR,all_directed_ports,,5034.7,9324.0,9324.0,,True,success
+NLRTM->SGSIN,all_directed_ports,,8368.2,15497.7,15497.7,GIBRALTAR|SUEZ|MALACCA,True,success
+NLRTM->USHOU,all_directed_ports,,5041.2,9335.9,9335.9,,True,success
+NLRTM->ZADUR,all_directed_ports,,7018.4,12998.3,12998.3,CAPE_GOOD_HOPE,True,success
+NLRTM->CLTOQ,all_directed_ports,,6892.2,12764.4,12764.4,PANAMA,True,success
+NLRTM->USNYC,all_directed_ports,,3306.9,6124.6,6124.6,,True,success
+NLRTM->BRSSZ,all_directed_ports,,5484.3,10157.4,10157.4,,True,success
+NLRTM->CNSHA,all_directed_ports,,10575.9,19586.2,19586.2,GIBRALTAR|SUEZ|MALACCA,True,success
+NLRTM->HKHKG,all_directed_ports,,9801.1,18151.7,18151.7,GIBRALTAR|SUEZ|MALACCA,True,success
+NLRTM->LKCMB,all_directed_ports,,6820.9,12632.4,12632.4,GIBRALTAR|SUEZ,True,success
+NLRTM->INBOM,all_directed_ports,,6365.4,11788.7,11788.7,GIBRALTAR|SUEZ,True,success
+NLRTM->AEFJR,all_directed_ports,,6126.4,11346.0,11346.0,GIBRALTAR|SUEZ,True,success
+NLRTM->EGPSD,all_directed_ports,,3295.8,6103.7,6103.7,GIBRALTAR,True,success
+NLRTM->EGSUZ,all_directed_ports,,3399.3,6295.4,6295.4,GIBRALTAR|SUEZ,True,success
+NLRTM->GIIBZ,all_directed_ports,,1393.4,2580.5,2580.5,GIBRALTAR,True,success
+NLRTM->ESALG,all_directed_ports,,1392.5,2578.7,2578.7,GIBRALTAR,True,success
+NLRTM->ZACPT,all_directed_ports,,6304.2,11675.6,11675.6,,True,success
+NLRTM->ZARCB,all_directed_ports,,7139.1,13221.9,13221.9,CAPE_GOOD_HOPE,True,success
+NLRTM->AUFRE,all_directed_ports,,9858.3,18257.4,18257.4,GIBRALTAR|SUEZ,True,success
+NLRTM->AUMEL,all_directed_ports,,11166.4,20680.0,20680.0,GIBRALTAR|SUEZ,True,success
+NLRTM->AUSYD,all_directed_ports,,11661.5,21596.9,21596.9,GIBRALTAR|SUEZ,True,success
+NLRTM->PAPTY,all_directed_ports,,4841.8,8966.8,8966.8,PANAMA,True,success
+NLRTM->PAMIT,all_directed_ports,,4817.0,8921.0,8921.0,PANAMA,True,success
+NLRTM->CLVAP,all_directed_ports,,7499.8,13889.5,13889.5,PANAMA,True,success
+NLRTM->PECLL,all_directed_ports,,6228.2,11534.5,11534.5,PANAMA,True,success
+NLRTM->ARBUE,all_directed_ports,,6374.7,11806.4,11806.4,,True,success
+NLRTM->BRRIO,all_directed_ports,,5291.6,9800.4,9800.4,,True,success
+NLRTM->DEHAM,all_directed_ports,,297.7,551.4,551.4,,True,success
+NLRTM->BEANR,all_directed_ports,,83.6,154.9,154.9,,True,success
+ZADUR->SGSIN,all_directed_ports,,4943.3,9155.0,9155.0,MALACCA,True,success
+ZADUR->USHOU,all_directed_ports,,8315.5,15400.1,15400.1,CAPE_GOOD_HOPE,True,success
+ZADUR->NLRTM,all_directed_ports,,7018.4,12998.3,12998.3,CAPE_GOOD_HOPE,True,success
+ZADUR->CLTOQ,all_directed_ports,,6926.0,12826.8,12826.8,CAPE_GOOD_HOPE,True,success
+ZADUR->USNYC,all_directed_ports,,7644.6,14157.9,14157.9,CAPE_GOOD_HOPE,True,success
+ZADUR->BRSSZ,all_directed_ports,,4222.4,7819.8,7819.8,CAPE_GOOD_HOPE,True,success
+ZADUR->CNSHA,all_directed_ports,,7030.5,13020.0,13020.0,,True,success
+ZADUR->HKHKG,all_directed_ports,,6270.4,11612.6,11612.6,,True,success
+ZADUR->LKCMB,all_directed_ports,,3794.3,7027.0,7027.0,,True,success
+ZADUR->INBOM,all_directed_ports,,3817.0,7069.2,7069.2,,True,success
+ZADUR->AEFJR,all_directed_ports,,3893.3,7210.3,7210.3,,True,success
+ZADUR->EGPSD,all_directed_ports,,4647.5,8607.1,8607.1,SUEZ,True,success
+ZADUR->EGSUZ,all_directed_ports,,4544.0,8415.4,8415.4,SUEZ,True,success
+ZADUR->GIIBZ,all_directed_ports,,5958.9,11036.1,11036.1,CAPE_GOOD_HOPE|GIBRALTAR,True,success
+ZADUR->ESALG,all_directed_ports,,5957.9,11034.3,11034.3,CAPE_GOOD_HOPE|GIBRALTAR,True,success
+ZADUR->ZACPT,all_directed_ports,,874.6,1619.7,1619.7,CAPE_GOOD_HOPE,True,success
+ZADUR->ZARCB,all_directed_ports,,123.0,227.8,227.8,,True,success
+ZADUR->AUFRE,all_directed_ports,,4497.2,8329.1,8329.1,,True,success
+ZADUR->AUMEL,all_directed_ports,,5646.6,10457.8,10457.8,,True,success
+ZADUR->AUSYD,all_directed_ports,,6141.7,11374.7,11374.7,,True,success
+ZADUR->PAPTY,all_directed_ports,,7297.8,13515.8,13515.8,CAPE_GOOD_HOPE|PANAMA,True,success
+ZADUR->PAMIT,all_directed_ports,,7273.1,13470.0,13470.0,CAPE_GOOD_HOPE|PANAMA,True,success
+ZADUR->CLVAP,all_directed_ports,,6142.9,11376.6,11376.6,CAPE_GOOD_HOPE,True,success
+ZADUR->PECLL,all_directed_ports,,7411.9,13726.7,13726.7,CAPE_GOOD_HOPE,True,success
+ZADUR->ARBUE,all_directed_ports,,4560.4,8446.0,8446.0,CAPE_GOOD_HOPE,True,success
+ZADUR->BRRIO,all_directed_ports,,4081.4,7558.6,7558.6,CAPE_GOOD_HOPE,True,success
+ZADUR->DEHAM,all_directed_ports,,7284.4,13491.0,13491.0,CAPE_GOOD_HOPE,True,success
+ZADUR->BEANR,all_directed_ports,,7011.9,12986.4,12986.4,CAPE_GOOD_HOPE,True,success
+CLTOQ->SGSIN,all_directed_ports,,10898.2,20183.3,20183.3,,True,success
+CLTOQ->USHOU,all_directed_ports,,3594.3,6656.6,6656.6,PANAMA,True,success
+CLTOQ->NLRTM,all_directed_ports,,6892.2,12764.4,12764.4,PANAMA,True,success
+CLTOQ->ZADUR,all_directed_ports,,6926.0,12826.8,12826.8,CAPE_GOOD_HOPE,True,success
+CLTOQ->USNYC,all_directed_ports,,4072.2,7541.9,7541.9,PANAMA,True,success
+CLTOQ->BRSSZ,all_directed_ports,,4392.8,8135.4,8135.4,,True,success
+CLTOQ->CNSHA,all_directed_ports,,9994.4,18510.1,18510.1,,True,success
+CLTOQ->HKHKG,all_directed_ports,,10671.6,19764.0,19764.0,,True,success
+CLTOQ->LKCMB,all_directed_ports,,10589.3,19611.4,19611.4,CAPE_GOOD_HOPE,True,success
+CLTOQ->INBOM,all_directed_ports,,10740.7,19891.8,19891.8,CAPE_GOOD_HOPE,True,success
+CLTOQ->AEFJR,all_directed_ports,,10817.0,20032.9,20032.9,CAPE_GOOD_HOPE,True,success
+CLTOQ->EGPSD,all_directed_ports,,8344.6,15454.3,15454.3,PANAMA|GIBRALTAR,True,success
+CLTOQ->EGSUZ,all_directed_ports,,8448.1,15646.0,15646.0,PANAMA|GIBRALTAR|SUEZ,True,success
+CLTOQ->GIIBZ,all_directed_ports,,6442.2,11931.1,11931.1,PANAMA|GIBRALTAR,True,success
+CLTOQ->ESALG,all_directed_ports,,6441.3,11929.3,11929.3,PANAMA|GIBRALTAR,True,success
+CLTOQ->ZACPT,all_directed_ports,,6211.8,11504.1,11504.1,,True,success
+CLTOQ->ZARCB,all_directed_ports,,7046.7,13050.4,13050.4,CAPE_GOOD_HOPE,True,success
+CLTOQ->AUFRE,all_directed_ports,,8648.6,16017.0,16017.0,,True,success
+CLTOQ->AUMEL,all_directed_ports,,7086.0,13123.1,13123.1,,True,success
+CLTOQ->AUSYD,all_directed_ports,,6996.1,12956.5,12956.5,,True,success
+CLTOQ->PAPTY,all_directed_ports,,2050.4,3797.6,3797.6,PANAMA,True,success
+CLTOQ->PAMIT,all_directed_ports,,2075.2,3843.4,3843.4,PANAMA,True,success
+CLTOQ->CLVAP,all_directed_ports,,783.1,1450.2,1450.2,,True,success
+CLTOQ->PECLL,all_directed_ports,,664.0,1229.9,1229.9,,True,success
+CLTOQ->ARBUE,all_directed_ports,,3813.0,7061.5,7061.5,,True,success
+CLTOQ->BRRIO,all_directed_ports,,4579.4,8481.0,8481.0,,True,success
+CLTOQ->DEHAM,all_directed_ports,,7158.2,13257.1,13257.1,PANAMA,True,success
+CLTOQ->BEANR,all_directed_ports,,6885.7,12752.5,12752.5,PANAMA,True,success
+USNYC->SGSIN,all_directed_ports,,10181.7,18856.6,18856.6,GIBRALTAR|SUEZ|MALACCA,True,success
+USNYC->USHOU,all_directed_ports,,1909.7,3536.3,3536.3,,True,success
+USNYC->NLRTM,all_directed_ports,,3306.9,6124.6,6124.6,,True,success
+USNYC->ZADUR,all_directed_ports,,7644.6,14157.9,14157.9,CAPE_GOOD_HOPE,True,success
+USNYC->CLTOQ,all_directed_ports,,4072.2,7541.9,7541.9,PANAMA,True,success
+USNYC->BRSSZ,all_directed_ports,,5032.2,9319.6,9319.6,,True,success
+USNYC->CNSHA,all_directed_ports,,10675.7,19771.7,19771.7,PANAMA,True,success
+USNYC->HKHKG,all_directed_ports,,11353.0,21025.6,21025.6,PANAMA,True,success
+USNYC->LKCMB,all_directed_ports,,8634.5,15991.3,15991.3,GIBRALTAR|SUEZ,True,success
+USNYC->INBOM,all_directed_ports,,8179.0,15147.6,15147.6,GIBRALTAR|SUEZ,True,success
+USNYC->AEFJR,all_directed_ports,,7939.9,14704.9,14704.9,GIBRALTAR|SUEZ,True,success
+USNYC->EGPSD,all_directed_ports,,5109.3,9462.6,9462.6,GIBRALTAR,True,success
+USNYC->EGSUZ,all_directed_ports,,5212.8,9654.3,9654.3,GIBRALTAR|SUEZ,True,success
+USNYC->GIIBZ,all_directed_ports,,3207.0,5939.4,5939.4,GIBRALTAR,True,success
+USNYC->ESALG,all_directed_ports,,3206.0,5937.6,5937.6,GIBRALTAR,True,success
+USNYC->ZACPT,all_directed_ports,,6930.4,12835.2,12835.2,,True,success
+USNYC->ZARCB,all_directed_ports,,7765.3,14381.5,14381.5,CAPE_GOOD_HOPE,True,success
+USNYC->AUFRE,all_directed_ports,,11659.7,21593.8,21593.8,CAPE_GOOD_HOPE,True,success
+USNYC->AUMEL,all_directed_ports,,10164.1,18824.1,18824.1,PANAMA,True,success
+USNYC->AUSYD,all_directed_ports,,9855.7,18252.8,18252.8,PANAMA,True,success
+USNYC->PAPTY,all_directed_ports,,2021.7,3744.3,3744.3,PANAMA,True,success
+USNYC->PAMIT,all_directed_ports,,1997.0,3698.5,3698.5,PANAMA,True,success
+USNYC->CLVAP,all_directed_ports,,4679.8,8667.0,8667.0,PANAMA,True,success
+USNYC->PECLL,all_directed_ports,,3408.1,6312.0,6312.0,PANAMA,True,success
+USNYC->ARBUE,all_directed_ports,,5922.6,10968.6,10968.6,,True,success
+USNYC->BRRIO,all_directed_ports,,4839.4,8962.6,8962.6,,True,success
+USNYC->DEHAM,all_directed_ports,,3496.1,6474.9,6474.9,,True,success
+USNYC->BEANR,all_directed_ports,,3300.4,6112.7,6112.7,,True,success
+BRSSZ->SGSIN,all_directed_ports,,9060.4,16779.6,16779.6,CAPE_GOOD_HOPE,True,success
+BRSSZ->USHOU,all_directed_ports,,5611.9,10393.1,10393.1,,True,success
+BRSSZ->NLRTM,all_directed_ports,,5484.3,10157.4,10157.4,,True,success
+BRSSZ->ZADUR,all_directed_ports,,4222.4,7819.8,7819.8,CAPE_GOOD_HOPE,True,success
+BRSSZ->CLTOQ,all_directed_ports,,4392.8,8135.4,8135.4,,True,success
+BRSSZ->USNYC,all_directed_ports,,5032.2,9319.6,9319.6,,True,success
+BRSSZ->CNSHA,all_directed_ports,,11099.8,20556.3,20556.3,CAPE_GOOD_HOPE,True,success
+BRSSZ->HKHKG,all_directed_ports,,10339.8,19148.9,19148.9,CAPE_GOOD_HOPE,True,success
+BRSSZ->LKCMB,all_directed_ports,,7929.9,14686.2,14686.2,CAPE_GOOD_HOPE,True,success
+BRSSZ->INBOM,all_directed_ports,,8037.2,14884.8,14884.8,CAPE_GOOD_HOPE,True,success
+BRSSZ->AEFJR,all_directed_ports,,8113.5,15025.9,15025.9,CAPE_GOOD_HOPE,True,success
+BRSSZ->EGPSD,all_directed_ports,,6388.8,11832.4,11832.4,GIBRALTAR,True,success
+BRSSZ->EGSUZ,all_directed_ports,,6492.3,12024.1,12024.1,GIBRALTAR|SUEZ,True,success
+BRSSZ->GIIBZ,all_directed_ports,,4486.5,8309.2,8309.2,GIBRALTAR,True,success
+BRSSZ->ESALG,all_directed_ports,,4485.5,8307.4,8307.4,GIBRALTAR,True,success
+BRSSZ->ZACPT,all_directed_ports,,3508.2,6497.1,6497.1,,True,success
+BRSSZ->ZARCB,all_directed_ports,,4343.2,8043.4,8043.4,CAPE_GOOD_HOPE,True,success
+BRSSZ->AUFRE,all_directed_ports,,7950.1,14723.4,14723.4,CAPE_GOOD_HOPE,True,success
+BRSSZ->AUMEL,all_directed_ports,,8007.2,14829.5,14829.5,,True,success
+BRSSZ->AUSYD,all_directed_ports,,7917.3,14662.9,14662.9,,True,success
+BRSSZ->PAPTY,all_directed_ports,,4594.2,8508.8,8508.8,PANAMA,True,success
+BRSSZ->PAMIT,all_directed_ports,,4569.4,8463.0,8463.0,PANAMA,True,success
+BRSSZ->CLVAP,all_directed_ports,,3609.7,6685.2,6685.2,,True,success
+BRSSZ->PECLL,all_directed_ports,,4878.7,9035.3,9035.3,,True,success
+BRSSZ->ARBUE,all_directed_ports,,1049.2,1943.2,1943.2,,True,success
+BRSSZ->BRRIO,all_directed_ports,,225.2,417.0,417.0,,True,success
+BRSSZ->DEHAM,all_directed_ports,,5750.4,10650.1,10650.1,,True,success
+BRSSZ->BEANR,all_directed_ports,,5477.9,10145.5,10145.5,,True,success
+CNSHA->SGSIN,all_directed_ports,,2213.5,4099.2,4099.2,,True,success
+CNSHA->USHOU,all_directed_ports,,10197.9,18886.4,18886.4,PANAMA,True,success
+CNSHA->NLRTM,all_directed_ports,,10575.9,19586.2,19586.2,MALACCA|SUEZ|GIBRALTAR,True,success
+CNSHA->ZADUR,all_directed_ports,,7030.5,13020.0,13020.0,,True,success
+CNSHA->CLTOQ,all_directed_ports,,9994.4,18510.1,18510.1,,True,success
+CNSHA->USNYC,all_directed_ports,,10675.7,19771.7,19771.7,PANAMA,True,success
+CNSHA->BRSSZ,all_directed_ports,,11099.8,20556.3,20556.3,CAPE_GOOD_HOPE,True,success
+CNSHA->HKHKG,all_directed_ports,,844.0,1563.2,1563.2,,True,success
+CNSHA->LKCMB,all_directed_ports,,3812.7,7060.7,7060.7,MALACCA,True,success
+CNSHA->INBOM,all_directed_ports,,4718.6,8738.6,8738.6,MALACCA,True,success
+CNSHA->AEFJR,all_directed_ports,,5570.5,10316.2,10316.2,MALACCA,True,success
+CNSHA->EGPSD,all_directed_ports,,7280.1,13482.5,13482.5,MALACCA|SUEZ,True,success
+CNSHA->EGSUZ,all_directed_ports,,7176.6,13290.8,13290.8,MALACCA|SUEZ,True,success
+CNSHA->GIIBZ,all_directed_ports,,9200.5,17039.1,17039.1,MALACCA|SUEZ|GIBRALTAR,True,success
+CNSHA->ESALG,all_directed_ports,,9205.0,17047.5,17047.5,MALACCA|SUEZ|GIBRALTAR,True,success
+CNSHA->ZACPT,all_directed_ports,,7752.0,14356.2,14356.2,CAPE_GOOD_HOPE,True,success
+CNSHA->ZARCB,all_directed_ports,,7071.9,13096.9,13096.9,,True,success
+CNSHA->AUFRE,all_directed_ports,,4045.5,7492.6,7492.6,,True,success
+CNSHA->AUMEL,all_directed_ports,,5201.0,9632.1,9632.1,,True,success
+CNSHA->AUSYD,all_directed_ports,,4644.3,8601.0,8601.0,,True,success
+CNSHA->PAPTY,all_directed_ports,,8654.0,16027.4,16027.4,PANAMA,True,success
+CNSHA->PAMIT,all_directed_ports,,8678.7,16073.2,16073.2,PANAMA,True,success
+CNSHA->CLVAP,all_directed_ports,,10378.0,19219.8,19219.8,,True,success
+CNSHA->PECLL,all_directed_ports,,9330.4,17280.2,17280.2,,True,success
+CNSHA->ARBUE,all_directed_ports,,11303.9,20934.6,20934.6,CAPE_GOOD_HOPE,True,success
+CNSHA->BRRIO,all_directed_ports,,10958.8,20295.1,20295.1,CAPE_GOOD_HOPE,True,success
+CNSHA->DEHAM,all_directed_ports,,10841.9,20078.9,20078.9,MALACCA|SUEZ|GIBRALTAR,True,success
+CNSHA->BEANR,all_directed_ports,,10569.4,19574.3,19574.3,MALACCA|SUEZ|GIBRALTAR,True,success
+HKHKG->SGSIN,all_directed_ports,,1438.8,2664.7,2664.7,,True,success
+HKHKG->USHOU,all_directed_ports,,10875.1,20140.3,20140.3,PANAMA,True,success
+HKHKG->NLRTM,all_directed_ports,,9801.1,18151.7,18151.7,MALACCA|SUEZ|GIBRALTAR,True,success
+HKHKG->ZADUR,all_directed_ports,,6270.4,11612.6,11612.6,,True,success
+HKHKG->CLTOQ,all_directed_ports,,10671.6,19764.0,19764.0,,True,success
+HKHKG->USNYC,all_directed_ports,,11353.0,21025.6,21025.6,PANAMA,True,success
+HKHKG->BRSSZ,all_directed_ports,,10339.8,19148.9,19148.9,CAPE_GOOD_HOPE,True,success
+HKHKG->CNSHA,all_directed_ports,,844.0,1563.2,1563.2,,True,success
+HKHKG->LKCMB,all_directed_ports,,3037.9,5626.2,5626.2,MALACCA,True,success
+HKHKG->INBOM,all_directed_ports,,3943.9,7304.1,7304.1,MALACCA,True,success
+HKHKG->AEFJR,all_directed_ports,,4795.8,8881.7,8881.7,MALACCA,True,success
+HKHKG->EGPSD,all_directed_ports,,6505.3,12048.0,12048.0,MALACCA|SUEZ,True,success
+HKHKG->EGSUZ,all_directed_ports,,6401.8,11856.3,11856.3,MALACCA|SUEZ,True,success
+HKHKG->GIIBZ,all_directed_ports,,8425.7,15604.6,15604.6,MALACCA|SUEZ|GIBRALTAR,True,success
+HKHKG->ESALG,all_directed_ports,,8430.3,15613.0,15613.0,MALACCA|SUEZ|GIBRALTAR,True,success
+HKHKG->ZACPT,all_directed_ports,,6992.0,12948.8,12948.8,CAPE_GOOD_HOPE,True,success
+HKHKG->ZARCB,all_directed_ports,,6311.9,11689.5,11689.5,,True,success
+HKHKG->AUFRE,all_directed_ports,,3502.6,6487.1,6487.1,,True,success
+HKHKG->AUMEL,all_directed_ports,,5043.9,9341.6,9341.6,,True,success
+HKHKG->AUSYD,all_directed_ports,,4487.1,8310.5,8310.5,,True,success
+HKHKG->PAPTY,all_directed_ports,,9331.2,17281.3,17281.3,PANAMA,True,success
+HKHKG->PAMIT,all_directed_ports,,9356.0,17327.1,17327.1,PANAMA,True,success
+HKHKG->CLVAP,all_directed_ports,,10555.6,19548.8,19548.8,,True,success
+HKHKG->PECLL,all_directed_ports,,10007.6,18534.1,18534.1,,True,success
+HKHKG->ARBUE,all_directed_ports,,10543.8,19527.2,19527.2,CAPE_GOOD_HOPE,True,success
+HKHKG->BRRIO,all_directed_ports,,10198.7,18887.7,18887.7,CAPE_GOOD_HOPE,True,success
+HKHKG->DEHAM,all_directed_ports,,10067.1,18644.4,18644.4,MALACCA|SUEZ|GIBRALTAR,True,success
+HKHKG->BEANR,all_directed_ports,,9794.6,18139.8,18139.8,MALACCA|SUEZ|GIBRALTAR,True,success
+LKCMB->SGSIN,all_directed_ports,,1604.9,2972.2,2972.2,MALACCA,True,success
+LKCMB->USHOU,all_directed_ports,,10209.7,18908.5,18908.5,SUEZ|GIBRALTAR,True,success
+LKCMB->NLRTM,all_directed_ports,,6820.9,12632.4,12632.4,SUEZ|GIBRALTAR,True,success
+LKCMB->ZADUR,all_directed_ports,,3794.3,7027.0,7027.0,,True,success
+LKCMB->CLTOQ,all_directed_ports,,10589.3,19611.4,19611.4,CAPE_GOOD_HOPE,True,success
+LKCMB->USNYC,all_directed_ports,,8634.5,15991.3,15991.3,SUEZ|GIBRALTAR,True,success
+LKCMB->BRSSZ,all_directed_ports,,7929.9,14686.2,14686.2,CAPE_GOOD_HOPE,True,success
+LKCMB->CNSHA,all_directed_ports,,3812.7,7060.7,7060.7,MALACCA,True,success
+LKCMB->HKHKG,all_directed_ports,,3037.9,5626.2,5626.2,MALACCA,True,success
+LKCMB->INBOM,all_directed_ports,,930.7,1723.6,1723.6,,True,success
+LKCMB->AEFJR,all_directed_ports,,1782.6,3301.2,3301.2,,True,success
+LKCMB->EGPSD,all_directed_ports,,3525.1,6528.7,6528.7,SUEZ,True,success
+LKCMB->EGSUZ,all_directed_ports,,3421.6,6337.0,6337.0,SUEZ,True,success
+LKCMB->GIIBZ,all_directed_ports,,5445.6,10085.3,10085.3,SUEZ|GIBRALTAR,True,success
+LKCMB->ESALG,all_directed_ports,,5450.1,10093.7,10093.7,SUEZ|GIBRALTAR,True,success
+LKCMB->ZACPT,all_directed_ports,,4582.1,8486.1,8486.1,CAPE_GOOD_HOPE,True,success
+LKCMB->ZARCB,all_directed_ports,,3671.3,6799.2,6799.2,,True,success
+LKCMB->AUFRE,all_directed_ports,,3266.4,6049.3,6049.3,,True,success
+LKCMB->AUMEL,all_directed_ports,,4869.5,9018.1,9018.1,,True,success
+LKCMB->AUSYD,all_directed_ports,,5364.6,9935.0,9935.0,,True,success
+LKCMB->PAPTY,all_directed_ports,,9819.3,18185.4,18185.4,SUEZ|GIBRALTAR|PANAMA,True,success
+LKCMB->PAMIT,all_directed_ports,,9794.6,18139.6,18139.6,SUEZ|GIBRALTAR|PANAMA,True,success
+LKCMB->CLVAP,all_directed_ports,,9806.2,18161.2,18161.2,CAPE_GOOD_HOPE,True,success
+LKCMB->PECLL,all_directed_ports,,11075.2,20511.3,20511.3,CAPE_GOOD_HOPE,True,success
+LKCMB->ARBUE,all_directed_ports,,8267.9,15312.4,15312.4,CAPE_GOOD_HOPE,True,success
+LKCMB->BRRIO,all_directed_ports,,7788.9,14425.0,14425.0,CAPE_GOOD_HOPE,True,success
+LKCMB->DEHAM,all_directed_ports,,7086.9,13125.1,13125.1,SUEZ|GIBRALTAR,True,success
+LKCMB->BEANR,all_directed_ports,,6814.5,12620.5,12620.5,SUEZ|GIBRALTAR,True,success
+INBOM->SGSIN,all_directed_ports,,2510.9,4650.1,4650.1,MALACCA,True,success
+INBOM->USHOU,all_directed_ports,,9754.2,18064.8,18064.8,SUEZ|GIBRALTAR,True,success
+INBOM->NLRTM,all_directed_ports,,6365.4,11788.7,11788.7,SUEZ|GIBRALTAR,True,success
+INBOM->ZADUR,all_directed_ports,,3817.0,7069.2,7069.2,,True,success
+INBOM->CLTOQ,all_directed_ports,,10740.7,19891.8,19891.8,CAPE_GOOD_HOPE,True,success
+INBOM->USNYC,all_directed_ports,,8179.0,15147.6,15147.6,SUEZ|GIBRALTAR,True,success
+INBOM->BRSSZ,all_directed_ports,,8037.2,14884.8,14884.8,CAPE_GOOD_HOPE,True,success
+INBOM->CNSHA,all_directed_ports,,4718.6,8738.6,8738.6,MALACCA,True,success
+INBOM->HKHKG,all_directed_ports,,3943.9,7304.1,7304.1,MALACCA,True,success
+INBOM->LKCMB,all_directed_ports,,930.7,1723.6,1723.6,,True,success
+INBOM->AEFJR,all_directed_ports,,1030.0,1907.4,1907.4,,True,success
+INBOM->EGPSD,all_directed_ports,,3069.6,5685.0,5685.0,SUEZ,True,success
+INBOM->EGSUZ,all_directed_ports,,2966.1,5493.3,5493.3,SUEZ,True,success
+INBOM->GIIBZ,all_directed_ports,,4990.0,9241.6,9241.6,SUEZ|GIBRALTAR,True,success
+INBOM->ESALG,all_directed_ports,,4994.6,9250.0,9250.0,SUEZ|GIBRALTAR,True,success
+INBOM->ZACPT,all_directed_ports,,4689.3,8684.7,8684.7,CAPE_GOOD_HOPE,True,success
+INBOM->ZARCB,all_directed_ports,,3694.0,6841.4,6841.4,,True,success
+INBOM->AUFRE,all_directed_ports,,4172.4,7727.2,7727.2,,True,success
+INBOM->AUMEL,all_directed_ports,,5775.5,10696.0,10696.0,,True,success
+INBOM->AUSYD,all_directed_ports,,6270.6,11612.9,11612.9,,True,success
+INBOM->PAPTY,all_directed_ports,,9363.8,17341.7,17341.7,SUEZ|GIBRALTAR|PANAMA,True,success
+INBOM->PAMIT,all_directed_ports,,9339.1,17295.9,17295.9,SUEZ|GIBRALTAR|PANAMA,True,success
+INBOM->CLVAP,all_directed_ports,,9957.6,18441.6,18441.6,CAPE_GOOD_HOPE,True,success
+INBOM->PECLL,all_directed_ports,,10750.2,19909.4,19909.4,SUEZ|GIBRALTAR|PANAMA,True,success
+INBOM->ARBUE,all_directed_ports,,8375.2,15511.0,15511.0,CAPE_GOOD_HOPE,True,success
+INBOM->BRRIO,all_directed_ports,,7896.1,14623.6,14623.6,CAPE_GOOD_HOPE,True,success
+INBOM->DEHAM,all_directed_ports,,6631.4,12281.4,12281.4,SUEZ|GIBRALTAR,True,success
+INBOM->BEANR,all_directed_ports,,6359.0,11776.8,11776.8,SUEZ|GIBRALTAR,True,success
+AEFJR->SGSIN,all_directed_ports,,3362.8,6227.7,6227.7,MALACCA,True,success
+AEFJR->USHOU,all_directed_ports,,9515.2,17622.1,17622.1,SUEZ|GIBRALTAR,True,success
+AEFJR->NLRTM,all_directed_ports,,6126.4,11346.0,11346.0,SUEZ|GIBRALTAR,True,success
+AEFJR->ZADUR,all_directed_ports,,3893.3,7210.3,7210.3,,True,success
+AEFJR->CLTOQ,all_directed_ports,,10817.0,20032.9,20032.9,CAPE_GOOD_HOPE,True,success
+AEFJR->USNYC,all_directed_ports,,7939.9,14704.9,14704.9,SUEZ|GIBRALTAR,True,success
+AEFJR->BRSSZ,all_directed_ports,,8113.5,15025.9,15025.9,CAPE_GOOD_HOPE,True,success
+AEFJR->CNSHA,all_directed_ports,,5570.5,10316.2,10316.2,MALACCA,True,success
+AEFJR->HKHKG,all_directed_ports,,4795.8,8881.7,8881.7,MALACCA,True,success
+AEFJR->LKCMB,all_directed_ports,,1782.6,3301.2,3301.2,,True,success
+AEFJR->INBOM,all_directed_ports,,1030.0,1907.4,1907.4,,True,success
+AEFJR->EGPSD,all_directed_ports,,2830.6,5242.3,5242.3,SUEZ,True,success
+AEFJR->EGSUZ,all_directed_ports,,2727.1,5050.6,5050.6,SUEZ,True,success
+AEFJR->GIIBZ,all_directed_ports,,4751.0,8798.9,8798.9,SUEZ|GIBRALTAR,True,success
+AEFJR->ESALG,all_directed_ports,,4755.6,8807.3,8807.3,SUEZ|GIBRALTAR,True,success
+AEFJR->ZACPT,all_directed_ports,,4765.6,8825.8,8825.8,CAPE_GOOD_HOPE,True,success
+AEFJR->ZARCB,all_directed_ports,,3770.3,6982.5,6982.5,,True,success
+AEFJR->AUFRE,all_directed_ports,,5024.3,9304.8,9304.8,,True,success
+AEFJR->AUMEL,all_directed_ports,,6527.1,12087.7,12087.7,,True,success
+AEFJR->AUSYD,all_directed_ports,,7022.2,13004.6,13004.6,,True,success
+AEFJR->PAPTY,all_directed_ports,,9124.8,16899.0,16899.0,SUEZ|GIBRALTAR|PANAMA,True,success
+AEFJR->PAMIT,all_directed_ports,,9100.0,16853.2,16853.2,SUEZ|GIBRALTAR|PANAMA,True,success
+AEFJR->CLVAP,all_directed_ports,,10033.9,18582.7,18582.7,CAPE_GOOD_HOPE,True,success
+AEFJR->PECLL,all_directed_ports,,10511.2,19466.7,19466.7,SUEZ|GIBRALTAR|PANAMA,True,success
+AEFJR->ARBUE,all_directed_ports,,8451.5,15652.1,15652.1,CAPE_GOOD_HOPE,True,success
+AEFJR->BRRIO,all_directed_ports,,7972.4,14764.7,14764.7,CAPE_GOOD_HOPE,True,success
+AEFJR->DEHAM,all_directed_ports,,6392.4,11838.7,11838.7,SUEZ|GIBRALTAR,True,success
+AEFJR->BEANR,all_directed_ports,,6119.9,11334.1,11334.1,SUEZ|GIBRALTAR,True,success
+EGPSD->SGSIN,all_directed_ports,,5072.4,9394.0,9394.0,SUEZ|MALACCA,True,success
+EGPSD->USHOU,all_directed_ports,,6684.6,12379.8,12379.8,GIBRALTAR,True,success
+EGPSD->NLRTM,all_directed_ports,,3295.8,6103.7,6103.7,GIBRALTAR,True,success
+EGPSD->ZADUR,all_directed_ports,,4647.5,8607.1,8607.1,SUEZ,True,success
+EGPSD->CLTOQ,all_directed_ports,,8344.6,15454.3,15454.3,GIBRALTAR|PANAMA,True,success
+EGPSD->USNYC,all_directed_ports,,5109.3,9462.6,9462.6,GIBRALTAR,True,success
+EGPSD->BRSSZ,all_directed_ports,,6388.8,11832.4,11832.4,GIBRALTAR,True,success
+EGPSD->CNSHA,all_directed_ports,,7280.1,13482.5,13482.5,SUEZ|MALACCA,True,success
+EGPSD->HKHKG,all_directed_ports,,6505.3,12048.0,12048.0,SUEZ|MALACCA,True,success
+EGPSD->LKCMB,all_directed_ports,,3525.1,6528.7,6528.7,SUEZ,True,success
+EGPSD->INBOM,all_directed_ports,,3069.6,5685.0,5685.0,SUEZ,True,success
+EGPSD->AEFJR,all_directed_ports,,2830.6,5242.3,5242.3,SUEZ,True,success
+EGPSD->EGSUZ,all_directed_ports,,103.5,191.7,191.7,SUEZ,True,success
+EGPSD->GIIBZ,all_directed_ports,,1920.4,3556.6,3556.6,GIBRALTAR,True,success
+EGPSD->ESALG,all_directed_ports,,1925.0,3565.0,3565.0,GIBRALTAR,True,success
+EGPSD->ZACPT,all_directed_ports,,5519.8,10222.6,10222.6,SUEZ|CAPE_GOOD_HOPE,True,success
+EGPSD->ZARCB,all_directed_ports,,4524.5,8379.3,8379.3,SUEZ,True,success
+EGPSD->AUFRE,all_directed_ports,,6562.5,12153.7,12153.7,SUEZ,True,success
+EGPSD->AUMEL,all_directed_ports,,7870.6,14576.3,14576.3,SUEZ,True,success
+EGPSD->AUSYD,all_directed_ports,,8365.7,15493.2,15493.2,SUEZ,True,success
+EGPSD->PAPTY,all_directed_ports,,6294.2,11656.7,11656.7,GIBRALTAR|PANAMA,True,success
+EGPSD->PAMIT,all_directed_ports,,6269.5,11610.9,11610.9,GIBRALTAR|PANAMA,True,success
+EGPSD->CLVAP,all_directed_ports,,8952.2,16579.4,16579.4,GIBRALTAR|PANAMA,True,success
+EGPSD->PECLL,all_directed_ports,,7680.6,14224.4,14224.4,GIBRALTAR|PANAMA,True,success
+EGPSD->ARBUE,all_directed_ports,,7279.2,13481.4,13481.4,GIBRALTAR,True,success
+EGPSD->BRRIO,all_directed_ports,,6196.1,11475.4,11475.4,GIBRALTAR,True,success
+EGPSD->DEHAM,all_directed_ports,,3561.8,6596.4,6596.4,GIBRALTAR,True,success
+EGPSD->BEANR,all_directed_ports,,3289.3,6091.8,6091.8,GIBRALTAR,True,success
+EGSUZ->SGSIN,all_directed_ports,,4968.9,9202.3,9202.3,SUEZ|MALACCA,True,success
+EGSUZ->USHOU,all_directed_ports,,6788.1,12571.5,12571.5,SUEZ|GIBRALTAR,True,success
+EGSUZ->NLRTM,all_directed_ports,,3399.3,6295.4,6295.4,SUEZ|GIBRALTAR,True,success
+EGSUZ->ZADUR,all_directed_ports,,4544.0,8415.4,8415.4,SUEZ,True,success
+EGSUZ->CLTOQ,all_directed_ports,,8448.1,15646.0,15646.0,SUEZ|GIBRALTAR|PANAMA,True,success
+EGSUZ->USNYC,all_directed_ports,,5212.8,9654.3,9654.3,SUEZ|GIBRALTAR,True,success
+EGSUZ->BRSSZ,all_directed_ports,,6492.3,12024.1,12024.1,SUEZ|GIBRALTAR,True,success
+EGSUZ->CNSHA,all_directed_ports,,7176.6,13290.8,13290.8,SUEZ|MALACCA,True,success
+EGSUZ->HKHKG,all_directed_ports,,6401.8,11856.3,11856.3,SUEZ|MALACCA,True,success
+EGSUZ->LKCMB,all_directed_ports,,3421.6,6337.0,6337.0,SUEZ,True,success
+EGSUZ->INBOM,all_directed_ports,,2966.1,5493.3,5493.3,SUEZ,True,success
+EGSUZ->AEFJR,all_directed_ports,,2727.1,5050.6,5050.6,SUEZ,True,success
+EGSUZ->EGPSD,all_directed_ports,,103.5,191.7,191.7,SUEZ,True,success
+EGSUZ->GIIBZ,all_directed_ports,,2023.9,3748.3,3748.3,SUEZ|GIBRALTAR,True,success
+EGSUZ->ESALG,all_directed_ports,,2028.5,3756.7,3756.7,SUEZ|GIBRALTAR,True,success
+EGSUZ->ZACPT,all_directed_ports,,5416.3,10030.9,10030.9,SUEZ|CAPE_GOOD_HOPE,True,success
+EGSUZ->ZARCB,all_directed_ports,,4421.0,8187.6,8187.6,SUEZ,True,success
+EGSUZ->AUFRE,all_directed_ports,,6459.0,11962.0,11962.0,SUEZ,True,success
+EGSUZ->AUMEL,all_directed_ports,,7767.1,14384.6,14384.6,SUEZ,True,success
+EGSUZ->AUSYD,all_directed_ports,,8262.2,15301.5,15301.5,SUEZ,True,success
+EGSUZ->PAPTY,all_directed_ports,,6397.7,11848.4,11848.4,SUEZ|GIBRALTAR|PANAMA,True,success
+EGSUZ->PAMIT,all_directed_ports,,6373.0,11802.6,11802.6,SUEZ|GIBRALTAR|PANAMA,True,success
+EGSUZ->CLVAP,all_directed_ports,,9055.7,16771.1,16771.1,SUEZ|GIBRALTAR|PANAMA,True,success
+EGSUZ->PECLL,all_directed_ports,,7784.1,14416.1,14416.1,SUEZ|GIBRALTAR|PANAMA,True,success
+EGSUZ->ARBUE,all_directed_ports,,7382.7,13673.1,13673.1,SUEZ|GIBRALTAR,True,success
+EGSUZ->BRRIO,all_directed_ports,,6299.6,11667.1,11667.1,SUEZ|GIBRALTAR,True,success
+EGSUZ->DEHAM,all_directed_ports,,3665.3,6788.1,6788.1,SUEZ|GIBRALTAR,True,success
+EGSUZ->BEANR,all_directed_ports,,3392.8,6283.5,6283.5,SUEZ|GIBRALTAR,True,success
+GIIBZ->SGSIN,all_directed_ports,,6992.8,12950.6,12950.6,GIBRALTAR|SUEZ|MALACCA,True,success
+GIIBZ->USHOU,all_directed_ports,,4782.2,8856.6,8856.6,GIBRALTAR,True,success
+GIIBZ->NLRTM,all_directed_ports,,1393.4,2580.5,2580.5,GIBRALTAR,True,success
+GIIBZ->ZADUR,all_directed_ports,,5958.9,11036.1,11036.1,GIBRALTAR|CAPE_GOOD_HOPE,True,success
+GIIBZ->CLTOQ,all_directed_ports,,6442.2,11931.1,11931.1,GIBRALTAR|PANAMA,True,success
+GIIBZ->USNYC,all_directed_ports,,3207.0,5939.4,5939.4,GIBRALTAR,True,success
+GIIBZ->BRSSZ,all_directed_ports,,4486.5,8309.2,8309.2,GIBRALTAR,True,success
+GIIBZ->CNSHA,all_directed_ports,,9200.5,17039.1,17039.1,GIBRALTAR|SUEZ|MALACCA,True,success
+GIIBZ->HKHKG,all_directed_ports,,8425.7,15604.6,15604.6,GIBRALTAR|SUEZ|MALACCA,True,success
+GIIBZ->LKCMB,all_directed_ports,,5445.6,10085.3,10085.3,GIBRALTAR|SUEZ,True,success
+GIIBZ->INBOM,all_directed_ports,,4990.0,9241.6,9241.6,GIBRALTAR|SUEZ,True,success
+GIIBZ->AEFJR,all_directed_ports,,4751.0,8798.9,8798.9,GIBRALTAR|SUEZ,True,success
+GIIBZ->EGPSD,all_directed_ports,,1920.4,3556.6,3556.6,GIBRALTAR,True,success
+GIIBZ->EGSUZ,all_directed_ports,,2023.9,3748.3,3748.3,GIBRALTAR|SUEZ,True,success
+GIIBZ->ESALG,all_directed_ports,,22.6,41.8,41.8,,True,success
+GIIBZ->ZACPT,all_directed_ports,,5244.7,9713.4,9713.4,GIBRALTAR,True,success
+GIIBZ->ZARCB,all_directed_ports,,6079.6,11259.7,11259.7,GIBRALTAR|CAPE_GOOD_HOPE,True,success
+GIIBZ->AUFRE,all_directed_ports,,8482.9,15710.3,15710.3,GIBRALTAR|SUEZ,True,success
+GIIBZ->AUMEL,all_directed_ports,,9791.1,18132.9,18132.9,GIBRALTAR|SUEZ,True,success
+GIIBZ->AUSYD,all_directed_ports,,10286.2,19049.8,19049.8,GIBRALTAR|SUEZ,True,success
+GIIBZ->PAPTY,all_directed_ports,,4391.8,8133.5,8133.5,GIBRALTAR|PANAMA,True,success
+GIIBZ->PAMIT,all_directed_ports,,4367.1,8087.7,8087.7,GIBRALTAR|PANAMA,True,success
+GIIBZ->CLVAP,all_directed_ports,,7049.8,13056.2,13056.2,GIBRALTAR|PANAMA,True,success
+GIIBZ->PECLL,all_directed_ports,,5778.2,10701.2,10701.2,GIBRALTAR|PANAMA,True,success
+GIIBZ->ARBUE,all_directed_ports,,5376.9,9958.2,9958.2,GIBRALTAR,True,success
+GIIBZ->BRRIO,all_directed_ports,,4293.7,7952.2,7952.2,GIBRALTAR,True,success
+GIIBZ->DEHAM,all_directed_ports,,1659.4,3073.2,3073.2,GIBRALTAR,True,success
+GIIBZ->BEANR,all_directed_ports,,1387.0,2568.6,2568.6,GIBRALTAR,True,success
+ESALG->SGSIN,all_directed_ports,,6997.3,12959.0,12959.0,GIBRALTAR|SUEZ|MALACCA,True,success
+ESALG->USHOU,all_directed_ports,,4781.3,8854.8,8854.8,GIBRALTAR,True,success
+ESALG->NLRTM,all_directed_ports,,1392.5,2578.7,2578.7,GIBRALTAR,True,success
+ESALG->ZADUR,all_directed_ports,,5957.9,11034.3,11034.3,GIBRALTAR|CAPE_GOOD_HOPE,True,success
+ESALG->CLTOQ,all_directed_ports,,6441.3,11929.3,11929.3,GIBRALTAR|PANAMA,True,success
+ESALG->USNYC,all_directed_ports,,3206.0,5937.6,5937.6,GIBRALTAR,True,success
+ESALG->BRSSZ,all_directed_ports,,4485.5,8307.4,8307.4,GIBRALTAR,True,success
+ESALG->CNSHA,all_directed_ports,,9205.0,17047.5,17047.5,GIBRALTAR|SUEZ|MALACCA,True,success
+ESALG->HKHKG,all_directed_ports,,8430.3,15613.0,15613.0,GIBRALTAR|SUEZ|MALACCA,True,success
+ESALG->LKCMB,all_directed_ports,,5450.1,10093.7,10093.7,GIBRALTAR|SUEZ,True,success
+ESALG->INBOM,all_directed_ports,,4994.6,9250.0,9250.0,GIBRALTAR|SUEZ,True,success
+ESALG->AEFJR,all_directed_ports,,4755.6,8807.3,8807.3,GIBRALTAR|SUEZ,True,success
+ESALG->EGPSD,all_directed_ports,,1925.0,3565.0,3565.0,GIBRALTAR,True,success
+ESALG->EGSUZ,all_directed_ports,,2028.5,3756.7,3756.7,GIBRALTAR|SUEZ,True,success
+ESALG->GIIBZ,all_directed_ports,,22.6,41.8,41.8,,True,success
+ESALG->ZACPT,all_directed_ports,,5243.7,9711.6,9711.6,GIBRALTAR,True,success
+ESALG->ZARCB,all_directed_ports,,6078.6,11257.9,11257.9,GIBRALTAR|CAPE_GOOD_HOPE,True,success
+ESALG->AUFRE,all_directed_ports,,8487.4,15718.7,15718.7,GIBRALTAR|SUEZ,True,success
+ESALG->AUMEL,all_directed_ports,,9795.6,18141.3,18141.3,GIBRALTAR|SUEZ,True,success
+ESALG->AUSYD,all_directed_ports,,10290.7,19058.2,19058.2,GIBRALTAR|SUEZ,True,success
+ESALG->PAPTY,all_directed_ports,,4390.9,8131.7,8131.7,GIBRALTAR|PANAMA,True,success
+ESALG->PAMIT,all_directed_ports,,4366.1,8085.9,8085.9,GIBRALTAR|PANAMA,True,success
+ESALG->CLVAP,all_directed_ports,,7048.9,13054.4,13054.4,GIBRALTAR|PANAMA,True,success
+ESALG->PECLL,all_directed_ports,,5777.3,10699.4,10699.4,GIBRALTAR|PANAMA,True,success
+ESALG->ARBUE,all_directed_ports,,5375.9,9956.4,9956.4,GIBRALTAR,True,success
+ESALG->BRRIO,all_directed_ports,,4292.8,7950.4,7950.4,GIBRALTAR,True,success
+ESALG->DEHAM,all_directed_ports,,1658.5,3071.4,3071.4,GIBRALTAR,True,success
+ESALG->BEANR,all_directed_ports,,1386.0,2566.8,2566.8,GIBRALTAR,True,success
+ZACPT->SGSIN,all_directed_ports,,5712.5,10579.5,10579.5,CAPE_GOOD_HOPE,True,success
+ZACPT->USHOU,all_directed_ports,,7601.3,14077.4,14077.4,,True,success
+ZACPT->NLRTM,all_directed_ports,,6304.2,11675.6,11675.6,,True,success
+ZACPT->ZADUR,all_directed_ports,,874.6,1619.7,1619.7,CAPE_GOOD_HOPE,True,success
+ZACPT->CLTOQ,all_directed_ports,,6211.8,11504.1,11504.1,,True,success
+ZACPT->USNYC,all_directed_ports,,6930.4,12835.2,12835.2,,True,success
+ZACPT->BRSSZ,all_directed_ports,,3508.2,6497.1,6497.1,,True,success
+ZACPT->CNSHA,all_directed_ports,,7752.0,14356.2,14356.2,CAPE_GOOD_HOPE,True,success
+ZACPT->HKHKG,all_directed_ports,,6992.0,12948.8,12948.8,CAPE_GOOD_HOPE,True,success
+ZACPT->LKCMB,all_directed_ports,,4582.1,8486.1,8486.1,CAPE_GOOD_HOPE,True,success
+ZACPT->INBOM,all_directed_ports,,4689.3,8684.7,8684.7,CAPE_GOOD_HOPE,True,success
+ZACPT->AEFJR,all_directed_ports,,4765.6,8825.8,8825.8,CAPE_GOOD_HOPE,True,success
+ZACPT->EGPSD,all_directed_ports,,5519.8,10222.6,10222.6,CAPE_GOOD_HOPE|SUEZ,True,success
+ZACPT->EGSUZ,all_directed_ports,,5416.3,10030.9,10030.9,CAPE_GOOD_HOPE|SUEZ,True,success
+ZACPT->GIIBZ,all_directed_ports,,5244.7,9713.4,9713.4,GIBRALTAR,True,success
+ZACPT->ESALG,all_directed_ports,,5243.7,9711.6,9711.6,GIBRALTAR,True,success
+ZACPT->ZARCB,all_directed_ports,,995.3,1843.3,1843.3,CAPE_GOOD_HOPE,True,success
+ZACPT->AUFRE,all_directed_ports,,4889.6,9055.6,9055.6,CAPE_GOOD_HOPE,True,success
+ZACPT->AUMEL,all_directed_ports,,6028.0,11163.7,11163.7,CAPE_GOOD_HOPE,True,success
+ZACPT->AUSYD,all_directed_ports,,6523.1,12080.6,12080.6,CAPE_GOOD_HOPE,True,success
+ZACPT->PAPTY,all_directed_ports,,6583.6,12193.1,12193.1,PANAMA,True,success
+ZACPT->PAMIT,all_directed_ports,,6558.9,12147.3,12147.3,PANAMA,True,success
+ZACPT->CLVAP,all_directed_ports,,5428.7,10053.9,10053.9,,True,success
+ZACPT->PECLL,all_directed_ports,,6697.7,12404.0,12404.0,,True,success
+ZACPT->ARBUE,all_directed_ports,,3846.2,7123.3,7123.3,,True,success
+ZACPT->BRRIO,all_directed_ports,,3367.2,6235.9,6235.9,,True,success
+ZACPT->DEHAM,all_directed_ports,,6570.2,12168.3,12168.3,,True,success
+ZACPT->BEANR,all_directed_ports,,6297.7,11663.7,11663.7,,True,success
+ZARCB->SGSIN,all_directed_ports,,4922.9,9117.2,9117.2,MALACCA,True,success
+ZARCB->USHOU,all_directed_ports,,8436.3,15623.7,15623.7,CAPE_GOOD_HOPE,True,success
+ZARCB->NLRTM,all_directed_ports,,7139.1,13221.9,13221.9,CAPE_GOOD_HOPE,True,success
+ZARCB->ZADUR,all_directed_ports,,123.0,227.8,227.8,,True,success
+ZARCB->CLTOQ,all_directed_ports,,7046.7,13050.4,13050.4,CAPE_GOOD_HOPE,True,success
+ZARCB->USNYC,all_directed_ports,,7765.3,14381.5,14381.5,CAPE_GOOD_HOPE,True,success
+ZARCB->BRSSZ,all_directed_ports,,4343.2,8043.4,8043.4,CAPE_GOOD_HOPE,True,success
+ZARCB->CNSHA,all_directed_ports,,7071.9,13096.9,13096.9,,True,success
+ZARCB->HKHKG,all_directed_ports,,6311.9,11689.5,11689.5,,True,success
+ZARCB->LKCMB,all_directed_ports,,3671.3,6799.2,6799.2,,True,success
+ZARCB->INBOM,all_directed_ports,,3694.0,6841.4,6841.4,,True,success
+ZARCB->AEFJR,all_directed_ports,,3770.3,6982.5,6982.5,,True,success
+ZARCB->EGPSD,all_directed_ports,,4524.5,8379.3,8379.3,SUEZ,True,success
+ZARCB->EGSUZ,all_directed_ports,,4421.0,8187.6,8187.6,SUEZ,True,success
+ZARCB->GIIBZ,all_directed_ports,,6079.6,11259.7,11259.7,CAPE_GOOD_HOPE|GIBRALTAR,True,success
+ZARCB->ESALG,all_directed_ports,,6078.6,11257.9,11257.9,CAPE_GOOD_HOPE|GIBRALTAR,True,success
+ZARCB->ZACPT,all_directed_ports,,995.3,1843.3,1843.3,CAPE_GOOD_HOPE,True,success
+ZARCB->AUFRE,all_directed_ports,,4557.7,8441.1,8441.1,,True,success
+ZARCB->AUMEL,all_directed_ports,,5707.1,10569.8,10569.8,,True,success
+ZARCB->AUSYD,all_directed_ports,,6202.2,11486.7,11486.7,,True,success
+ZARCB->PAPTY,all_directed_ports,,7418.5,13739.4,13739.4,CAPE_GOOD_HOPE|PANAMA,True,success
+ZARCB->PAMIT,all_directed_ports,,7393.8,13693.6,13693.6,CAPE_GOOD_HOPE|PANAMA,True,success
+ZARCB->CLVAP,all_directed_ports,,6263.6,11600.2,11600.2,CAPE_GOOD_HOPE,True,success
+ZARCB->PECLL,all_directed_ports,,7532.6,13950.3,13950.3,CAPE_GOOD_HOPE,True,success
+ZARCB->ARBUE,all_directed_ports,,4681.1,8669.6,8669.6,CAPE_GOOD_HOPE,True,success
+ZARCB->BRRIO,all_directed_ports,,4202.1,7782.2,7782.2,CAPE_GOOD_HOPE,True,success
+ZARCB->DEHAM,all_directed_ports,,7405.1,13714.6,13714.6,CAPE_GOOD_HOPE,True,success
+ZARCB->BEANR,all_directed_ports,,7132.6,13210.0,13210.0,CAPE_GOOD_HOPE,True,success
+AUFRE->SGSIN,all_directed_ports,,2332.9,4320.7,4320.7,,True,success
+AUFRE->USHOU,all_directed_ports,,11248.9,20832.7,20832.7,PANAMA,True,success
+AUFRE->NLRTM,all_directed_ports,,9858.3,18257.4,18257.4,SUEZ|GIBRALTAR,True,success
+AUFRE->ZADUR,all_directed_ports,,4497.2,8329.1,8329.1,,True,success
+AUFRE->CLTOQ,all_directed_ports,,8648.6,16017.0,16017.0,,True,success
+AUFRE->USNYC,all_directed_ports,,11659.7,21593.8,21593.8,CAPE_GOOD_HOPE,True,success
+AUFRE->BRSSZ,all_directed_ports,,7950.1,14723.4,14723.4,CAPE_GOOD_HOPE,True,success
+AUFRE->CNSHA,all_directed_ports,,4045.5,7492.6,7492.6,,True,success
+AUFRE->HKHKG,all_directed_ports,,3502.6,6487.1,6487.1,,True,success
+AUFRE->LKCMB,all_directed_ports,,3266.4,6049.3,6049.3,,True,success
+AUFRE->INBOM,all_directed_ports,,4172.4,7727.2,7727.2,,True,success
+AUFRE->AEFJR,all_directed_ports,,5024.3,9304.8,9304.8,,True,success
+AUFRE->EGPSD,all_directed_ports,,6562.5,12153.7,12153.7,SUEZ,True,success
+AUFRE->EGSUZ,all_directed_ports,,6459.0,11962.0,11962.0,SUEZ,True,success
+AUFRE->GIIBZ,all_directed_ports,,8482.9,15710.3,15710.3,SUEZ|GIBRALTAR,True,success
+AUFRE->ESALG,all_directed_ports,,8487.4,15718.7,15718.7,SUEZ|GIBRALTAR,True,success
+AUFRE->ZACPT,all_directed_ports,,4889.6,9055.6,9055.6,CAPE_GOOD_HOPE,True,success
+AUFRE->ZARCB,all_directed_ports,,4557.7,8441.1,8441.1,,True,success
+AUFRE->AUMEL,all_directed_ports,,1686.4,3123.2,3123.2,,True,success
+AUFRE->AUSYD,all_directed_ports,,2181.5,4040.1,4040.1,,True,success
+AUFRE->PAPTY,all_directed_ports,,9705.0,17973.7,17973.7,PANAMA,True,success
+AUFRE->PAMIT,all_directed_ports,,9729.7,18019.5,18019.5,PANAMA,True,success
+AUFRE->CLVAP,all_directed_ports,,8053.4,14914.8,14914.8,,True,success
+AUFRE->PECLL,all_directed_ports,,8925.8,16530.5,16530.5,,True,success
+AUFRE->ARBUE,all_directed_ports,,8005.6,14826.4,14826.4,CAPE_GOOD_HOPE,True,success
+AUFRE->BRRIO,all_directed_ports,,7943.2,14710.6,14710.6,CAPE_GOOD_HOPE,True,success
+AUFRE->DEHAM,all_directed_ports,,10124.3,18750.1,18750.1,SUEZ|GIBRALTAR,True,success
+AUFRE->BEANR,all_directed_ports,,9851.8,18245.5,18245.5,SUEZ|GIBRALTAR,True,success
+AUMEL->SGSIN,all_directed_ports,,3936.0,7289.5,7289.5,,True,success
+AUMEL->USHOU,all_directed_ports,,9686.2,17938.8,17938.8,PANAMA,True,success
+AUMEL->NLRTM,all_directed_ports,,11166.4,20680.0,20680.0,SUEZ|GIBRALTAR,True,success
+AUMEL->ZADUR,all_directed_ports,,5646.6,10457.8,10457.8,,True,success
+AUMEL->CLTOQ,all_directed_ports,,7086.0,13123.1,13123.1,,True,success
+AUMEL->USNYC,all_directed_ports,,10164.1,18824.1,18824.1,PANAMA,True,success
+AUMEL->BRSSZ,all_directed_ports,,8007.2,14829.5,14829.5,,True,success
+AUMEL->CNSHA,all_directed_ports,,5201.0,9632.1,9632.1,,True,success
+AUMEL->HKHKG,all_directed_ports,,5043.9,9341.6,9341.6,,True,success
+AUMEL->LKCMB,all_directed_ports,,4869.5,9018.1,9018.1,,True,success
+AUMEL->INBOM,all_directed_ports,,5775.5,10696.0,10696.0,,True,success
+AUMEL->AEFJR,all_directed_ports,,6527.1,12087.7,12087.7,,True,success
+AUMEL->EGPSD,all_directed_ports,,7870.6,14576.3,14576.3,SUEZ,True,success
+AUMEL->EGSUZ,all_directed_ports,,7767.1,14384.6,14384.6,SUEZ,True,success
+AUMEL->GIIBZ,all_directed_ports,,9791.1,18132.9,18132.9,SUEZ|GIBRALTAR,True,success
+AUMEL->ESALG,all_directed_ports,,9795.6,18141.3,18141.3,SUEZ|GIBRALTAR,True,success
+AUMEL->ZACPT,all_directed_ports,,6028.0,11163.7,11163.7,CAPE_GOOD_HOPE,True,success
+AUMEL->ZARCB,all_directed_ports,,5707.1,10569.8,10569.8,,True,success
+AUMEL->AUFRE,all_directed_ports,,1686.4,3123.2,3123.2,,True,success
+AUMEL->AUSYD,all_directed_ports,,595.7,1103.3,1103.3,,True,success
+AUMEL->PAPTY,all_directed_ports,,8142.4,15079.8,15079.8,PANAMA,True,success
+AUMEL->PAMIT,all_directed_ports,,8167.1,15125.6,15125.6,PANAMA,True,success
+AUMEL->CLVAP,all_directed_ports,,6490.7,12020.9,12020.9,,True,success
+AUMEL->PECLL,all_directed_ports,,7363.2,13636.6,13636.6,,True,success
+AUMEL->ARBUE,all_directed_ports,,7427.4,13755.6,13755.6,,True,success
+AUMEL->BRRIO,all_directed_ports,,8193.8,15175.1,15175.1,,True,success
+AUMEL->DEHAM,all_directed_ports,,11432.4,21172.7,21172.7,SUEZ|GIBRALTAR,True,success
+AUMEL->BEANR,all_directed_ports,,11160.0,20668.1,20668.1,SUEZ|GIBRALTAR,True,success
+AUSYD->SGSIN,all_directed_ports,,4222.5,7820.0,7820.0,,True,success
+AUSYD->USHOU,all_directed_ports,,9377.8,17367.5,17367.5,PANAMA,True,success
+AUSYD->NLRTM,all_directed_ports,,11661.5,21596.9,21596.9,SUEZ|GIBRALTAR,True,success
+AUSYD->ZADUR,all_directed_ports,,6141.7,11374.7,11374.7,,True,success
+AUSYD->CLTOQ,all_directed_ports,,6996.1,12956.5,12956.5,,True,success
+AUSYD->USNYC,all_directed_ports,,9855.7,18252.8,18252.8,PANAMA,True,success
+AUSYD->BRSSZ,all_directed_ports,,7917.3,14662.9,14662.9,,True,success
+AUSYD->CNSHA,all_directed_ports,,4644.3,8601.0,8601.0,,True,success
+AUSYD->HKHKG,all_directed_ports,,4487.1,8310.5,8310.5,,True,success
+AUSYD->LKCMB,all_directed_ports,,5364.6,9935.0,9935.0,,True,success
+AUSYD->INBOM,all_directed_ports,,6270.6,11612.9,11612.9,,True,success
+AUSYD->AEFJR,all_directed_ports,,7022.2,13004.6,13004.6,,True,success
+AUSYD->EGPSD,all_directed_ports,,8365.7,15493.2,15493.2,SUEZ,True,success
+AUSYD->EGSUZ,all_directed_ports,,8262.2,15301.5,15301.5,SUEZ,True,success
+AUSYD->GIIBZ,all_directed_ports,,10286.2,19049.8,19049.8,SUEZ|GIBRALTAR,True,success
+AUSYD->ESALG,all_directed_ports,,10290.7,19058.2,19058.2,SUEZ|GIBRALTAR,True,success
+AUSYD->ZACPT,all_directed_ports,,6523.1,12080.6,12080.6,CAPE_GOOD_HOPE,True,success
+AUSYD->ZARCB,all_directed_ports,,6202.2,11486.7,11486.7,,True,success
+AUSYD->AUFRE,all_directed_ports,,2181.5,4040.1,4040.1,,True,success
+AUSYD->AUMEL,all_directed_ports,,595.7,1103.3,1103.3,,True,success
+AUSYD->PAPTY,all_directed_ports,,7834.0,14508.5,14508.5,PANAMA,True,success
+AUSYD->PAMIT,all_directed_ports,,7858.7,14554.3,14554.3,PANAMA,True,success
+AUSYD->CLVAP,all_directed_ports,,6400.8,11854.3,11854.3,,True,success
+AUSYD->PECLL,all_directed_ports,,7273.3,13470.0,13470.0,,True,success
+AUSYD->ARBUE,all_directed_ports,,7337.5,13589.0,13589.0,,True,success
+AUSYD->BRRIO,all_directed_ports,,8103.9,15008.5,15008.5,,True,success
+AUSYD->DEHAM,all_directed_ports,,11927.5,22089.6,22089.6,SUEZ|GIBRALTAR,True,success
+AUSYD->BEANR,all_directed_ports,,11655.1,21585.0,21585.0,SUEZ|GIBRALTAR,True,success
+PAPTY->SGSIN,all_directed_ports,,10669.3,19759.6,19759.6,PANAMA,True,success
+PAPTY->USHOU,all_directed_ports,,1543.9,2859.0,2859.0,PANAMA,True,success
+PAPTY->NLRTM,all_directed_ports,,4841.8,8966.8,8966.8,PANAMA,True,success
+PAPTY->ZADUR,all_directed_ports,,7297.8,13515.8,13515.8,PANAMA|CAPE_GOOD_HOPE,True,success
+PAPTY->CLTOQ,all_directed_ports,,2050.4,3797.6,3797.6,PANAMA,True,success
+PAPTY->USNYC,all_directed_ports,,2021.7,3744.3,3744.3,PANAMA,True,success
+PAPTY->BRSSZ,all_directed_ports,,4594.2,8508.8,8508.8,PANAMA,True,success
+PAPTY->CNSHA,all_directed_ports,,8654.0,16027.4,16027.4,PANAMA,True,success
+PAPTY->HKHKG,all_directed_ports,,9331.2,17281.3,17281.3,PANAMA,True,success
+PAPTY->LKCMB,all_directed_ports,,9819.3,18185.4,18185.4,PANAMA|GIBRALTAR|SUEZ,True,success
+PAPTY->INBOM,all_directed_ports,,9363.8,17341.7,17341.7,PANAMA|GIBRALTAR|SUEZ,True,success
+PAPTY->AEFJR,all_directed_ports,,9124.8,16899.0,16899.0,PANAMA|GIBRALTAR|SUEZ,True,success
+PAPTY->EGPSD,all_directed_ports,,6294.2,11656.7,11656.7,PANAMA|GIBRALTAR,True,success
+PAPTY->EGSUZ,all_directed_ports,,6397.7,11848.4,11848.4,PANAMA|GIBRALTAR|SUEZ,True,success
+PAPTY->GIIBZ,all_directed_ports,,4391.8,8133.5,8133.5,PANAMA|GIBRALTAR,True,success
+PAPTY->ESALG,all_directed_ports,,4390.9,8131.7,8131.7,PANAMA|GIBRALTAR,True,success
+PAPTY->ZACPT,all_directed_ports,,6583.6,12193.1,12193.1,PANAMA,True,success
+PAPTY->ZARCB,all_directed_ports,,7418.5,13739.4,13739.4,PANAMA|CAPE_GOOD_HOPE,True,success
+PAPTY->AUFRE,all_directed_ports,,9705.0,17973.7,17973.7,PANAMA,True,success
+PAPTY->AUMEL,all_directed_ports,,8142.4,15079.8,15079.8,PANAMA,True,success
+PAPTY->AUSYD,all_directed_ports,,7834.0,14508.5,14508.5,PANAMA,True,success
+PAPTY->PAMIT,all_directed_ports,,24.7,45.8,45.8,PANAMA,True,success
+PAPTY->CLVAP,all_directed_ports,,2658.0,4922.7,4922.7,PANAMA,True,success
+PAPTY->PECLL,all_directed_ports,,1386.4,2567.7,2567.7,PANAMA,True,success
+PAPTY->ARBUE,all_directed_ports,,5484.6,10157.8,10157.8,PANAMA,True,success
+PAPTY->BRRIO,all_directed_ports,,4401.4,8151.8,8151.8,PANAMA,True,success
+PAPTY->DEHAM,all_directed_ports,,5107.8,9459.5,9459.5,PANAMA,True,success
+PAPTY->BEANR,all_directed_ports,,4835.3,8954.9,8954.9,PANAMA,True,success
+PAMIT->SGSIN,all_directed_ports,,10694.1,19805.4,19805.4,PANAMA,True,success
+PAMIT->USHOU,all_directed_ports,,1519.1,2813.2,2813.2,PANAMA,True,success
+PAMIT->NLRTM,all_directed_ports,,4817.0,8921.0,8921.0,PANAMA,True,success
+PAMIT->ZADUR,all_directed_ports,,7273.1,13470.0,13470.0,PANAMA|CAPE_GOOD_HOPE,True,success
+PAMIT->CLTOQ,all_directed_ports,,2075.2,3843.4,3843.4,PANAMA,True,success
+PAMIT->USNYC,all_directed_ports,,1997.0,3698.5,3698.5,PANAMA,True,success
+PAMIT->BRSSZ,all_directed_ports,,4569.4,8463.0,8463.0,PANAMA,True,success
+PAMIT->CNSHA,all_directed_ports,,8678.7,16073.2,16073.2,PANAMA,True,success
+PAMIT->HKHKG,all_directed_ports,,9356.0,17327.1,17327.1,PANAMA,True,success
+PAMIT->LKCMB,all_directed_ports,,9794.6,18139.6,18139.6,PANAMA|GIBRALTAR|SUEZ,True,success
+PAMIT->INBOM,all_directed_ports,,9339.1,17295.9,17295.9,PANAMA|GIBRALTAR|SUEZ,True,success
+PAMIT->AEFJR,all_directed_ports,,9100.0,16853.2,16853.2,PANAMA|GIBRALTAR|SUEZ,True,success
+PAMIT->EGPSD,all_directed_ports,,6269.5,11610.9,11610.9,PANAMA|GIBRALTAR,True,success
+PAMIT->EGSUZ,all_directed_ports,,6373.0,11802.6,11802.6,PANAMA|GIBRALTAR|SUEZ,True,success
+PAMIT->GIIBZ,all_directed_ports,,4367.1,8087.7,8087.7,PANAMA|GIBRALTAR,True,success
+PAMIT->ESALG,all_directed_ports,,4366.1,8085.9,8085.9,PANAMA|GIBRALTAR,True,success
+PAMIT->ZACPT,all_directed_ports,,6558.9,12147.3,12147.3,PANAMA,True,success
+PAMIT->ZARCB,all_directed_ports,,7393.8,13693.6,13693.6,PANAMA|CAPE_GOOD_HOPE,True,success
+PAMIT->AUFRE,all_directed_ports,,9729.7,18019.5,18019.5,PANAMA,True,success
+PAMIT->AUMEL,all_directed_ports,,8167.1,15125.6,15125.6,PANAMA,True,success
+PAMIT->AUSYD,all_directed_ports,,7858.7,14554.3,14554.3,PANAMA,True,success
+PAMIT->PAPTY,all_directed_ports,,24.7,45.8,45.8,PANAMA,True,success
+PAMIT->CLVAP,all_directed_ports,,2682.8,4968.5,4968.5,PANAMA,True,success
+PAMIT->PECLL,all_directed_ports,,1411.1,2613.5,2613.5,PANAMA,True,success
+PAMIT->ARBUE,all_directed_ports,,5459.8,10112.0,10112.0,PANAMA,True,success
+PAMIT->BRRIO,all_directed_ports,,4376.7,8106.0,8106.0,PANAMA,True,success
+PAMIT->DEHAM,all_directed_ports,,5083.0,9413.7,9413.7,PANAMA,True,success
+PAMIT->BEANR,all_directed_ports,,4810.6,8909.1,8909.1,PANAMA,True,success
+CLVAP->SGSIN,all_directed_ports,,10302.9,19081.1,19081.1,,True,success
+CLVAP->USHOU,all_directed_ports,,4201.9,7781.7,7781.7,PANAMA,True,success
+CLVAP->NLRTM,all_directed_ports,,7499.8,13889.5,13889.5,PANAMA,True,success
+CLVAP->ZADUR,all_directed_ports,,6142.9,11376.6,11376.6,CAPE_GOOD_HOPE,True,success
+CLVAP->CLTOQ,all_directed_ports,,783.1,1450.2,1450.2,,True,success
+CLVAP->USNYC,all_directed_ports,,4679.8,8667.0,8667.0,PANAMA,True,success
+CLVAP->BRSSZ,all_directed_ports,,3609.7,6685.2,6685.2,,True,success
+CLVAP->CNSHA,all_directed_ports,,10378.0,19219.8,19219.8,,True,success
+CLVAP->HKHKG,all_directed_ports,,10555.6,19548.8,19548.8,,True,success
+CLVAP->LKCMB,all_directed_ports,,9806.2,18161.2,18161.2,CAPE_GOOD_HOPE,True,success
+CLVAP->INBOM,all_directed_ports,,9957.6,18441.6,18441.6,CAPE_GOOD_HOPE,True,success
+CLVAP->AEFJR,all_directed_ports,,10033.9,18582.7,18582.7,CAPE_GOOD_HOPE,True,success
+CLVAP->EGPSD,all_directed_ports,,8952.2,16579.4,16579.4,PANAMA|GIBRALTAR,True,success
+CLVAP->EGSUZ,all_directed_ports,,9055.7,16771.1,16771.1,PANAMA|GIBRALTAR|SUEZ,True,success
+CLVAP->GIIBZ,all_directed_ports,,7049.8,13056.2,13056.2,PANAMA|GIBRALTAR,True,success
+CLVAP->ESALG,all_directed_ports,,7048.9,13054.4,13054.4,PANAMA|GIBRALTAR,True,success
+CLVAP->ZACPT,all_directed_ports,,5428.7,10053.9,10053.9,,True,success
+CLVAP->ZARCB,all_directed_ports,,6263.6,11600.2,11600.2,CAPE_GOOD_HOPE,True,success
+CLVAP->AUFRE,all_directed_ports,,8053.4,14914.8,14914.8,,True,success
+CLVAP->AUMEL,all_directed_ports,,6490.7,12020.9,12020.9,,True,success
+CLVAP->AUSYD,all_directed_ports,,6400.8,11854.3,11854.3,,True,success
+CLVAP->PAPTY,all_directed_ports,,2658.0,4922.7,4922.7,PANAMA,True,success
+CLVAP->PAMIT,all_directed_ports,,2682.8,4968.5,4968.5,PANAMA,True,success
+CLVAP->PECLL,all_directed_ports,,1301.0,2409.5,2409.5,,True,success
+CLVAP->ARBUE,all_directed_ports,,3029.9,5611.3,5611.3,,True,success
+CLVAP->BRRIO,all_directed_ports,,3796.3,7030.8,7030.8,,True,success
+CLVAP->DEHAM,all_directed_ports,,7765.8,14382.2,14382.2,PANAMA,True,success
+CLVAP->BEANR,all_directed_ports,,7493.3,13877.6,13877.6,PANAMA,True,success
+PECLL->SGSIN,all_directed_ports,,10857.6,20108.0,20108.0,,True,success
+PECLL->USHOU,all_directed_ports,,2930.3,5426.7,5426.7,PANAMA,True,success
+PECLL->NLRTM,all_directed_ports,,6228.2,11534.5,11534.5,PANAMA,True,success
+PECLL->ZADUR,all_directed_ports,,7411.9,13726.7,13726.7,CAPE_GOOD_HOPE,True,success
+PECLL->CLTOQ,all_directed_ports,,664.0,1229.9,1229.9,,True,success
+PECLL->USNYC,all_directed_ports,,3408.1,6312.0,6312.0,PANAMA,True,success
+PECLL->BRSSZ,all_directed_ports,,4878.7,9035.3,9035.3,,True,success
+PECLL->CNSHA,all_directed_ports,,9330.4,17280.2,17280.2,,True,success
+PECLL->HKHKG,all_directed_ports,,10007.6,18534.1,18534.1,,True,success
+PECLL->LKCMB,all_directed_ports,,11075.2,20511.3,20511.3,CAPE_GOOD_HOPE,True,success
+PECLL->INBOM,all_directed_ports,,10750.2,19909.4,19909.4,PANAMA|GIBRALTAR|SUEZ,True,success
+PECLL->AEFJR,all_directed_ports,,10511.2,19466.7,19466.7,PANAMA|GIBRALTAR|SUEZ,True,success
+PECLL->EGPSD,all_directed_ports,,7680.6,14224.4,14224.4,PANAMA|GIBRALTAR,True,success
+PECLL->EGSUZ,all_directed_ports,,7784.1,14416.1,14416.1,PANAMA|GIBRALTAR|SUEZ,True,success
+PECLL->GIIBZ,all_directed_ports,,5778.2,10701.2,10701.2,PANAMA|GIBRALTAR,True,success
+PECLL->ESALG,all_directed_ports,,5777.3,10699.4,10699.4,PANAMA|GIBRALTAR,True,success
+PECLL->ZACPT,all_directed_ports,,6697.7,12404.0,12404.0,,True,success
+PECLL->ZARCB,all_directed_ports,,7532.6,13950.3,13950.3,CAPE_GOOD_HOPE,True,success
+PECLL->AUFRE,all_directed_ports,,8925.8,16530.5,16530.5,,True,success
+PECLL->AUMEL,all_directed_ports,,7363.2,13636.6,13636.6,,True,success
+PECLL->AUSYD,all_directed_ports,,7273.3,13470.0,13470.0,,True,success
+PECLL->PAPTY,all_directed_ports,,1386.4,2567.7,2567.7,PANAMA,True,success
+PECLL->PAMIT,all_directed_ports,,1411.1,2613.5,2613.5,PANAMA,True,success
+PECLL->CLVAP,all_directed_ports,,1301.0,2409.5,2409.5,,True,success
+PECLL->ARBUE,all_directed_ports,,4298.9,7961.4,7961.4,,True,success
+PECLL->BRRIO,all_directed_ports,,5065.3,9380.9,9380.9,,True,success
+PECLL->DEHAM,all_directed_ports,,6494.2,12027.2,12027.2,PANAMA,True,success
+PECLL->BEANR,all_directed_ports,,6221.7,11522.6,11522.6,PANAMA,True,success
+ARBUE->SGSIN,all_directed_ports,,9264.4,17157.9,17157.9,CAPE_GOOD_HOPE,True,success
+ARBUE->USHOU,all_directed_ports,,6502.3,12042.1,12042.1,,True,success
+ARBUE->NLRTM,all_directed_ports,,6374.7,11806.4,11806.4,,True,success
+ARBUE->ZADUR,all_directed_ports,,4560.4,8446.0,8446.0,CAPE_GOOD_HOPE,True,success
+ARBUE->CLTOQ,all_directed_ports,,3813.0,7061.5,7061.5,,True,success
+ARBUE->USNYC,all_directed_ports,,5922.6,10968.6,10968.6,,True,success
+ARBUE->BRSSZ,all_directed_ports,,1049.2,1943.2,1943.2,,True,success
+ARBUE->CNSHA,all_directed_ports,,11303.9,20934.6,20934.6,CAPE_GOOD_HOPE,True,success
+ARBUE->HKHKG,all_directed_ports,,10543.8,19527.2,19527.2,CAPE_GOOD_HOPE,True,success
+ARBUE->LKCMB,all_directed_ports,,8267.9,15312.4,15312.4,CAPE_GOOD_HOPE,True,success
+ARBUE->INBOM,all_directed_ports,,8375.2,15511.0,15511.0,CAPE_GOOD_HOPE,True,success
+ARBUE->AEFJR,all_directed_ports,,8451.5,15652.1,15652.1,CAPE_GOOD_HOPE,True,success
+ARBUE->EGPSD,all_directed_ports,,7279.2,13481.4,13481.4,GIBRALTAR,True,success
+ARBUE->EGSUZ,all_directed_ports,,7382.7,13673.1,13673.1,GIBRALTAR|SUEZ,True,success
+ARBUE->GIIBZ,all_directed_ports,,5376.9,9958.2,9958.2,GIBRALTAR,True,success
+ARBUE->ESALG,all_directed_ports,,5375.9,9956.4,9956.4,GIBRALTAR,True,success
+ARBUE->ZACPT,all_directed_ports,,3846.2,7123.3,7123.3,,True,success
+ARBUE->ZARCB,all_directed_ports,,4681.1,8669.6,8669.6,CAPE_GOOD_HOPE,True,success
+ARBUE->AUFRE,all_directed_ports,,8005.6,14826.4,14826.4,CAPE_GOOD_HOPE,True,success
+ARBUE->AUMEL,all_directed_ports,,7427.4,13755.6,13755.6,,True,success
+ARBUE->AUSYD,all_directed_ports,,7337.5,13589.0,13589.0,,True,success
+ARBUE->PAPTY,all_directed_ports,,5484.6,10157.8,10157.8,PANAMA,True,success
+ARBUE->PAMIT,all_directed_ports,,5459.8,10112.0,10112.0,PANAMA,True,success
+ARBUE->CLVAP,all_directed_ports,,3029.9,5611.3,5611.3,,True,success
+ARBUE->PECLL,all_directed_ports,,4298.9,7961.4,7961.4,,True,success
+ARBUE->BRRIO,all_directed_ports,,1235.8,2288.8,2288.8,,True,success
+ARBUE->DEHAM,all_directed_ports,,6640.8,12299.1,12299.1,,True,success
+ARBUE->BEANR,all_directed_ports,,6368.3,11794.5,11794.5,,True,success
+BRRIO->SGSIN,all_directed_ports,,8919.3,16518.4,16518.4,CAPE_GOOD_HOPE,True,success
+BRRIO->USHOU,all_directed_ports,,5419.2,10036.1,10036.1,,True,success
+BRRIO->NLRTM,all_directed_ports,,5291.6,9800.4,9800.4,,True,success
+BRRIO->ZADUR,all_directed_ports,,4081.4,7558.6,7558.6,CAPE_GOOD_HOPE,True,success
+BRRIO->CLTOQ,all_directed_ports,,4579.4,8481.0,8481.0,,True,success
+BRRIO->USNYC,all_directed_ports,,4839.4,8962.6,8962.6,,True,success
+BRRIO->BRSSZ,all_directed_ports,,225.2,417.0,417.0,,True,success
+BRRIO->CNSHA,all_directed_ports,,10958.8,20295.1,20295.1,CAPE_GOOD_HOPE,True,success
+BRRIO->HKHKG,all_directed_ports,,10198.7,18887.7,18887.7,CAPE_GOOD_HOPE,True,success
+BRRIO->LKCMB,all_directed_ports,,7788.9,14425.0,14425.0,CAPE_GOOD_HOPE,True,success
+BRRIO->INBOM,all_directed_ports,,7896.1,14623.6,14623.6,CAPE_GOOD_HOPE,True,success
+BRRIO->AEFJR,all_directed_ports,,7972.4,14764.7,14764.7,CAPE_GOOD_HOPE,True,success
+BRRIO->EGPSD,all_directed_ports,,6196.1,11475.4,11475.4,GIBRALTAR,True,success
+BRRIO->EGSUZ,all_directed_ports,,6299.6,11667.1,11667.1,GIBRALTAR|SUEZ,True,success
+BRRIO->GIIBZ,all_directed_ports,,4293.7,7952.2,7952.2,GIBRALTAR,True,success
+BRRIO->ESALG,all_directed_ports,,4292.8,7950.4,7950.4,GIBRALTAR,True,success
+BRRIO->ZACPT,all_directed_ports,,3367.2,6235.9,6235.9,,True,success
+BRRIO->ZARCB,all_directed_ports,,4202.1,7782.2,7782.2,CAPE_GOOD_HOPE,True,success
+BRRIO->AUFRE,all_directed_ports,,7943.2,14710.6,14710.6,CAPE_GOOD_HOPE,True,success
+BRRIO->AUMEL,all_directed_ports,,8193.8,15175.1,15175.1,,True,success
+BRRIO->AUSYD,all_directed_ports,,8103.9,15008.5,15008.5,,True,success
+BRRIO->PAPTY,all_directed_ports,,4401.4,8151.8,8151.8,PANAMA,True,success
+BRRIO->PAMIT,all_directed_ports,,4376.7,8106.0,8106.0,PANAMA,True,success
+BRRIO->CLVAP,all_directed_ports,,3796.3,7030.8,7030.8,,True,success
+BRRIO->PECLL,all_directed_ports,,5065.3,9380.9,9380.9,,True,success
+BRRIO->ARBUE,all_directed_ports,,1235.8,2288.8,2288.8,,True,success
+BRRIO->DEHAM,all_directed_ports,,5557.6,10293.1,10293.1,,True,success
+BRRIO->BEANR,all_directed_ports,,5285.2,9788.5,9788.5,,True,success
+DEHAM->SGSIN,all_directed_ports,,8634.2,15990.4,15990.4,GIBRALTAR|SUEZ|MALACCA,True,success
+DEHAM->USHOU,all_directed_ports,,5241.3,9706.2,9706.2,,True,success
+DEHAM->NLRTM,all_directed_ports,,297.7,551.4,551.4,,True,success
+DEHAM->ZADUR,all_directed_ports,,7284.4,13491.0,13491.0,CAPE_GOOD_HOPE,True,success
+DEHAM->CLTOQ,all_directed_ports,,7158.2,13257.1,13257.1,PANAMA,True,success
+DEHAM->USNYC,all_directed_ports,,3496.1,6474.9,6474.9,,True,success
+DEHAM->BRSSZ,all_directed_ports,,5750.4,10650.1,10650.1,,True,success
+DEHAM->CNSHA,all_directed_ports,,10841.9,20078.9,20078.9,GIBRALTAR|SUEZ|MALACCA,True,success
+DEHAM->HKHKG,all_directed_ports,,10067.1,18644.4,18644.4,GIBRALTAR|SUEZ|MALACCA,True,success
+DEHAM->LKCMB,all_directed_ports,,7086.9,13125.1,13125.1,GIBRALTAR|SUEZ,True,success
+DEHAM->INBOM,all_directed_ports,,6631.4,12281.4,12281.4,GIBRALTAR|SUEZ,True,success
+DEHAM->AEFJR,all_directed_ports,,6392.4,11838.7,11838.7,GIBRALTAR|SUEZ,True,success
+DEHAM->EGPSD,all_directed_ports,,3561.8,6596.4,6596.4,GIBRALTAR,True,success
+DEHAM->EGSUZ,all_directed_ports,,3665.3,6788.1,6788.1,GIBRALTAR|SUEZ,True,success
+DEHAM->GIIBZ,all_directed_ports,,1659.4,3073.2,3073.2,GIBRALTAR,True,success
+DEHAM->ESALG,all_directed_ports,,1658.5,3071.4,3071.4,GIBRALTAR,True,success
+DEHAM->ZACPT,all_directed_ports,,6570.2,12168.3,12168.3,,True,success
+DEHAM->ZARCB,all_directed_ports,,7405.1,13714.6,13714.6,CAPE_GOOD_HOPE,True,success
+DEHAM->AUFRE,all_directed_ports,,10124.3,18750.1,18750.1,GIBRALTAR|SUEZ,True,success
+DEHAM->AUMEL,all_directed_ports,,11432.4,21172.7,21172.7,GIBRALTAR|SUEZ,True,success
+DEHAM->AUSYD,all_directed_ports,,11927.5,22089.6,22089.6,GIBRALTAR|SUEZ,True,success
+DEHAM->PAPTY,all_directed_ports,,5107.8,9459.5,9459.5,PANAMA,True,success
+DEHAM->PAMIT,all_directed_ports,,5083.0,9413.7,9413.7,PANAMA,True,success
+DEHAM->CLVAP,all_directed_ports,,7765.8,14382.2,14382.2,PANAMA,True,success
+DEHAM->PECLL,all_directed_ports,,6494.2,12027.2,12027.2,PANAMA,True,success
+DEHAM->ARBUE,all_directed_ports,,6640.8,12299.1,12299.1,,True,success
+DEHAM->BRRIO,all_directed_ports,,5557.6,10293.1,10293.1,,True,success
+DEHAM->BEANR,all_directed_ports,,361.8,670.3,670.3,,True,success
+BEANR->SGSIN,all_directed_ports,,8361.7,15485.8,15485.8,GIBRALTAR|SUEZ|MALACCA,True,success
+BEANR->USHOU,all_directed_ports,,5034.7,9324.0,9324.0,,True,success
+BEANR->NLRTM,all_directed_ports,,83.6,154.9,154.9,,True,success
+BEANR->ZADUR,all_directed_ports,,7011.9,12986.4,12986.4,CAPE_GOOD_HOPE,True,success
+BEANR->CLTOQ,all_directed_ports,,6885.7,12752.5,12752.5,PANAMA,True,success
+BEANR->USNYC,all_directed_ports,,3300.4,6112.7,6112.7,,True,success
+BEANR->BRSSZ,all_directed_ports,,5477.9,10145.5,10145.5,,True,success
+BEANR->CNSHA,all_directed_ports,,10569.4,19574.3,19574.3,GIBRALTAR|SUEZ|MALACCA,True,success
+BEANR->HKHKG,all_directed_ports,,9794.6,18139.8,18139.8,GIBRALTAR|SUEZ|MALACCA,True,success
+BEANR->LKCMB,all_directed_ports,,6814.5,12620.5,12620.5,GIBRALTAR|SUEZ,True,success
+BEANR->INBOM,all_directed_ports,,6359.0,11776.8,11776.8,GIBRALTAR|SUEZ,True,success
+BEANR->AEFJR,all_directed_ports,,6119.9,11334.1,11334.1,GIBRALTAR|SUEZ,True,success
+BEANR->EGPSD,all_directed_ports,,3289.3,6091.8,6091.8,GIBRALTAR,True,success
+BEANR->EGSUZ,all_directed_ports,,3392.8,6283.5,6283.5,GIBRALTAR|SUEZ,True,success
+BEANR->GIIBZ,all_directed_ports,,1387.0,2568.6,2568.6,GIBRALTAR,True,success
+BEANR->ESALG,all_directed_ports,,1386.0,2566.8,2566.8,GIBRALTAR,True,success
+BEANR->ZACPT,all_directed_ports,,6297.7,11663.7,11663.7,,True,success
+BEANR->ZARCB,all_directed_ports,,7132.6,13210.0,13210.0,CAPE_GOOD_HOPE,True,success
+BEANR->AUFRE,all_directed_ports,,9851.8,18245.5,18245.5,GIBRALTAR|SUEZ,True,success
+BEANR->AUMEL,all_directed_ports,,11160.0,20668.1,20668.1,GIBRALTAR|SUEZ,True,success
+BEANR->AUSYD,all_directed_ports,,11655.1,21585.0,21585.0,GIBRALTAR|SUEZ,True,success
+BEANR->PAPTY,all_directed_ports,,4835.3,8954.9,8954.9,PANAMA,True,success
+BEANR->PAMIT,all_directed_ports,,4810.6,8909.1,8909.1,PANAMA,True,success
+BEANR->CLVAP,all_directed_ports,,7493.3,13877.6,13877.6,PANAMA,True,success
+BEANR->PECLL,all_directed_ports,,6221.7,11522.6,11522.6,PANAMA,True,success
+BEANR->ARBUE,all_directed_ports,,6368.3,11794.5,11794.5,,True,success
+BEANR->BRRIO,all_directed_ports,,5285.2,9788.5,9788.5,,True,success
+BEANR->DEHAM,all_directed_ports,,361.8,670.3,670.3,,True,success
+"{'origin_position_id': 'POS_001', 'destination_port_id': 'SGSIN'}",all_synthetic_port_directions,,720.8,1335.0,1335.0,,True,success
+"{'origin_port_id': 'SGSIN', 'destination_position_id': 'POS_001'}",all_synthetic_port_directions,,720.8,1335.0,1335.0,,True,success
+"{'origin_position_id': 'POS_001', 'destination_port_id': 'USHOU'}",all_synthetic_port_directions,,11504.2,21305.6,21305.6,PANAMA,True,success
+"{'origin_port_id': 'USHOU', 'destination_position_id': 'POS_001'}",all_synthetic_port_directions,,11504.2,21305.6,21305.6,PANAMA,True,success
+"{'origin_position_id': 'POS_001', 'destination_port_id': 'NLRTM'}",all_synthetic_port_directions,,9083.1,16822.0,16822.0,MALACCA|SUEZ|GIBRALTAR,True,success
+"{'origin_port_id': 'NLRTM', 'destination_position_id': 'POS_001'}",all_synthetic_port_directions,,9083.1,16822.0,16822.0,GIBRALTAR|SUEZ|MALACCA,True,success
+"{'origin_position_id': 'POS_001', 'destination_port_id': 'ZADUR'}",all_synthetic_port_directions,,5510.0,10204.5,10204.5,,True,success
+"{'origin_port_id': 'ZADUR', 'destination_position_id': 'POS_001'}",all_synthetic_port_directions,,5510.0,10204.5,10204.5,,True,success
+"{'origin_position_id': 'POS_001', 'destination_port_id': 'CLTOQ'}",all_synthetic_port_directions,,10908.2,20202.4,20202.4,,True,success
+"{'origin_port_id': 'CLTOQ', 'destination_position_id': 'POS_001'}",all_synthetic_port_directions,,10908.2,20202.4,20202.4,,True,success
+"{'origin_position_id': 'POS_001', 'destination_port_id': 'USNYC'}",all_synthetic_port_directions,,10896.7,20180.9,20180.9,MALACCA|SUEZ|GIBRALTAR,True,success
+"{'origin_port_id': 'USNYC', 'destination_position_id': 'POS_001'}",all_synthetic_port_directions,,10896.7,20180.9,20180.9,GIBRALTAR|SUEZ|MALACCA,True,success
+"{'origin_position_id': 'POS_001', 'destination_port_id': 'BRSSZ'}",all_synthetic_port_directions,,9579.4,17740.8,17740.8,CAPE_GOOD_HOPE,True,success
+"{'origin_port_id': 'BRSSZ', 'destination_position_id': 'POS_001'}",all_synthetic_port_directions,,9579.4,17740.8,17740.8,CAPE_GOOD_HOPE,True,success
+"{'origin_position_id': 'POS_001', 'destination_port_id': 'CNSHA'}",all_synthetic_port_directions,,1571.3,2909.8,2909.8,,True,success
+"{'origin_port_id': 'CNSHA', 'destination_position_id': 'POS_001'}",all_synthetic_port_directions,,1571.3,2909.8,2909.8,,True,success
+"{'origin_position_id': 'POS_001', 'destination_port_id': 'HKHKG'}",all_synthetic_port_directions,,811.2,1502.4,1502.4,,True,success
+"{'origin_port_id': 'HKHKG', 'destination_position_id': 'POS_001'}",all_synthetic_port_directions,,811.2,1502.4,1502.4,,True,success
+"{'origin_position_id': 'POS_001', 'destination_port_id': 'LKCMB'}",all_synthetic_port_directions,,2319.9,4296.5,4296.5,MALACCA,True,success
+"{'origin_port_id': 'LKCMB', 'destination_position_id': 'POS_001'}",all_synthetic_port_directions,,2319.9,4296.5,4296.5,MALACCA,True,success
+"{'origin_position_id': 'POS_001', 'destination_port_id': 'INBOM'}",all_synthetic_port_directions,,3225.9,5974.4,5974.4,MALACCA,True,success
+"{'origin_port_id': 'INBOM', 'destination_position_id': 'POS_001'}",all_synthetic_port_directions,,3225.9,5974.4,5974.4,MALACCA,True,success
+"{'origin_position_id': 'POS_001', 'destination_port_id': 'AEFJR'}",all_synthetic_port_directions,,4077.8,7552.0,7552.0,MALACCA,True,success
+"{'origin_port_id': 'AEFJR', 'destination_position_id': 'POS_001'}",all_synthetic_port_directions,,4077.8,7552.0,7552.0,MALACCA,True,success
+"{'origin_position_id': 'POS_001', 'destination_port_id': 'EGPSD'}",all_synthetic_port_directions,,5787.4,10718.3,10718.3,MALACCA|SUEZ,True,success
+"{'origin_port_id': 'EGPSD', 'destination_position_id': 'POS_001'}",all_synthetic_port_directions,,5787.4,10718.3,10718.3,SUEZ|MALACCA,True,success
+"{'origin_position_id': 'POS_001', 'destination_port_id': 'EGSUZ'}",all_synthetic_port_directions,,5683.9,10526.6,10526.6,MALACCA|SUEZ,True,success
+"{'origin_port_id': 'EGSUZ', 'destination_position_id': 'POS_001'}",all_synthetic_port_directions,,5683.9,10526.6,10526.6,SUEZ|MALACCA,True,success
+"{'origin_position_id': 'POS_001', 'destination_port_id': 'GIIBZ'}",all_synthetic_port_directions,,7707.8,14274.9,14274.9,MALACCA|SUEZ|GIBRALTAR,True,success
+"{'origin_port_id': 'GIIBZ', 'destination_position_id': 'POS_001'}",all_synthetic_port_directions,,7707.8,14274.9,14274.9,GIBRALTAR|SUEZ|MALACCA,True,success
+"{'origin_position_id': 'POS_001', 'destination_port_id': 'ESALG'}",all_synthetic_port_directions,,7712.3,14283.3,14283.3,MALACCA|SUEZ|GIBRALTAR,True,success
+"{'origin_port_id': 'ESALG', 'destination_position_id': 'POS_001'}",all_synthetic_port_directions,,7712.3,14283.3,14283.3,GIBRALTAR|SUEZ|MALACCA,True,success
+"{'origin_position_id': 'POS_001', 'destination_port_id': 'ZACPT'}",all_synthetic_port_directions,,6231.6,11540.7,11540.7,CAPE_GOOD_HOPE,True,success
+"{'origin_port_id': 'ZACPT', 'destination_position_id': 'POS_001'}",all_synthetic_port_directions,,6231.6,11540.7,11540.7,CAPE_GOOD_HOPE,True,success
+"{'origin_position_id': 'POS_001', 'destination_port_id': 'ZARCB'}",all_synthetic_port_directions,,5551.5,10281.4,10281.4,,True,success
+"{'origin_port_id': 'ZARCB', 'destination_position_id': 'POS_001'}",all_synthetic_port_directions,,5551.5,10281.4,10281.4,,True,success
+"{'origin_position_id': 'POS_001', 'destination_port_id': 'AUFRE'}",all_synthetic_port_directions,,2851.9,5281.9,5281.9,,True,success
+"{'origin_port_id': 'AUFRE', 'destination_position_id': 'POS_001'}",all_synthetic_port_directions,,2851.9,5281.9,5281.9,,True,success
+"{'origin_position_id': 'POS_001', 'destination_port_id': 'AUMEL'}",all_synthetic_port_directions,,4455.0,8250.7,8250.7,,True,success
+"{'origin_port_id': 'AUMEL', 'destination_position_id': 'POS_001'}",all_synthetic_port_directions,,4455.0,8250.7,8250.7,,True,success
+"{'origin_position_id': 'POS_001', 'destination_port_id': 'AUSYD'}",all_synthetic_port_directions,,4227.2,7829.1,7829.1,,True,success
+"{'origin_port_id': 'AUSYD', 'destination_position_id': 'POS_001'}",all_synthetic_port_directions,,4227.2,7829.1,7829.1,,True,success
+"{'origin_position_id': 'POS_001', 'destination_port_id': 'PAPTY'}",all_synthetic_port_directions,,9960.4,18446.6,18446.6,PANAMA,True,success
+"{'origin_port_id': 'PAPTY', 'destination_position_id': 'POS_001'}",all_synthetic_port_directions,,9960.4,18446.6,18446.6,PANAMA,True,success
+"{'origin_position_id': 'POS_001', 'destination_port_id': 'PAMIT'}",all_synthetic_port_directions,,9985.1,18492.4,18492.4,PANAMA,True,success
+"{'origin_port_id': 'PAMIT', 'destination_position_id': 'POS_001'}",all_synthetic_port_directions,,9985.1,18492.4,18492.4,PANAMA,True,success
+"{'origin_position_id': 'POS_001', 'destination_port_id': 'CLVAP'}",all_synthetic_port_directions,,10416.5,19291.3,19291.3,,True,success
+"{'origin_port_id': 'CLVAP', 'destination_position_id': 'POS_001'}",all_synthetic_port_directions,,10416.5,19291.3,19291.3,,True,success
+"{'origin_position_id': 'POS_001', 'destination_port_id': 'PECLL'}",all_synthetic_port_directions,,10636.1,19698.1,19698.1,,True,success
+"{'origin_port_id': 'PECLL', 'destination_position_id': 'POS_001'}",all_synthetic_port_directions,,10636.1,19698.1,19698.1,,True,success
+"{'origin_position_id': 'POS_001', 'destination_port_id': 'ARBUE'}",all_synthetic_port_directions,,9783.5,18119.1,18119.1,CAPE_GOOD_HOPE,True,success
+"{'origin_port_id': 'ARBUE', 'destination_position_id': 'POS_001'}",all_synthetic_port_directions,,9783.5,18119.1,18119.1,CAPE_GOOD_HOPE,True,success
+"{'origin_position_id': 'POS_001', 'destination_port_id': 'BRRIO'}",all_synthetic_port_directions,,9438.4,17479.6,17479.6,CAPE_GOOD_HOPE,True,success
+"{'origin_port_id': 'BRRIO', 'destination_position_id': 'POS_001'}",all_synthetic_port_directions,,9438.4,17479.6,17479.6,CAPE_GOOD_HOPE,True,success
+"{'origin_position_id': 'POS_001', 'destination_port_id': 'DEHAM'}",all_synthetic_port_directions,,9349.2,17314.7,17314.7,MALACCA|SUEZ|GIBRALTAR,True,success
+"{'origin_port_id': 'DEHAM', 'destination_position_id': 'POS_001'}",all_synthetic_port_directions,,9349.2,17314.7,17314.7,GIBRALTAR|SUEZ|MALACCA,True,success
+"{'origin_position_id': 'POS_001', 'destination_port_id': 'BEANR'}",all_synthetic_port_directions,,9076.7,16810.1,16810.1,MALACCA|SUEZ|GIBRALTAR,True,success
+"{'origin_port_id': 'BEANR', 'destination_position_id': 'POS_001'}",all_synthetic_port_directions,,9076.7,16810.1,16810.1,GIBRALTAR|SUEZ|MALACCA,True,success
+"{'origin_position_id': 'POS_002', 'destination_port_id': 'SGSIN'}",all_synthetic_port_directions,,8666.6,16050.7,16050.7,GIBRALTAR|SUEZ|MALACCA,True,success
+"{'origin_port_id': 'SGSIN', 'destination_position_id': 'POS_002'}",all_synthetic_port_directions,,8666.6,16050.7,16050.7,MALACCA|SUEZ|GIBRALTAR,True,success
+"{'origin_position_id': 'POS_002', 'destination_port_id': 'USHOU'}",all_synthetic_port_directions,,3090.4,5723.1,5723.1,,True,success
+"{'origin_port_id': 'USHOU', 'destination_position_id': 'POS_002'}",all_synthetic_port_directions,,3090.4,5723.1,5723.1,,True,success
+"{'origin_position_id': 'POS_002', 'destination_port_id': 'NLRTM'}",all_synthetic_port_directions,,2174.9,4027.8,4027.8,,True,success
+"{'origin_port_id': 'NLRTM', 'destination_position_id': 'POS_002'}",all_synthetic_port_directions,,2174.9,4027.8,4027.8,,True,success
+"{'origin_position_id': 'POS_002', 'destination_port_id': 'ZADUR'}",all_synthetic_port_directions,,6303.6,11674.3,11674.3,CAPE_GOOD_HOPE,True,success
+"{'origin_port_id': 'ZADUR', 'destination_position_id': 'POS_002'}",all_synthetic_port_directions,,6303.6,11674.3,11674.3,CAPE_GOOD_HOPE,True,success
+"{'origin_position_id': 'POS_002', 'destination_port_id': 'CLTOQ'}",all_synthetic_port_directions,,4839.8,8963.5,8963.5,PANAMA,True,success
+"{'origin_port_id': 'CLTOQ', 'destination_position_id': 'POS_002'}",all_synthetic_port_directions,,4839.8,8963.5,8963.5,PANAMA,True,success
+"{'origin_position_id': 'POS_002', 'destination_port_id': 'USNYC'}",all_synthetic_port_directions,,1721.4,3188.0,3188.0,,True,success
+"{'origin_port_id': 'USNYC', 'destination_position_id': 'POS_002'}",all_synthetic_port_directions,,1721.4,3188.0,3188.0,,True,success
+"{'origin_position_id': 'POS_002', 'destination_port_id': 'BRSSZ'}",all_synthetic_port_directions,,4087.0,7569.3,7569.3,,True,success
+"{'origin_port_id': 'BRSSZ', 'destination_position_id': 'POS_002'}",all_synthetic_port_directions,,4087.0,7569.3,7569.3,,True,success
+"{'origin_position_id': 'POS_002', 'destination_port_id': 'CNSHA'}",all_synthetic_port_directions,,10874.3,20139.2,20139.2,GIBRALTAR|SUEZ|MALACCA,True,success
+"{'origin_port_id': 'CNSHA', 'destination_position_id': 'POS_002'}",all_synthetic_port_directions,,10874.3,20139.2,20139.2,MALACCA|SUEZ|GIBRALTAR,True,success
+"{'origin_position_id': 'POS_002', 'destination_port_id': 'HKHKG'}",all_synthetic_port_directions,,10099.5,18704.7,18704.7,GIBRALTAR|SUEZ|MALACCA,True,success
+"{'origin_port_id': 'HKHKG', 'destination_position_id': 'POS_002'}",all_synthetic_port_directions,,10099.5,18704.7,18704.7,MALACCA|SUEZ|GIBRALTAR,True,success
+"{'origin_position_id': 'POS_002', 'destination_port_id': 'LKCMB'}",all_synthetic_port_directions,,7119.4,13185.4,13185.4,GIBRALTAR|SUEZ,True,success
+"{'origin_port_id': 'LKCMB', 'destination_position_id': 'POS_002'}",all_synthetic_port_directions,,7119.4,13185.4,13185.4,SUEZ|GIBRALTAR,True,success
+"{'origin_position_id': 'POS_002', 'destination_port_id': 'INBOM'}",all_synthetic_port_directions,,6663.9,12341.7,12341.7,GIBRALTAR|SUEZ,True,success
+"{'origin_port_id': 'INBOM', 'destination_position_id': 'POS_002'}",all_synthetic_port_directions,,6663.9,12341.7,12341.7,SUEZ|GIBRALTAR,True,success
+"{'origin_position_id': 'POS_002', 'destination_port_id': 'AEFJR'}",all_synthetic_port_directions,,6424.8,11899.0,11899.0,GIBRALTAR|SUEZ,True,success
+"{'origin_port_id': 'AEFJR', 'destination_position_id': 'POS_002'}",all_synthetic_port_directions,,6424.8,11899.0,11899.0,SUEZ|GIBRALTAR,True,success
+"{'origin_position_id': 'POS_002', 'destination_port_id': 'EGPSD'}",all_synthetic_port_directions,,3594.2,6656.7,6656.7,GIBRALTAR,True,success
+"{'origin_port_id': 'EGPSD', 'destination_position_id': 'POS_002'}",all_synthetic_port_directions,,3594.2,6656.7,6656.7,GIBRALTAR,True,success
+"{'origin_position_id': 'POS_002', 'destination_port_id': 'EGSUZ'}",all_synthetic_port_directions,,3697.7,6848.4,6848.4,GIBRALTAR|SUEZ,True,success
+"{'origin_port_id': 'EGSUZ', 'destination_position_id': 'POS_002'}",all_synthetic_port_directions,,3697.7,6848.4,6848.4,SUEZ|GIBRALTAR,True,success
+"{'origin_position_id': 'POS_002', 'destination_port_id': 'GIIBZ'}",all_synthetic_port_directions,,1691.9,3133.5,3133.5,GIBRALTAR,True,success
+"{'origin_port_id': 'GIIBZ', 'destination_position_id': 'POS_002'}",all_synthetic_port_directions,,1691.9,3133.5,3133.5,GIBRALTAR,True,success
+"{'origin_position_id': 'POS_002', 'destination_port_id': 'ESALG'}",all_synthetic_port_directions,,1690.9,3131.7,3131.7,GIBRALTAR,True,success
+"{'origin_port_id': 'ESALG', 'destination_position_id': 'POS_002'}",all_synthetic_port_directions,,1690.9,3131.7,3131.7,GIBRALTAR,True,success
+"{'origin_position_id': 'POS_002', 'destination_port_id': 'ZACPT'}",all_synthetic_port_directions,,5589.4,10351.6,10351.6,,True,success
+"{'origin_port_id': 'ZACPT', 'destination_position_id': 'POS_002'}",all_synthetic_port_directions,,5589.4,10351.6,10351.6,,True,success
+"{'origin_position_id': 'POS_002', 'destination_port_id': 'ZARCB'}",all_synthetic_port_directions,,6424.4,11897.9,11897.9,CAPE_GOOD_HOPE,True,success
+"{'origin_port_id': 'ZARCB', 'destination_position_id': 'POS_002'}",all_synthetic_port_directions,,6424.4,11897.9,11897.9,CAPE_GOOD_HOPE,True,success
+"{'origin_position_id': 'POS_002', 'destination_port_id': 'AUFRE'}",all_synthetic_port_directions,,10156.7,18810.4,18810.4,GIBRALTAR|SUEZ,True,success
+"{'origin_port_id': 'AUFRE', 'destination_position_id': 'POS_002'}",all_synthetic_port_directions,,10156.7,18810.4,18810.4,SUEZ|GIBRALTAR,True,success
+"{'origin_position_id': 'POS_002', 'destination_port_id': 'AUMEL'}",all_synthetic_port_directions,,10931.7,20245.7,20245.7,PANAMA,True,success
+"{'origin_port_id': 'AUMEL', 'destination_position_id': 'POS_002'}",all_synthetic_port_directions,,10931.7,20245.7,20245.7,PANAMA,True,success
+"{'origin_position_id': 'POS_002', 'destination_port_id': 'AUSYD'}",all_synthetic_port_directions,,10623.4,19674.4,19674.4,PANAMA,True,success
+"{'origin_port_id': 'AUSYD', 'destination_position_id': 'POS_002'}",all_synthetic_port_directions,,10623.4,19674.4,19674.4,PANAMA,True,success
+"{'origin_position_id': 'POS_002', 'destination_port_id': 'PAPTY'}",all_synthetic_port_directions,,2789.4,5165.9,5165.9,PANAMA,True,success
+"{'origin_port_id': 'PAPTY', 'destination_position_id': 'POS_002'}",all_synthetic_port_directions,,2789.4,5165.9,5165.9,PANAMA,True,success
+"{'origin_position_id': 'POS_002', 'destination_port_id': 'PAMIT'}",all_synthetic_port_directions,,2764.6,5120.1,5120.1,PANAMA,True,success
+"{'origin_port_id': 'PAMIT', 'destination_position_id': 'POS_002'}",all_synthetic_port_directions,,2764.6,5120.1,5120.1,PANAMA,True,success
+"{'origin_position_id': 'POS_002', 'destination_port_id': 'CLVAP'}",all_synthetic_port_directions,,5447.4,10088.6,10088.6,PANAMA,True,success
+"{'origin_port_id': 'CLVAP', 'destination_position_id': 'POS_002'}",all_synthetic_port_directions,,5447.4,10088.6,10088.6,PANAMA,True,success
+"{'origin_position_id': 'POS_002', 'destination_port_id': 'PECLL'}",all_synthetic_port_directions,,4175.8,7733.6,7733.6,PANAMA,True,success
+"{'origin_port_id': 'PECLL', 'destination_position_id': 'POS_002'}",all_synthetic_port_directions,,4175.8,7733.6,7733.6,PANAMA,True,success
+"{'origin_position_id': 'POS_002', 'destination_port_id': 'ARBUE'}",all_synthetic_port_directions,,4977.4,9218.3,9218.3,,True,success
+"{'origin_port_id': 'ARBUE', 'destination_position_id': 'POS_002'}",all_synthetic_port_directions,,4977.4,9218.3,9218.3,,True,success
+"{'origin_position_id': 'POS_002', 'destination_port_id': 'BRRIO'}",all_synthetic_port_directions,,3894.2,7212.3,7212.3,,True,success
+"{'origin_port_id': 'BRRIO', 'destination_position_id': 'POS_002'}",all_synthetic_port_directions,,3894.2,7212.3,7212.3,,True,success
+"{'origin_position_id': 'POS_002', 'destination_port_id': 'DEHAM'}",all_synthetic_port_directions,,2440.9,4520.5,4520.5,,True,success
+"{'origin_port_id': 'DEHAM', 'destination_position_id': 'POS_002'}",all_synthetic_port_directions,,2440.9,4520.5,4520.5,,True,success
+"{'origin_position_id': 'POS_002', 'destination_port_id': 'BEANR'}",all_synthetic_port_directions,,2168.4,4015.9,4015.9,,True,success
+"{'origin_port_id': 'BEANR', 'destination_position_id': 'POS_002'}",all_synthetic_port_directions,,2168.4,4015.9,4015.9,,True,success
+"{'origin_position_id': 'POS_003', 'destination_port_id': 'SGSIN'}",all_synthetic_port_directions,,9691.4,17948.4,17948.4,,True,success
+"{'origin_port_id': 'SGSIN', 'destination_position_id': 'POS_003'}",all_synthetic_port_directions,,9691.4,17948.4,17948.4,,True,success
+"{'origin_position_id': 'POS_003', 'destination_port_id': 'USHOU'}",all_synthetic_port_directions,,2988.3,5534.0,5534.0,PANAMA,True,success
+"{'origin_port_id': 'USHOU', 'destination_position_id': 'POS_003'}",all_synthetic_port_directions,,2988.3,5534.0,5534.0,PANAMA,True,success
+"{'origin_position_id': 'POS_003', 'destination_port_id': 'NLRTM'}",all_synthetic_port_directions,,6286.2,11641.8,11641.8,PANAMA,True,success
+"{'origin_port_id': 'NLRTM', 'destination_position_id': 'POS_003'}",all_synthetic_port_directions,,6286.2,11641.8,11641.8,PANAMA,True,success
+"{'origin_position_id': 'POS_003', 'destination_port_id': 'ZADUR'}",all_synthetic_port_directions,,8695.2,16103.6,16103.6,CAPE_GOOD_HOPE,True,success
+"{'origin_port_id': 'ZADUR', 'destination_position_id': 'POS_003'}",all_synthetic_port_directions,,8695.2,16103.6,16103.6,CAPE_GOOD_HOPE,True,success
+"{'origin_position_id': 'POS_003', 'destination_port_id': 'CLTOQ'}",all_synthetic_port_directions,,2509.6,4647.7,4647.7,,True,success
+"{'origin_port_id': 'CLTOQ', 'destination_position_id': 'POS_003'}",all_synthetic_port_directions,,2509.6,4647.7,4647.7,,True,success
+"{'origin_position_id': 'POS_003', 'destination_port_id': 'USNYC'}",all_synthetic_port_directions,,3466.1,6419.3,6419.3,PANAMA,True,success
+"{'origin_port_id': 'USNYC', 'destination_position_id': 'POS_003'}",all_synthetic_port_directions,,3466.1,6419.3,6419.3,PANAMA,True,success
+"{'origin_position_id': 'POS_003', 'destination_port_id': 'BRSSZ'}",all_synthetic_port_directions,,6038.6,11183.8,11183.8,PANAMA,True,success
+"{'origin_port_id': 'BRSSZ', 'destination_position_id': 'POS_003'}",all_synthetic_port_directions,,6038.6,11183.8,11183.8,PANAMA,True,success
+"{'origin_position_id': 'POS_003', 'destination_port_id': 'CNSHA'}",all_synthetic_port_directions,,7748.7,14350.7,14350.7,,True,success
+"{'origin_port_id': 'CNSHA', 'destination_position_id': 'POS_003'}",all_synthetic_port_directions,,7748.7,14350.7,14350.7,,True,success
+"{'origin_position_id': 'POS_003', 'destination_port_id': 'HKHKG'}",all_synthetic_port_directions,,8425.9,15604.6,15604.6,,True,success
+"{'origin_port_id': 'HKHKG', 'destination_position_id': 'POS_003'}",all_synthetic_port_directions,,8425.9,15604.6,15604.6,,True,success
+"{'origin_position_id': 'POS_003', 'destination_port_id': 'LKCMB'}",all_synthetic_port_directions,,11255.6,20845.2,20845.2,,True,success
+"{'origin_port_id': 'LKCMB', 'destination_position_id': 'POS_003'}",all_synthetic_port_directions,,11255.6,20845.2,20845.2,,True,success
+"{'origin_position_id': 'POS_003', 'destination_port_id': 'INBOM'}",all_synthetic_port_directions,,10808.2,20016.7,20016.7,PANAMA|GIBRALTAR|SUEZ,True,success
+"{'origin_port_id': 'INBOM', 'destination_position_id': 'POS_003'}",all_synthetic_port_directions,,10808.2,20016.7,20016.7,SUEZ|GIBRALTAR|PANAMA,True,success
+"{'origin_position_id': 'POS_003', 'destination_port_id': 'AEFJR'}",all_synthetic_port_directions,,10569.2,19574.0,19574.0,PANAMA|GIBRALTAR|SUEZ,True,success
+"{'origin_port_id': 'AEFJR', 'destination_position_id': 'POS_003'}",all_synthetic_port_directions,,10569.2,19574.0,19574.0,SUEZ|GIBRALTAR|PANAMA,True,success
+"{'origin_position_id': 'POS_003', 'destination_port_id': 'EGPSD'}",all_synthetic_port_directions,,7738.6,14331.7,14331.7,PANAMA|GIBRALTAR,True,success
+"{'origin_port_id': 'EGPSD', 'destination_position_id': 'POS_003'}",all_synthetic_port_directions,,7738.6,14331.7,14331.7,GIBRALTAR|PANAMA,True,success
+"{'origin_position_id': 'POS_003', 'destination_port_id': 'EGSUZ'}",all_synthetic_port_directions,,7842.1,14523.4,14523.4,PANAMA|GIBRALTAR|SUEZ,True,success
+"{'origin_port_id': 'EGSUZ', 'destination_position_id': 'POS_003'}",all_synthetic_port_directions,,7842.1,14523.4,14523.4,SUEZ|GIBRALTAR|PANAMA,True,success
+"{'origin_position_id': 'POS_003', 'destination_port_id': 'GIIBZ'}",all_synthetic_port_directions,,5836.2,10808.5,10808.5,PANAMA|GIBRALTAR,True,success
+"{'origin_port_id': 'GIIBZ', 'destination_position_id': 'POS_003'}",all_synthetic_port_directions,,5836.2,10808.5,10808.5,GIBRALTAR|PANAMA,True,success
+"{'origin_position_id': 'POS_003', 'destination_port_id': 'ESALG'}",all_synthetic_port_directions,,5835.3,10806.7,10806.7,PANAMA|GIBRALTAR,True,success
+"{'origin_port_id': 'ESALG', 'destination_position_id': 'POS_003'}",all_synthetic_port_directions,,5835.3,10806.7,10806.7,GIBRALTAR|PANAMA,True,success
+"{'origin_position_id': 'POS_003', 'destination_port_id': 'ZACPT'}",all_synthetic_port_directions,,7981.0,14780.9,14780.9,,True,success
+"{'origin_port_id': 'ZACPT', 'destination_position_id': 'POS_003'}",all_synthetic_port_directions,,7981.0,14780.9,14780.9,,True,success
+"{'origin_position_id': 'POS_003', 'destination_port_id': 'ZARCB'}",all_synthetic_port_directions,,8815.9,16327.2,16327.2,CAPE_GOOD_HOPE,True,success
+"{'origin_port_id': 'ZARCB', 'destination_position_id': 'POS_003'}",all_synthetic_port_directions,,8815.9,16327.2,16327.2,CAPE_GOOD_HOPE,True,success
+"{'origin_position_id': 'POS_003', 'destination_port_id': 'AUFRE'}",all_synthetic_port_directions,,8706.8,16124.9,16124.9,,True,success
+"{'origin_port_id': 'AUFRE', 'destination_position_id': 'POS_003'}",all_synthetic_port_directions,,8706.8,16124.9,16124.9,,True,success
+"{'origin_position_id': 'POS_003', 'destination_port_id': 'AUMEL'}",all_synthetic_port_directions,,7121.1,13188.1,13188.1,,True,success
+"{'origin_port_id': 'AUMEL', 'destination_position_id': 'POS_003'}",all_synthetic_port_directions,,7121.1,13188.1,13188.1,,True,success
+"{'origin_position_id': 'POS_003', 'destination_port_id': 'AUSYD'}",all_synthetic_port_directions,,6680.9,12373.1,12373.1,,True,success
+"{'origin_port_id': 'AUSYD', 'destination_position_id': 'POS_003'}",all_synthetic_port_directions,,6680.9,12373.1,12373.1,,True,success
+"{'origin_position_id': 'POS_003', 'destination_port_id': 'PAPTY'}",all_synthetic_port_directions,,1444.4,2675.0,2675.0,PANAMA,True,success
+"{'origin_port_id': 'PAPTY', 'destination_position_id': 'POS_003'}",all_synthetic_port_directions,,1444.4,2675.0,2675.0,PANAMA,True,success
+"{'origin_position_id': 'POS_003', 'destination_port_id': 'PAMIT'}",all_synthetic_port_directions,,1469.1,2720.8,2720.8,PANAMA,True,success
+"{'origin_port_id': 'PAMIT', 'destination_position_id': 'POS_003'}",all_synthetic_port_directions,,1469.1,2720.8,2720.8,PANAMA,True,success
+"{'origin_position_id': 'POS_003', 'destination_port_id': 'CLVAP'}",all_synthetic_port_directions,,2887.1,5346.9,5346.9,,True,success
+"{'origin_port_id': 'CLVAP', 'destination_position_id': 'POS_003'}",all_synthetic_port_directions,,2887.1,5346.9,5346.9,,True,success
+"{'origin_position_id': 'POS_003', 'destination_port_id': 'PECLL'}",all_synthetic_port_directions,,1879.0,3480.0,3480.0,,True,success
+"{'origin_port_id': 'PECLL', 'destination_position_id': 'POS_003'}",all_synthetic_port_directions,,1879.0,3480.0,3480.0,,True,success
+"{'origin_position_id': 'POS_003', 'destination_port_id': 'ARBUE'}",all_synthetic_port_directions,,5582.2,10338.3,10338.3,,True,success
+"{'origin_port_id': 'ARBUE', 'destination_position_id': 'POS_003'}",all_synthetic_port_directions,,5582.2,10338.3,10338.3,,True,success
+"{'origin_position_id': 'POS_003', 'destination_port_id': 'BRRIO'}",all_synthetic_port_directions,,5845.8,10826.8,10826.8,PANAMA,True,success
+"{'origin_port_id': 'BRRIO', 'destination_position_id': 'POS_003'}",all_synthetic_port_directions,,5845.8,10826.8,10826.8,PANAMA,True,success
+"{'origin_position_id': 'POS_003', 'destination_port_id': 'DEHAM'}",all_synthetic_port_directions,,6552.2,12134.5,12134.5,PANAMA,True,success
+"{'origin_port_id': 'DEHAM', 'destination_position_id': 'POS_003'}",all_synthetic_port_directions,,6552.2,12134.5,12134.5,PANAMA,True,success
+"{'origin_position_id': 'POS_003', 'destination_port_id': 'BEANR'}",all_synthetic_port_directions,,6279.7,11629.9,11629.9,PANAMA,True,success
+"{'origin_port_id': 'BEANR', 'destination_position_id': 'POS_003'}",all_synthetic_port_directions,,6279.7,11629.9,11629.9,PANAMA,True,success
+"{'origin_position_id': 'POS_004', 'destination_port_id': 'SGSIN'}",all_synthetic_port_directions,,2466.7,4568.3,4568.3,MALACCA,True,success
+"{'origin_port_id': 'SGSIN', 'destination_position_id': 'POS_004'}",all_synthetic_port_directions,,2466.7,4568.3,4568.3,MALACCA,True,success
+"{'origin_position_id': 'POS_004', 'destination_port_id': 'USHOU'}",all_synthetic_port_directions,,10229.3,18944.7,18944.7,SUEZ|GIBRALTAR,True,success
+"{'origin_port_id': 'USHOU', 'destination_position_id': 'POS_004'}",all_synthetic_port_directions,,10229.3,18944.7,18944.7,GIBRALTAR|SUEZ,True,success
+"{'origin_position_id': 'POS_004', 'destination_port_id': 'NLRTM'}",all_synthetic_port_directions,,6840.5,12668.6,12668.6,SUEZ|GIBRALTAR,True,success
+"{'origin_port_id': 'NLRTM', 'destination_position_id': 'POS_004'}",all_synthetic_port_directions,,6840.5,12668.6,12668.6,GIBRALTAR|SUEZ,True,success
+"{'origin_position_id': 'POS_004', 'destination_port_id': 'ZADUR'}",all_synthetic_port_directions,,2528.6,4683.0,4683.0,,True,success
+"{'origin_port_id': 'ZADUR', 'destination_position_id': 'POS_004'}",all_synthetic_port_directions,,2528.6,4683.0,4683.0,,True,success
+"{'origin_position_id': 'POS_004', 'destination_port_id': 'CLTOQ'}",all_synthetic_port_directions,,9313.4,17248.3,17248.3,CAPE_GOOD_HOPE,True,success
+"{'origin_port_id': 'CLTOQ', 'destination_position_id': 'POS_004'}",all_synthetic_port_directions,,9313.4,17248.3,17248.3,CAPE_GOOD_HOPE,True,success
+"{'origin_position_id': 'POS_004', 'destination_port_id': 'USNYC'}",all_synthetic_port_directions,,8654.1,16027.5,16027.5,SUEZ|GIBRALTAR,True,success
+"{'origin_port_id': 'USNYC', 'destination_position_id': 'POS_004'}",all_synthetic_port_directions,,8654.1,16027.5,16027.5,GIBRALTAR|SUEZ,True,success
+"{'origin_position_id': 'POS_004', 'destination_port_id': 'BRSSZ'}",all_synthetic_port_directions,,6654.0,12323.1,12323.1,CAPE_GOOD_HOPE,True,success
+"{'origin_port_id': 'BRSSZ', 'destination_position_id': 'POS_004'}",all_synthetic_port_directions,,6654.0,12323.1,12323.1,CAPE_GOOD_HOPE,True,success
+"{'origin_position_id': 'POS_004', 'destination_port_id': 'CNSHA'}",all_synthetic_port_directions,,4674.4,8656.8,8656.8,MALACCA,True,success
+"{'origin_port_id': 'CNSHA', 'destination_position_id': 'POS_004'}",all_synthetic_port_directions,,4674.4,8656.8,8656.8,MALACCA,True,success
+"{'origin_position_id': 'POS_004', 'destination_port_id': 'HKHKG'}",all_synthetic_port_directions,,3899.7,7222.3,7222.3,MALACCA,True,success
+"{'origin_port_id': 'HKHKG', 'destination_position_id': 'POS_004'}",all_synthetic_port_directions,,3899.7,7222.3,7222.3,MALACCA,True,success
+"{'origin_position_id': 'POS_004', 'destination_port_id': 'LKCMB'}",all_synthetic_port_directions,,1335.0,2472.3,2472.3,,True,success
+"{'origin_port_id': 'LKCMB', 'destination_position_id': 'POS_004'}",all_synthetic_port_directions,,1335.0,2472.3,2472.3,,True,success
+"{'origin_position_id': 'POS_004', 'destination_port_id': 'INBOM'}",all_synthetic_port_directions,,1812.8,3357.3,3357.3,,True,success
+"{'origin_port_id': 'INBOM', 'destination_position_id': 'POS_004'}",all_synthetic_port_directions,,1812.8,3357.3,3357.3,,True,success
+"{'origin_position_id': 'POS_004', 'destination_port_id': 'AEFJR'}",all_synthetic_port_directions,,2493.6,4617.9,4617.9,,True,success
+"{'origin_port_id': 'AEFJR', 'destination_position_id': 'POS_004'}",all_synthetic_port_directions,,2493.6,4617.9,4617.9,,True,success
+"{'origin_position_id': 'POS_004', 'destination_port_id': 'EGPSD'}",all_synthetic_port_directions,,3544.7,6564.9,6564.9,SUEZ,True,success
+"{'origin_port_id': 'EGPSD', 'destination_position_id': 'POS_004'}",all_synthetic_port_directions,,3544.7,6564.9,6564.9,SUEZ,True,success
+"{'origin_position_id': 'POS_004', 'destination_port_id': 'EGSUZ'}",all_synthetic_port_directions,,3441.2,6373.2,6373.2,SUEZ,True,success
+"{'origin_port_id': 'EGSUZ', 'destination_position_id': 'POS_004'}",all_synthetic_port_directions,,3441.2,6373.2,6373.2,SUEZ,True,success
+"{'origin_position_id': 'POS_004', 'destination_port_id': 'GIIBZ'}",all_synthetic_port_directions,,5465.2,10121.5,10121.5,SUEZ|GIBRALTAR,True,success
+"{'origin_port_id': 'GIIBZ', 'destination_position_id': 'POS_004'}",all_synthetic_port_directions,,5465.2,10121.5,10121.5,GIBRALTAR|SUEZ,True,success
+"{'origin_position_id': 'POS_004', 'destination_port_id': 'ESALG'}",all_synthetic_port_directions,,5469.7,10129.9,10129.9,SUEZ|GIBRALTAR,True,success
+"{'origin_port_id': 'ESALG', 'destination_position_id': 'POS_004'}",all_synthetic_port_directions,,5469.7,10129.9,10129.9,GIBRALTAR|SUEZ,True,success
+"{'origin_position_id': 'POS_004', 'destination_port_id': 'ZACPT'}",all_synthetic_port_directions,,3306.2,6123.0,6123.0,CAPE_GOOD_HOPE,True,success
+"{'origin_port_id': 'ZACPT', 'destination_position_id': 'POS_004'}",all_synthetic_port_directions,,3306.2,6123.0,6123.0,CAPE_GOOD_HOPE,True,success
+"{'origin_position_id': 'POS_004', 'destination_port_id': 'ZARCB'}",all_synthetic_port_directions,,2508.2,4645.2,4645.2,,True,success
+"{'origin_port_id': 'ZARCB', 'destination_position_id': 'POS_004'}",all_synthetic_port_directions,,2508.2,4645.2,4645.2,,True,success
+"{'origin_position_id': 'POS_004', 'destination_port_id': 'AUFRE'}",all_synthetic_port_directions,,3137.1,5809.9,5809.9,,True,success
+"{'origin_port_id': 'AUFRE', 'destination_position_id': 'POS_004'}",all_synthetic_port_directions,,3137.1,5809.9,5809.9,,True,success
+"{'origin_position_id': 'POS_004', 'destination_port_id': 'AUMEL'}",all_synthetic_port_directions,,4445.3,8232.5,8232.5,,True,success
+"{'origin_port_id': 'AUMEL', 'destination_position_id': 'POS_004'}",all_synthetic_port_directions,,4445.3,8232.5,8232.5,,True,success
+"{'origin_position_id': 'POS_004', 'destination_port_id': 'AUSYD'}",all_synthetic_port_directions,,4940.4,9149.4,9149.4,,True,success
+"{'origin_port_id': 'AUSYD', 'destination_position_id': 'POS_004'}",all_synthetic_port_directions,,4940.4,9149.4,9149.4,,True,success
+"{'origin_position_id': 'POS_004', 'destination_port_id': 'PAPTY'}",all_synthetic_port_directions,,9729.4,18019.1,18019.1,CAPE_GOOD_HOPE|PANAMA,True,success
+"{'origin_port_id': 'PAPTY', 'destination_position_id': 'POS_004'}",all_synthetic_port_directions,,9729.4,18019.1,18019.1,PANAMA|CAPE_GOOD_HOPE,True,success
+"{'origin_position_id': 'POS_004', 'destination_port_id': 'PAMIT'}",all_synthetic_port_directions,,9704.6,17973.3,17973.3,CAPE_GOOD_HOPE|PANAMA,True,success
+"{'origin_port_id': 'PAMIT', 'destination_position_id': 'POS_004'}",all_synthetic_port_directions,,9704.6,17973.3,17973.3,PANAMA|CAPE_GOOD_HOPE,True,success
+"{'origin_position_id': 'POS_004', 'destination_port_id': 'CLVAP'}",all_synthetic_port_directions,,8530.3,15798.1,15798.1,CAPE_GOOD_HOPE,True,success
+"{'origin_port_id': 'CLVAP', 'destination_position_id': 'POS_004'}",all_synthetic_port_directions,,8530.3,15798.1,15798.1,CAPE_GOOD_HOPE,True,success
+"{'origin_position_id': 'POS_004', 'destination_port_id': 'PECLL'}",all_synthetic_port_directions,,9799.3,18148.2,18148.2,CAPE_GOOD_HOPE,True,success
+"{'origin_port_id': 'PECLL', 'destination_position_id': 'POS_004'}",all_synthetic_port_directions,,9799.3,18148.2,18148.2,CAPE_GOOD_HOPE,True,success
+"{'origin_position_id': 'POS_004', 'destination_port_id': 'ARBUE'}",all_synthetic_port_directions,,6992.0,12949.3,12949.3,CAPE_GOOD_HOPE,True,success
+"{'origin_port_id': 'ARBUE', 'destination_position_id': 'POS_004'}",all_synthetic_port_directions,,6992.0,12949.3,12949.3,CAPE_GOOD_HOPE,True,success
+"{'origin_position_id': 'POS_004', 'destination_port_id': 'BRRIO'}",all_synthetic_port_directions,,6512.9,12061.9,12061.9,CAPE_GOOD_HOPE,True,success
+"{'origin_port_id': 'BRRIO', 'destination_position_id': 'POS_004'}",all_synthetic_port_directions,,6512.9,12061.9,12061.9,CAPE_GOOD_HOPE,True,success
+"{'origin_position_id': 'POS_004', 'destination_port_id': 'DEHAM'}",all_synthetic_port_directions,,7106.5,13161.3,13161.3,SUEZ|GIBRALTAR,True,success
+"{'origin_port_id': 'DEHAM', 'destination_position_id': 'POS_004'}",all_synthetic_port_directions,,7106.5,13161.3,13161.3,GIBRALTAR|SUEZ,True,success
+"{'origin_position_id': 'POS_004', 'destination_port_id': 'BEANR'}",all_synthetic_port_directions,,6834.1,12656.7,12656.7,SUEZ|GIBRALTAR,True,success
+"{'origin_port_id': 'BEANR', 'destination_position_id': 'POS_004'}",all_synthetic_port_directions,,6834.1,12656.7,12656.7,GIBRALTAR|SUEZ,True,success
+"{'origin_position_id': 'POS_005', 'destination_port_id': 'SGSIN'}",all_synthetic_port_directions,,8172.5,15135.1,15135.1,CAPE_GOOD_HOPE,True,success
+"{'origin_port_id': 'SGSIN', 'destination_position_id': 'POS_005'}",all_synthetic_port_directions,,8172.5,15135.1,15135.1,CAPE_GOOD_HOPE,True,success
+"{'origin_position_id': 'POS_005', 'destination_port_id': 'USHOU'}",all_synthetic_port_directions,,5393.5,9988.5,9988.5,,True,success
+"{'origin_port_id': 'USHOU', 'destination_position_id': 'POS_005'}",all_synthetic_port_directions,,5393.5,9988.5,9988.5,,True,success
+"{'origin_position_id': 'POS_005', 'destination_port_id': 'NLRTM'}",all_synthetic_port_directions,,4980.6,9224.2,9224.2,,True,success
+"{'origin_port_id': 'NLRTM', 'destination_position_id': 'POS_005'}",all_synthetic_port_directions,,4980.6,9224.2,9224.2,,True,success
+"{'origin_position_id': 'POS_005', 'destination_port_id': 'ZADUR'}",all_synthetic_port_directions,,3334.5,6175.3,6175.3,CAPE_GOOD_HOPE,True,success
+"{'origin_port_id': 'ZADUR', 'destination_position_id': 'POS_005'}",all_synthetic_port_directions,,3334.5,6175.3,6175.3,CAPE_GOOD_HOPE,True,success
+"{'origin_position_id': 'POS_005', 'destination_port_id': 'CLTOQ'}",all_synthetic_port_directions,,5277.5,9773.8,9773.8,,True,success
+"{'origin_port_id': 'CLTOQ', 'destination_position_id': 'POS_005'}",all_synthetic_port_directions,,5277.5,9773.8,9773.8,,True,success
+"{'origin_position_id': 'POS_005', 'destination_port_id': 'USNYC'}",all_synthetic_port_directions,,4813.8,8915.0,8915.0,,True,success
+"{'origin_port_id': 'USNYC', 'destination_position_id': 'POS_005'}",all_synthetic_port_directions,,4813.8,8915.0,8915.0,,True,success
+"{'origin_position_id': 'POS_005', 'destination_port_id': 'BRSSZ'}",all_synthetic_port_directions,,1356.2,2511.7,2511.7,,True,success
+"{'origin_port_id': 'BRSSZ', 'destination_position_id': 'POS_005'}",all_synthetic_port_directions,,1356.2,2511.7,2511.7,,True,success
+"{'origin_position_id': 'POS_005', 'destination_port_id': 'CNSHA'}",all_synthetic_port_directions,,10211.9,18911.8,18911.8,CAPE_GOOD_HOPE,True,success
+"{'origin_port_id': 'CNSHA', 'destination_position_id': 'POS_005'}",all_synthetic_port_directions,,10211.9,18911.8,18911.8,CAPE_GOOD_HOPE,True,success
+"{'origin_position_id': 'POS_005', 'destination_port_id': 'HKHKG'}",all_synthetic_port_directions,,9451.9,17504.4,17504.4,CAPE_GOOD_HOPE,True,success
+"{'origin_port_id': 'HKHKG', 'destination_position_id': 'POS_005'}",all_synthetic_port_directions,,9451.9,17504.4,17504.4,CAPE_GOOD_HOPE,True,success
+"{'origin_position_id': 'POS_005', 'destination_port_id': 'LKCMB'}",all_synthetic_port_directions,,7042.0,13041.7,13041.7,CAPE_GOOD_HOPE,True,success
+"{'origin_port_id': 'LKCMB', 'destination_position_id': 'POS_005'}",all_synthetic_port_directions,,7042.0,13041.7,13041.7,CAPE_GOOD_HOPE,True,success
+"{'origin_position_id': 'POS_005', 'destination_port_id': 'INBOM'}",all_synthetic_port_directions,,7149.2,13240.3,13240.3,CAPE_GOOD_HOPE,True,success
+"{'origin_port_id': 'INBOM', 'destination_position_id': 'POS_005'}",all_synthetic_port_directions,,7149.2,13240.3,13240.3,CAPE_GOOD_HOPE,True,success
+"{'origin_position_id': 'POS_005', 'destination_port_id': 'AEFJR'}",all_synthetic_port_directions,,7225.6,13381.4,13381.4,CAPE_GOOD_HOPE,True,success
+"{'origin_port_id': 'AEFJR', 'destination_position_id': 'POS_005'}",all_synthetic_port_directions,,7225.6,13381.4,13381.4,CAPE_GOOD_HOPE,True,success
+"{'origin_position_id': 'POS_005', 'destination_port_id': 'EGPSD'}",all_synthetic_port_directions,,5823.5,10785.2,10785.2,GIBRALTAR,True,success
+"{'origin_port_id': 'EGPSD', 'destination_position_id': 'POS_005'}",all_synthetic_port_directions,,5823.5,10785.2,10785.2,GIBRALTAR,True,success
+"{'origin_position_id': 'POS_005', 'destination_port_id': 'EGSUZ'}",all_synthetic_port_directions,,5927.0,10976.9,10976.9,GIBRALTAR|SUEZ,True,success
+"{'origin_port_id': 'EGSUZ', 'destination_position_id': 'POS_005'}",all_synthetic_port_directions,,5927.0,10976.9,10976.9,SUEZ|GIBRALTAR,True,success
+"{'origin_position_id': 'POS_005', 'destination_port_id': 'GIIBZ'}",all_synthetic_port_directions,,3921.1,7262.0,7262.0,GIBRALTAR,True,success
+"{'origin_port_id': 'GIIBZ', 'destination_position_id': 'POS_005'}",all_synthetic_port_directions,,3921.1,7262.0,7262.0,GIBRALTAR,True,success
+"{'origin_position_id': 'POS_005', 'destination_port_id': 'ESALG'}",all_synthetic_port_directions,,3920.1,7260.2,7260.2,GIBRALTAR,True,success
+"{'origin_port_id': 'ESALG', 'destination_position_id': 'POS_005'}",all_synthetic_port_directions,,3920.1,7260.2,7260.2,GIBRALTAR,True,success
+"{'origin_position_id': 'POS_005', 'destination_port_id': 'ZACPT'}",all_synthetic_port_directions,,2620.3,4852.6,4852.6,,True,success
+"{'origin_port_id': 'ZACPT', 'destination_position_id': 'POS_005'}",all_synthetic_port_directions,,2620.3,4852.6,4852.6,,True,success
+"{'origin_position_id': 'POS_005', 'destination_port_id': 'ZARCB'}",all_synthetic_port_directions,,3455.2,6398.9,6398.9,CAPE_GOOD_HOPE,True,success
+"{'origin_port_id': 'ZARCB', 'destination_position_id': 'POS_005'}",all_synthetic_port_directions,,3455.2,6398.9,6398.9,CAPE_GOOD_HOPE,True,success
+"{'origin_position_id': 'POS_005', 'destination_port_id': 'AUFRE'}",all_synthetic_port_directions,,7349.6,13611.2,13611.2,CAPE_GOOD_HOPE,True,success
+"{'origin_port_id': 'AUFRE', 'destination_position_id': 'POS_005'}",all_synthetic_port_directions,,7349.6,13611.2,13611.2,CAPE_GOOD_HOPE,True,success
+"{'origin_position_id': 'POS_005', 'destination_port_id': 'AUMEL'}",all_synthetic_port_directions,,8270.7,15317.1,15317.1,CAPE_GOOD_HOPE,True,success
+"{'origin_port_id': 'AUMEL', 'destination_position_id': 'POS_005'}",all_synthetic_port_directions,,8270.7,15317.1,15317.1,CAPE_GOOD_HOPE,True,success
+"{'origin_position_id': 'POS_005', 'destination_port_id': 'AUSYD'}",all_synthetic_port_directions,,8765.8,16234.0,16234.0,CAPE_GOOD_HOPE,True,success
+"{'origin_port_id': 'AUSYD', 'destination_position_id': 'POS_005'}",all_synthetic_port_directions,,8765.8,16234.0,16234.0,CAPE_GOOD_HOPE,True,success
+"{'origin_position_id': 'POS_005', 'destination_port_id': 'PAPTY'}",all_synthetic_port_directions,,4375.8,8104.2,8104.2,PANAMA,True,success
+"{'origin_port_id': 'PAPTY', 'destination_position_id': 'POS_005'}",all_synthetic_port_directions,,4375.8,8104.2,8104.2,PANAMA,True,success
+"{'origin_position_id': 'POS_005', 'destination_port_id': 'PAMIT'}",all_synthetic_port_directions,,4351.0,8058.4,8058.4,PANAMA,True,success
+"{'origin_port_id': 'PAMIT', 'destination_position_id': 'POS_005'}",all_synthetic_port_directions,,4351.0,8058.4,8058.4,PANAMA,True,success
+"{'origin_position_id': 'POS_005', 'destination_port_id': 'CLVAP'}",all_synthetic_port_directions,,4494.4,8323.6,8323.6,,True,success
+"{'origin_port_id': 'CLVAP', 'destination_position_id': 'POS_005'}",all_synthetic_port_directions,,4494.4,8323.6,8323.6,,True,success
+"{'origin_position_id': 'POS_005', 'destination_port_id': 'PECLL'}",all_synthetic_port_directions,,5762.2,10671.9,10671.9,PANAMA,True,success
+"{'origin_port_id': 'PECLL', 'destination_position_id': 'POS_005'}",all_synthetic_port_directions,,5762.2,10671.9,10671.9,PANAMA,True,success
+"{'origin_position_id': 'POS_005', 'destination_port_id': 'ARBUE'}",all_synthetic_port_directions,,2146.1,3974.5,3974.5,,True,success
+"{'origin_port_id': 'ARBUE', 'destination_position_id': 'POS_005'}",all_synthetic_port_directions,,2146.1,3974.5,3974.5,,True,success
+"{'origin_position_id': 'POS_005', 'destination_port_id': 'BRRIO'}",all_synthetic_port_directions,,1163.5,2154.7,2154.7,,True,success
+"{'origin_port_id': 'BRRIO', 'destination_position_id': 'POS_005'}",all_synthetic_port_directions,,1163.5,2154.7,2154.7,,True,success
+"{'origin_position_id': 'POS_005', 'destination_port_id': 'DEHAM'}",all_synthetic_port_directions,,5246.6,9716.9,9716.9,,True,success
+"{'origin_port_id': 'DEHAM', 'destination_position_id': 'POS_005'}",all_synthetic_port_directions,,5246.6,9716.9,9716.9,,True,success
+"{'origin_position_id': 'POS_005', 'destination_port_id': 'BEANR'}",all_synthetic_port_directions,,4974.2,9212.3,9212.3,,True,success
+"{'origin_port_id': 'BEANR', 'destination_position_id': 'POS_005'}",all_synthetic_port_directions,,4974.2,9212.3,9212.3,,True,success
+"{'origin_position_id': 'POS_006', 'destination_port_id': 'SGSIN'}",all_synthetic_port_directions,,8567.9,15867.8,15867.8,,True,success
+"{'origin_port_id': 'SGSIN', 'destination_position_id': 'POS_006'}",all_synthetic_port_directions,,8567.9,15867.8,15867.8,,True,success
+"{'origin_position_id': 'POS_006', 'destination_port_id': 'USHOU'}",all_synthetic_port_directions,,4533.4,8395.8,8395.8,PANAMA,True,success
+"{'origin_port_id': 'USHOU', 'destination_position_id': 'POS_006'}",all_synthetic_port_directions,,4533.4,8395.8,8395.8,PANAMA,True,success
+"{'origin_position_id': 'POS_006', 'destination_port_id': 'NLRTM'}",all_synthetic_port_directions,,7831.3,14503.6,14503.6,PANAMA,True,success
+"{'origin_port_id': 'NLRTM', 'destination_position_id': 'POS_006'}",all_synthetic_port_directions,,7831.3,14503.6,14503.6,PANAMA,True,success
+"{'origin_position_id': 'POS_006', 'destination_port_id': 'ZADUR'}",all_synthetic_port_directions,,6970.9,12910.0,12910.0,CAPE_GOOD_HOPE,True,success
+"{'origin_port_id': 'ZADUR', 'destination_position_id': 'POS_006'}",all_synthetic_port_directions,,6970.9,12910.0,12910.0,CAPE_GOOD_HOPE,True,success
+"{'origin_position_id': 'POS_006', 'destination_port_id': 'CLTOQ'}",all_synthetic_port_directions,,2335.6,4325.5,4325.5,,True,success
+"{'origin_port_id': 'CLTOQ', 'destination_position_id': 'POS_006'}",all_synthetic_port_directions,,2335.6,4325.5,4325.5,,True,success
+"{'origin_position_id': 'POS_006', 'destination_port_id': 'USNYC'}",all_synthetic_port_directions,,5011.3,9281.1,9281.1,PANAMA,True,success
+"{'origin_port_id': 'USNYC', 'destination_position_id': 'POS_006'}",all_synthetic_port_directions,,5011.3,9281.1,9281.1,PANAMA,True,success
+"{'origin_position_id': 'POS_006', 'destination_port_id': 'BRSSZ'}",all_synthetic_port_directions,,4437.7,8218.6,8218.6,,True,success
+"{'origin_port_id': 'BRSSZ', 'destination_position_id': 'POS_006'}",all_synthetic_port_directions,,4437.7,8218.6,8218.6,,True,success
+"{'origin_position_id': 'POS_006', 'destination_port_id': 'CNSHA'}",all_synthetic_port_directions,,8510.2,15760.9,15760.9,,True,success
+"{'origin_port_id': 'CNSHA', 'destination_position_id': 'POS_006'}",all_synthetic_port_directions,,8510.2,15760.9,15760.9,,True,success
+"{'origin_position_id': 'POS_006', 'destination_port_id': 'HKHKG'}",all_synthetic_port_directions,,8694.9,16103.2,16103.2,,True,success
+"{'origin_port_id': 'HKHKG', 'destination_position_id': 'POS_006'}",all_synthetic_port_directions,,8694.9,16103.2,16103.2,,True,success
+"{'origin_position_id': 'POS_006', 'destination_port_id': 'LKCMB'}",all_synthetic_port_directions,,9898.5,18331.8,18331.8,,True,success
+"{'origin_port_id': 'LKCMB', 'destination_position_id': 'POS_006'}",all_synthetic_port_directions,,9898.5,18331.8,18331.8,,True,success
+"{'origin_position_id': 'POS_006', 'destination_port_id': 'INBOM'}",all_synthetic_port_directions,,10785.6,19975.0,19975.0,CAPE_GOOD_HOPE,True,success
+"{'origin_port_id': 'INBOM', 'destination_position_id': 'POS_006'}",all_synthetic_port_directions,,10785.6,19975.0,19975.0,CAPE_GOOD_HOPE,True,success
+"{'origin_position_id': 'POS_006', 'destination_port_id': 'AEFJR'}",all_synthetic_port_directions,,10861.9,20116.1,20116.1,CAPE_GOOD_HOPE,True,success
+"{'origin_port_id': 'AEFJR', 'destination_position_id': 'POS_006'}",all_synthetic_port_directions,,10861.9,20116.1,20116.1,CAPE_GOOD_HOPE,True,success
+"{'origin_position_id': 'POS_006', 'destination_port_id': 'EGPSD'}",all_synthetic_port_directions,,9283.7,17193.5,17193.5,PANAMA|GIBRALTAR,True,success
+"{'origin_port_id': 'EGPSD', 'destination_position_id': 'POS_006'}",all_synthetic_port_directions,,9283.7,17193.5,17193.5,GIBRALTAR|PANAMA,True,success
+"{'origin_position_id': 'POS_006', 'destination_port_id': 'EGSUZ'}",all_synthetic_port_directions,,9387.2,17385.2,17385.2,PANAMA|GIBRALTAR|SUEZ,True,success
+"{'origin_port_id': 'EGSUZ', 'destination_position_id': 'POS_006'}",all_synthetic_port_directions,,9387.2,17385.2,17385.2,SUEZ|GIBRALTAR|PANAMA,True,success
+"{'origin_position_id': 'POS_006', 'destination_port_id': 'GIIBZ'}",all_synthetic_port_directions,,7381.4,13670.3,13670.3,PANAMA|GIBRALTAR,True,success
+"{'origin_port_id': 'GIIBZ', 'destination_position_id': 'POS_006'}",all_synthetic_port_directions,,7381.4,13670.3,13670.3,GIBRALTAR|PANAMA,True,success
+"{'origin_position_id': 'POS_006', 'destination_port_id': 'ESALG'}",all_synthetic_port_directions,,7380.4,13668.5,13668.5,PANAMA|GIBRALTAR,True,success
+"{'origin_port_id': 'ESALG', 'destination_position_id': 'POS_006'}",all_synthetic_port_directions,,7380.4,13668.5,13668.5,GIBRALTAR|PANAMA,True,success
+"{'origin_position_id': 'POS_006', 'destination_port_id': 'ZACPT'}",all_synthetic_port_directions,,6256.7,11587.3,11587.3,,True,success
+"{'origin_port_id': 'ZACPT', 'destination_position_id': 'POS_006'}",all_synthetic_port_directions,,6256.7,11587.3,11587.3,,True,success
+"{'origin_position_id': 'POS_006', 'destination_port_id': 'ZARCB'}",all_synthetic_port_directions,,7091.6,13133.6,13133.6,CAPE_GOOD_HOPE,True,success
+"{'origin_port_id': 'ZARCB', 'destination_position_id': 'POS_006'}",all_synthetic_port_directions,,7091.6,13133.6,13133.6,CAPE_GOOD_HOPE,True,success
+"{'origin_position_id': 'POS_006', 'destination_port_id': 'AUFRE'}",all_synthetic_port_directions,,6715.4,12436.9,12436.9,,True,success
+"{'origin_port_id': 'AUFRE', 'destination_position_id': 'POS_006'}",all_synthetic_port_directions,,6715.4,12436.9,12436.9,,True,success
+"{'origin_position_id': 'POS_006', 'destination_port_id': 'AUMEL'}",all_synthetic_port_directions,,5152.8,9543.0,9543.0,,True,success
+"{'origin_port_id': 'AUMEL', 'destination_position_id': 'POS_006'}",all_synthetic_port_directions,,5152.8,9543.0,9543.0,,True,success
+"{'origin_position_id': 'POS_006', 'destination_port_id': 'AUSYD'}",all_synthetic_port_directions,,5062.9,9376.4,9376.4,,True,success
+"{'origin_port_id': 'AUSYD', 'destination_position_id': 'POS_006'}",all_synthetic_port_directions,,5062.9,9376.4,9376.4,,True,success
+"{'origin_position_id': 'POS_006', 'destination_port_id': 'PAPTY'}",all_synthetic_port_directions,,2989.5,5536.8,5536.8,PANAMA,True,success
+"{'origin_port_id': 'PAPTY', 'destination_position_id': 'POS_006'}",all_synthetic_port_directions,,2989.5,5536.8,5536.8,PANAMA,True,success
+"{'origin_position_id': 'POS_006', 'destination_port_id': 'PAMIT'}",all_synthetic_port_directions,,3014.3,5582.6,5582.6,PANAMA,True,success
+"{'origin_port_id': 'PAMIT', 'destination_position_id': 'POS_006'}",all_synthetic_port_directions,,3014.3,5582.6,5582.6,PANAMA,True,success
+"{'origin_position_id': 'POS_006', 'destination_port_id': 'CLVAP'}",all_synthetic_port_directions,,2006.7,3716.4,3716.4,,True,success
+"{'origin_port_id': 'CLVAP', 'destination_position_id': 'POS_006'}",all_synthetic_port_directions,,2006.7,3716.4,3716.4,,True,success
+"{'origin_position_id': 'POS_006', 'destination_port_id': 'PECLL'}",all_synthetic_port_directions,,2344.5,4342.1,4342.1,,True,success
+"{'origin_port_id': 'PECLL', 'destination_position_id': 'POS_006'}",all_synthetic_port_directions,,2344.5,4342.1,4342.1,,True,success
+"{'origin_position_id': 'POS_006', 'destination_port_id': 'ARBUE'}",all_synthetic_port_directions,,3857.9,7144.7,7144.7,,True,success
+"{'origin_port_id': 'ARBUE', 'destination_position_id': 'POS_006'}",all_synthetic_port_directions,,3857.9,7144.7,7144.7,,True,success
+"{'origin_position_id': 'POS_006', 'destination_port_id': 'BRRIO'}",all_synthetic_port_directions,,4624.3,8564.2,8564.2,,True,success
+"{'origin_port_id': 'BRRIO', 'destination_position_id': 'POS_006'}",all_synthetic_port_directions,,4624.3,8564.2,8564.2,,True,success
+"{'origin_position_id': 'POS_006', 'destination_port_id': 'DEHAM'}",all_synthetic_port_directions,,8097.3,14996.3,14996.3,PANAMA,True,success
+"{'origin_port_id': 'DEHAM', 'destination_position_id': 'POS_006'}",all_synthetic_port_directions,,8097.3,14996.3,14996.3,PANAMA,True,success
+"{'origin_position_id': 'POS_006', 'destination_port_id': 'BEANR'}",all_synthetic_port_directions,,7824.9,14491.7,14491.7,PANAMA,True,success
+"{'origin_port_id': 'BEANR', 'destination_position_id': 'POS_006'}",all_synthetic_port_directions,,7824.9,14491.7,14491.7,PANAMA,True,success
+"0: 180.00000,0.00000",arbitrary_coordinates,,8096.2,14993.9,14993.9,,True,success
+"1: -180.00000,0.00000",arbitrary_coordinates,,9313.3,17248.1,17248.1,CAPE_GOOD_HOPE,True,success
+"2: 0.00000,90.00000",arbitrary_coordinates,,8839.8,16371.3,16371.3,CAPE_GOOD_HOPE,True,success
+"3: 180.00000,90.00000",arbitrary_coordinates,,7960.2,14742.0,14742.0,GIBRALTAR|SUEZ,True,success
+"4: 0.00000,-90.00000",arbitrary_coordinates,,7919.0,14665.6,14665.6,,True,success
+"5: 179.99000,65.00000",arbitrary_coordinates,,6235.1,11547.2,11547.2,PANAMA,True,success
+"6: -179.99000,65.00000",arbitrary_coordinates,,6993.1,12951.4,12951.4,,True,success
+"7: 179.90000,-20.00000",arbitrary_coordinates,,10656.1,19734.9,19734.9,PANAMA|GIBRALTAR,True,success
+"8: -179.90000,-20.00000",arbitrary_coordinates,,7300.4,13520.4,13520.4,,True,success
+"9: -119.66656,-30.29439",arbitrary_coordinates,,8048.1,14905.1,14905.1,,True,success
+"10: 82.86058,-58.77375",arbitrary_coordinates,,5860.3,10853.0,10853.0,CAPE_GOOD_HOPE,True,success
+"11: 2.27878,7.44500",arbitrary_coordinates,,4474.9,8287.6,8287.6,,True,success
+"12: -176.93581,-4.12658",arbitrary_coordinates,,9278.5,17183.5,17183.5,CAPE_GOOD_HOPE,True,success
+"13: -166.99650,-26.67272",arbitrary_coordinates,,7209.4,13351.6,13351.6,PANAMA,True,success
+"14: -125.59807,-68.02206",arbitrary_coordinates,,9313.9,17249.5,17249.5,CAPE_HORN|GIBRALTAR|SUEZ,True,success
+"15: -155.90901,-26.59597",arbitrary_coordinates,,2761.1,5113.5,5113.5,,True,success
+"16: 59.33793,-20.60989",arbitrary_coordinates,,5845.0,10825.0,10825.0,SUEZ|GIBRALTAR,True,success
+"17: -31.61775,-9.25552",arbitrary_coordinates,,3177.6,5884.9,5884.9,GIBRALTAR,True,success
+"18: 11.42236,-11.80032",arbitrary_coordinates,,6242.1,11560.7,11560.7,GIBRALTAR|SUEZ,True,success
+"19: -41.93545,27.63503",arbitrary_coordinates,,7267.6,13459.7,13459.7,GIBRALTAR|SUEZ,True,success
+"20: 25.13255,-58.34888",arbitrary_coordinates,,3994.5,7397.8,7397.8,CAPE_GOOD_HOPE,True,success
+"21: -9.48931,-24.20870",arbitrary_coordinates,,6357.8,11774.7,11774.7,CAPE_GOOD_HOPE,True,success
+"22: -79.64016,-4.84702",arbitrary_coordinates,,7346.0,13604.9,13604.9,,True,success
+"23: 160.02099,-11.55362",arbitrary_coordinates,,8063.0,14932.7,14932.7,CAPE_GOOD_HOPE,True,success
+"24: -100.98265,-67.40983",arbitrary_coordinates,,3239.6,5999.5,5999.5,CAPE_HORN,True,success
+"25: 128.05283,-35.76276",arbitrary_coordinates,,10657.5,19737.5,19737.5,SUEZ|GIBRALTAR,True,success
+"26: -25.42758,-18.77949",arbitrary_coordinates,,3455.2,6398.9,6398.9,CAPE_GOOD_HOPE,True,success
+"27: 107.81531,-35.53427",arbitrary_coordinates,,9750.8,18058.4,18058.4,SUEZ|GIBRALTAR,True,success
+"28: -85.53968,-55.73457",arbitrary_coordinates,,4000.6,7409.2,7409.2,PANAMA,True,success
+"29: -11.87265,-79.99896",arbitrary_coordinates,,9476.3,17549.8,17549.8,PANAMA,True,success
+"30: -109.65887,-30.74834",arbitrary_coordinates,,2344.5,4342.1,4342.1,,True,success
+"31: 66.48132,5.74588",arbitrary_coordinates,,6035.1,11176.8,11176.8,SUEZ|GIBRALTAR,True,success
+"32: 140.06072,37.08587",arbitrary_coordinates,,6388.2,11830.8,11830.8,MALACCA,True,success
+"33: -140.18450,-69.32505",arbitrary_coordinates,,7492.5,13876.1,13876.1,,True,success
+"34: -63.81311,6.24344",arbitrary_coordinates,,10045.7,18604.9,18604.9,PANAMA,True,success
+"35: -154.23055,68.27102",arbitrary_coordinates,,10417.1,19292.9,19292.9,PANAMA,True,success
+"36: 46.35627,11.07750",arbitrary_coordinates,,7784.4,14416.7,14416.7,SUEZ|GIBRALTAR|PANAMA,True,success
+"37: -90.70528,26.91656",arbitrary_coordinates,,4750.4,8797.8,8797.8,,True,success
+"38: -61.86836,48.76899",arbitrary_coordinates,,10960.5,20298.8,20298.8,PANAMA,True,success
+"39: 135.71731,-11.93261",arbitrary_coordinates,,2672.1,4948.8,4948.8,,True,success
+"40: -17.02136,4.88840",arbitrary_coordinates,,4013.1,7432.1,7432.1,,True,success
+"41: 132.27263,-13.90892",arbitrary_coordinates,,9592.7,17765.4,17765.4,CAPE_GOOD_HOPE,True,success
+"42: -156.17280,18.05129",arbitrary_coordinates,,10768.7,19944.0,19944.0,,True,success
+"43: 138.65420,27.24625",arbitrary_coordinates,,4067.9,7533.6,7533.6,,True,success
+"44: 2.96221,-61.36227",arbitrary_coordinates,,2775.1,5139.4,5139.4,,True,success
+"45: -77.87856,-37.75627",arbitrary_coordinates,,3184.5,5897.7,5897.7,,True,success
+"46: -106.62633,-68.55076",arbitrary_coordinates,,8299.5,15370.9,15370.9,CAPE_HORN,True,success
+"47: -163.18960,-9.69495",arbitrary_coordinates,,5362.9,9932.0,9932.0,PANAMA,True,success
+"48: -171.11974,-43.27686",arbitrary_coordinates,,7147.0,13236.1,13236.1,,True,success
+"49: 104.15234,-14.54085",arbitrary_coordinates,,8126.1,15049.6,15049.6,CAPE_GOOD_HOPE,True,success
+"50: -26.66380,-30.00174",arbitrary_coordinates,,3840.1,7112.0,7112.0,,True,success
+"51: -38.14993,60.25466",arbitrary_coordinates,,11285.2,20900.0,20900.0,GIBRALTAR|SUEZ|MALACCA,True,success
+"52: -177.36141,48.25355",arbitrary_coordinates,,7597.7,14071.0,14071.0,MALACCA,True,success
+"53: 40.97651,36.94241",arbitrary_coordinates,,3224.9,5972.4,5972.4,SUEZ,True,success
+"54: -164.96581,75.99413",arbitrary_coordinates,,12494.6,23139.9,23139.9,PANAMA|GIBRALTAR,True,success
+"55: 123.32699,-75.74066",arbitrary_coordinates,,8398.6,15554.1,15554.1,,True,success
+"56: 48.81815,-15.20423",arbitrary_coordinates,,5419.5,10037.0,10037.0,,True,success
+"57: 78.53160,-67.50578",arbitrary_coordinates,,5709.7,10574.1,10574.1,,True,success
+"58: -34.14460,33.40590",arbitrary_coordinates,,3961.9,7337.8,7337.8,,True,success
+"59: 128.62200,17.80741",arbitrary_coordinates,,1148.0,2126.2,2126.2,,True,success
+"60: -26.30486,23.73721",arbitrary_coordinates,,1263.7,2340.1,2340.1,GIBRALTAR,True,success
+"61: -18.74118,-78.99824",arbitrary_coordinates,,7456.2,13809.0,13809.0,,True,success
+"62: 93.86133,68.75878",arbitrary_coordinates,,6737.7,12478.2,12478.2,PANAMA,True,success
+"63: 66.83590,-62.61767",arbitrary_coordinates,,2355.3,4362.0,4362.0,,True,success
+"64: 170.62340,19.13607",arbitrary_coordinates,,3262.7,6042.6,6042.6,,True,success
+"65: -29.21404,53.57294",arbitrary_coordinates,,6383.0,11821.0,11821.0,PANAMA,True,success
+"66: 96.48992,7.78467",arbitrary_coordinates,,559.4,1035.9,1035.9,MALACCA,True,success
+"67: -122.99488,57.78568",arbitrary_coordinates,,6491.6,12022.2,12022.2,,True,success
+"68: -105.24314,-39.05877",arbitrary_coordinates,,3312.7,6135.0,6135.0,,True,success
+"69: -147.49427,-70.58801",arbitrary_coordinates,,7652.3,14172.2,14172.2,PANAMA,True,success
+"70: 139.50723,49.76258",arbitrary_coordinates,,6929.7,12833.5,12833.5,MALACCA,True,success
+"71: 179.67628,-60.44149",arbitrary_coordinates,,5857.2,10847.5,10847.5,,True,success
+"72: -56.30649,67.23733",arbitrary_coordinates,,7446.5,13790.9,13790.9,GIBRALTAR|SUEZ,True,success
+0: INBOM->BRRIO require [] exclude ['PANAMA'],random_constraints,,7896.1,14623.6,14623.6,CAPE_GOOD_HOPE,True,success
+1: AUSYD->INBOM require ['MALACCA'] exclude [],random_constraints,,6727.6,12459.4,12459.4,MALACCA,True,success
+2: CNSHA->HKHKG require ['GIBRALTAR'] exclude ['CAPE_GOOD_HOPE'],random_constraints,,17608.2,32610.3,32610.3,MALACCA|SUEZ|GIBRALTAR,True,success
+"3: EGPSD->USHOU require ['CAPE_HORN', 'SUEZ'] exclude ['GIBRALTAR']",random_constraints,,15045.2,27863.3,27863.3,SUEZ|CAPE_GOOD_HOPE|CAPE_HORN|PANAMA,True,success
+"4: LKCMB->ZADUR require [] exclude ['PANAMA', 'CAPE_GOOD_HOPE', 'GIBRALTAR']",random_constraints,,3794.3,7027.0,7027.0,,True,success
+"5: AUSYD->LKCMB require ['PANAMA', 'MALACCA', 'CAPE_GOOD_HOPE'] exclude []",random_constraints,,21113.0,39101.4,39101.4,PANAMA|CAPE_GOOD_HOPE|MALACCA,True,success
+"6: USHOU->PAMIT require ['CAPE_GOOD_HOPE', 'PANAMA', 'GIBRALTAR', 'CAPE_HORN'] exclude []",random_constraints,,18296.7,33885.6,33885.6,GIBRALTAR|CAPE_GOOD_HOPE|CAPE_HORN|PANAMA,True,success
+"7: EGPSD->BRSSZ require [] exclude ['SUEZ', 'MALACCA', 'CAPE_GOOD_HOPE', 'GIBRALTAR', 'PANAMA', 'CAPE_HORN']",random_constraints,No sea route exists with the current passage restrictions.,,,,,True,verified_unreachable
+8: PAMIT->EGSUZ require [] exclude ['GIBRALTAR'],random_constraints,,11814.8,21881.2,21881.2,PANAMA|CAPE_GOOD_HOPE|SUEZ,True,success
+9: PAPTY->ARBUE require ['SUEZ'] exclude [],random_constraints,,13696.4,25365.9,25365.9,PANAMA|GIBRALTAR|SUEZ,True,success
+10: NLRTM->CNSHA require ['GIBRALTAR'] exclude ['MALACCA'],random_constraints,,11145.1,20640.4,20640.4,GIBRALTAR|SUEZ,True,success
+"11: PECLL->HKHKG require ['MALACCA', 'CAPE_HORN'] exclude ['SUEZ']",random_constraints,,13718.4,25405.9,25405.9,CAPE_HORN|CAPE_GOOD_HOPE|MALACCA,True,success
+"12: USHOU->AEFJR require [] exclude ['CAPE_GOOD_HOPE', 'PANAMA', 'MALACCA']",random_constraints,,9515.2,17622.1,17622.1,GIBRALTAR|SUEZ,True,success
+"13: PAPTY->ZACPT require ['GIBRALTAR', 'SUEZ', 'PANAMA'] exclude []",random_constraints,,11814.0,21879.3,21879.3,PANAMA|GIBRALTAR|SUEZ|CAPE_GOOD_HOPE,True,success
+"14: AEFJR->BRRIO require ['CAPE_GOOD_HOPE', 'MALACCA', 'CAPE_HORN', 'SUEZ'] exclude []",random_constraints,,18926.6,35051.3,35051.3,SUEZ|MALACCA|CAPE_GOOD_HOPE|CAPE_HORN,True,success
+"15: BRSSZ->ZARCB require [] exclude ['SUEZ', 'CAPE_HORN', 'MALACCA', 'PANAMA', 'GIBRALTAR', 'CAPE_GOOD_HOPE']",random_constraints,,12949.5,23982.3,23982.3,,True,success
+16: PAPTY->AUFRE require [] exclude ['CAPE_HORN'],random_constraints,,9705.0,17973.7,17973.7,PANAMA,True,success
+17: INBOM->DEHAM require ['MALACCA'] exclude [],random_constraints,,10675.1,19770.1,19770.1,MALACCA|SUEZ|GIBRALTAR,True,success
+18: ZADUR->INBOM require ['PANAMA'] exclude ['GIBRALTAR'],random_constraints,,18360.9,34005.0,34005.0,CAPE_GOOD_HOPE|PANAMA,True,success
+"19: AUFRE->AUMEL require ['CAPE_GOOD_HOPE', 'GIBRALTAR'] exclude ['CAPE_HORN']",random_constraints,,19577.1,36257.0,36257.0,SUEZ|GIBRALTAR|CAPE_GOOD_HOPE,True,success
+"20: BRRIO->SGSIN require [] exclude ['PANAMA', 'CAPE_GOOD_HOPE', 'SUEZ']",random_constraints,,12006.0,22235.3,22235.3,,True,success
+"21: BRSSZ->ARBUE require ['SUEZ', 'PANAMA', 'CAPE_HORN'] exclude []",random_constraints,,18685.9,34606.5,34606.5,GIBRALTAR|SUEZ|PANAMA|CAPE_HORN,True,success
+"22: AUSYD->CNSHA require ['CAPE_GOOD_HOPE', 'GIBRALTAR', 'MALACCA', 'PANAMA'] exclude []",random_constraints,,25212.3,46693.1,46693.1,PANAMA|GIBRALTAR|CAPE_GOOD_HOPE|MALACCA,True,success
+"23: AUFRE->ARBUE require [] exclude ['SUEZ', 'MALACCA', 'GIBRALTAR', 'CAPE_HORN', 'CAPE_GOOD_HOPE', 'PANAMA']",random_constraints,,8990.0,16649.5,16649.5,,True,success
+24: INBOM->PAPTY require [] exclude ['CAPE_HORN'],random_constraints,,9363.8,17341.7,17341.7,SUEZ|GIBRALTAR|PANAMA,True,success
+25: GIIBZ->BRSSZ require ['GIBRALTAR'] exclude [],random_constraints,,4486.5,8309.2,8309.2,GIBRALTAR,True,success
+26: AUSYD->HKHKG require ['GIBRALTAR'] exclude ['CAPE_GOOD_HOPE'],random_constraints,,18693.8,34621.0,34621.0,SUEZ|GIBRALTAR|MALACCA,True,success
+"27: HKHKG->BRRIO require ['SUEZ', 'CAPE_HORN'] exclude ['MALACCA']",random_constraints,,17904.7,33159.6,33159.6,SUEZ|GIBRALTAR|CAPE_HORN,True,success
+"28: ZADUR->PAMIT require [] exclude ['GIBRALTAR', 'CAPE_GOOD_HOPE', 'CAPE_HORN']",random_constraints,,13048.9,24166.4,24166.4,PANAMA,True,success
+"29: AUSYD->AEFJR require ['CAPE_HORN', 'CAPE_GOOD_HOPE', 'GIBRALTAR'] exclude []",random_constraints,,19754.2,36584.8,36584.8,CAPE_HORN|CAPE_GOOD_HOPE|GIBRALTAR|SUEZ,True,success
+"30: EGPSD->CNSHA require ['PANAMA', 'CAPE_HORN', 'GIBRALTAR', 'CAPE_GOOD_HOPE'] exclude []",random_constraints,,21686.0,40162.0,40162.0,GIBRALTAR|PANAMA|CAPE_HORN|CAPE_GOOD_HOPE,True,success
+"31: EGPSD->CLTOQ require [] exclude ['GIBRALTAR', 'CAPE_GOOD_HOPE', 'PANAMA', 'MALACCA', 'CAPE_HORN', 'SUEZ']",random_constraints,No sea route exists with the current passage restrictions.,,,,,True,verified_unreachable
+32: AUSYD->NLRTM require [] exclude ['GIBRALTAR'],random_constraints,,12666.8,23459.2,23459.2,CAPE_GOOD_HOPE,True,success
+33: AUSYD->EGPSD require ['CAPE_GOOD_HOPE'] exclude [],random_constraints,,11882.5,22006.2,22006.2,CAPE_GOOD_HOPE|SUEZ,True,success
+34: CLTOQ->CLVAP require ['MALACCA'] exclude ['PANAMA'],random_constraints,,21754.3,40288.6,40288.6,MALACCA|CAPE_GOOD_HOPE,True,success
+"35: SGSIN->AEFJR require ['CAPE_GOOD_HOPE', 'MALACCA'] exclude ['GIBRALTAR']",random_constraints,,10326.1,19123.8,19123.8,MALACCA|CAPE_GOOD_HOPE,True,success
+"36: AUMEL->USHOU require [] exclude ['MALACCA', 'CAPE_HORN', 'CAPE_GOOD_HOPE']",random_constraints,,9686.2,17938.8,17938.8,PANAMA,True,success
+"37: INBOM->LKCMB require ['MALACCA', 'CAPE_HORN', 'SUEZ'] exclude []",random_constraints,,22040.8,40819.1,40819.1,SUEZ|GIBRALTAR|CAPE_HORN|CAPE_GOOD_HOPE|MALACCA,True,success
+"38: DEHAM->BRRIO require ['GIBRALTAR', 'CAPE_HORN', 'PANAMA', 'SUEZ'] exclude []",random_constraints,,16555.9,30661.4,30661.4,GIBRALTAR|SUEZ|PANAMA|CAPE_HORN,True,success
+"39: INBOM->SGSIN require [] exclude ['SUEZ', 'GIBRALTAR', 'PANAMA', 'CAPE_GOOD_HOPE', 'MALACCA', 'CAPE_HORN']",random_constraints,,3304.2,6119.4,6119.4,,True,success
+40: AEFJR->NLRTM require [] exclude ['CAPE_HORN'],random_constraints,,6126.4,11346.0,11346.0,SUEZ|GIBRALTAR,True,success
+41: BEANR->USNYC require ['MALACCA'] exclude [],random_constraints,,18073.4,33472.0,33472.0,GIBRALTAR|SUEZ|MALACCA,True,success
+42: AUSYD->ZARCB require ['CAPE_HORN'] exclude ['PANAMA'],random_constraints,,10482.0,19412.3,19412.3,CAPE_HORN|CAPE_GOOD_HOPE,True,success
+"43: AUMEL->NLRTM require ['PANAMA', 'CAPE_HORN'] exclude ['GIBRALTAR']",random_constraints,,14873.7,27546.2,27546.2,CAPE_HORN|PANAMA,True,success
+"44: ZARCB->NLRTM require [] exclude ['PANAMA', 'CAPE_GOOD_HOPE', 'GIBRALTAR']",random_constraints,,18202.4,33711.2,33711.2,,True,success
+"45: LKCMB->AUSYD require ['PANAMA', 'CAPE_GOOD_HOPE', 'SUEZ'] exclude []",random_constraints,,22581.0,41820.1,41820.1,SUEZ|GIBRALTAR|PANAMA|CAPE_GOOD_HOPE,True,success
+"46: AEFJR->CNSHA require ['CAPE_HORN', 'CAPE_GOOD_HOPE', 'PANAMA', 'GIBRALTAR'] exclude []",random_constraints,,24516.6,45404.3,45404.3,SUEZ|GIBRALTAR|PANAMA|CAPE_HORN|CAPE_GOOD_HOPE,True,success
+"47: BRRIO->AUSYD require [] exclude ['CAPE_HORN', 'SUEZ', 'MALACCA', 'GIBRALTAR', 'CAPE_GOOD_HOPE', 'PANAMA']",random_constraints,,8103.9,15008.5,15008.5,,True,success
+SGSIN->PECLL->ZACPT->HKHKG,random_multi_leg,,24547.3,,,,True,success
+AUFRE->EGPSD->INBOM->ZADUR,random_multi_leg,,13449.1,,,,True,success
+DEHAM->NLRTM->PAMIT->GIIBZ->CNSHA,random_multi_leg,,18682.3,,,,True,success
+USNYC->NLRTM->SGSIN->ZACPT->BRRIO,random_multi_leg,,20754.8,,,,True,success
+INBOM->ESALG->USNYC,random_multi_leg,,8200.6,,,,True,success
+BEANR->AUMEL->PAPTY->PAMIT->HKHKG->CLTOQ,random_multi_leg,,39354.7,,,,True,success
+BRSSZ->AUSYD->AEFJR->PAPTY->ZADUR,random_multi_leg,,31362.1,,,,True,success
+CLVAP->GIIBZ->SGSIN->USNYC->NLRTM,random_multi_leg,,27531.2,,,,True,success
+BRSSZ->AUMEL->AEFJR,random_multi_leg,,14534.3,,,,True,success
+PAPTY->SGSIN->DEHAM->USHOU->ESALG,random_multi_leg,,29326.1,,,,True,success
+ARBUE->LKCMB->AEFJR->GIIBZ->ZACPT,random_multi_leg,,20046.2,,,,True,success
+EGSUZ->CNSHA->PAPTY->ESALG->USNYC,random_multi_leg,,23427.5,,,,True,success
+INBOM->NLRTM->CLTOQ->AUFRE->USNYC->ESALG,random_multi_leg,,36771.9,,,,True,success
+AEFJR->EGPSD->BRSSZ->INBOM->BRRIO->ZADUR,random_multi_leg,,29234.1,,,,True,success
+EGPSD->PAPTY->BRSSZ->PAMIT->CNSHA->HKHKG,random_multi_leg,,24980.5,,,,True,success
+ESALG->NLRTM->USHOU->BEANR->DEHAM->PAPTY,random_multi_leg,,16938.0,,,,True,success
+USHOU->INBOM->AUSYD->ZADUR->ARBUE->BEANR,random_multi_leg,,33095.2,,,,True,success
+AUFRE->CNSHA->CLTOQ->BEANR->ESALG,random_multi_leg,,22311.6,,,,True,success
+AEFJR->HKHKG->LKCMB,random_multi_leg,,7833.7,,,,True,success
+USNYC->DEHAM->CLVAP->EGSUZ,random_multi_leg,,20317.6,,,,True,success
+SGSIN->BRSSZ->GIIBZ->EGPSD->ZACPT,random_multi_leg,,20987.1,,,,True,success
+LKCMB->USNYC->CLTOQ->ZARCB->BRSSZ->AUFRE,random_multi_leg,,32046.7,,,,True,success
+GIIBZ->USNYC->PAPTY->AEFJR->AUFRE,random_multi_leg,,19377.8,,,,True,success
+AUFRE->AUMEL->PECLL->EGPSD,random_multi_leg,,16730.2,,,,True,success
+"{'origin_port_id': 'CNSHA', 'destination_port_id': 'ZARCB'}SUEZ",random_comparison,,0.0,,,,True,success
+"{'origin_port_id': 'AUFRE', 'destination_port_id': 'CNSHA'}MALACCA",random_comparison,,0.0,,,,True,success
+"{'origin_port_id': 'ARBUE', 'destination_port_id': 'ZACPT'}MALACCA",random_comparison,,0.0,,,,True,success
+"{'origin_port_id': 'NLRTM', 'destination_port_id': 'USHOU'}MALACCA",random_comparison,,0.0,,,,True,success
+"{'origin_port_id': 'USHOU', 'destination_port_id': 'AEFJR'}CAPE_GOOD_HOPE",random_comparison,,0.0,,,,True,success
+"{'origin_port_id': 'PECLL', 'destination_port_id': 'SGSIN'}GIBRALTAR",random_comparison,,0.0,,,,True,success
+"{'origin_port_id': 'AEFJR', 'destination_port_id': 'DEHAM'}MALACCA",random_comparison,,0.0,,,,True,success
+"{'origin_port_id': 'BRSSZ', 'destination_port_id': 'EGSUZ'}MALACCA",random_comparison,,0.0,,,,True,success
+"{'origin_port_id': 'PECLL', 'destination_port_id': 'INBOM'}SUEZ",random_comparison,,476.4,,,,True,success
+"{'origin_port_id': 'AEFJR', 'destination_port_id': 'BRSSZ'}SUEZ",random_comparison,,0.0,,,,True,success
+"{'origin_port_id': 'DEHAM', 'destination_port_id': 'NLRTM'}MALACCA",random_comparison,,0.0,,,,True,success
+"{'origin_port_id': 'BEANR', 'destination_port_id': 'SGSIN'}PANAMA",random_comparison,,0.0,,,,True,success
+SGSIN<->USHOU,reverse_pair,,0.0,,,,True,
+SGSIN<->NLRTM,reverse_pair,,0.0,,,,True,
+SGSIN<->ZADUR,reverse_pair,,0.0,,,,True,
+SGSIN<->CLTOQ,reverse_pair,,0.0,,,,True,
+SGSIN<->USNYC,reverse_pair,,0.0,,,,True,
+SGSIN<->BRSSZ,reverse_pair,,0.0,,,,True,
+SGSIN<->CNSHA,reverse_pair,,0.0,,,,True,
+SGSIN<->HKHKG,reverse_pair,,0.0,,,,True,
+SGSIN<->LKCMB,reverse_pair,,0.0,,,,True,
+SGSIN<->INBOM,reverse_pair,,0.0,,,,True,
+SGSIN<->AEFJR,reverse_pair,,0.0,,,,True,
+SGSIN<->EGPSD,reverse_pair,,0.0,,,,True,
+SGSIN<->EGSUZ,reverse_pair,,0.0,,,,True,
+SGSIN<->GIIBZ,reverse_pair,,0.0,,,,True,
+SGSIN<->ESALG,reverse_pair,,0.0,,,,True,
+SGSIN<->ZACPT,reverse_pair,,0.0,,,,True,
+SGSIN<->ZARCB,reverse_pair,,0.0,,,,True,
+SGSIN<->AUFRE,reverse_pair,,0.0,,,,True,
+SGSIN<->AUMEL,reverse_pair,,0.0,,,,True,
+SGSIN<->AUSYD,reverse_pair,,0.0,,,,True,
+SGSIN<->PAPTY,reverse_pair,,0.0,,,,True,
+SGSIN<->PAMIT,reverse_pair,,0.0,,,,True,
+SGSIN<->CLVAP,reverse_pair,,0.0,,,,True,
+SGSIN<->PECLL,reverse_pair,,0.0,,,,True,
+SGSIN<->ARBUE,reverse_pair,,0.0,,,,True,
+SGSIN<->BRRIO,reverse_pair,,0.0,,,,True,
+SGSIN<->DEHAM,reverse_pair,,0.0,,,,True,
+SGSIN<->BEANR,reverse_pair,,0.0,,,,True,
+USHOU<->NLRTM,reverse_pair,,0.0,,,,True,
+USHOU<->ZADUR,reverse_pair,,0.0,,,,True,
+USHOU<->CLTOQ,reverse_pair,,0.0,,,,True,
+USHOU<->USNYC,reverse_pair,,0.0,,,,True,
+USHOU<->BRSSZ,reverse_pair,,0.0,,,,True,
+USHOU<->CNSHA,reverse_pair,,0.0,,,,True,
+USHOU<->HKHKG,reverse_pair,,0.0,,,,True,
+USHOU<->LKCMB,reverse_pair,,0.0,,,,True,
+USHOU<->INBOM,reverse_pair,,0.0,,,,True,
+USHOU<->AEFJR,reverse_pair,,0.0,,,,True,
+USHOU<->EGPSD,reverse_pair,,0.0,,,,True,
+USHOU<->EGSUZ,reverse_pair,,0.0,,,,True,
+USHOU<->GIIBZ,reverse_pair,,0.0,,,,True,
+USHOU<->ESALG,reverse_pair,,0.0,,,,True,
+USHOU<->ZACPT,reverse_pair,,0.0,,,,True,
+USHOU<->ZARCB,reverse_pair,,0.0,,,,True,
+USHOU<->AUFRE,reverse_pair,,0.0,,,,True,
+USHOU<->AUMEL,reverse_pair,,0.0,,,,True,
+USHOU<->AUSYD,reverse_pair,,0.0,,,,True,
+USHOU<->PAPTY,reverse_pair,,0.0,,,,True,
+USHOU<->PAMIT,reverse_pair,,0.0,,,,True,
+USHOU<->CLVAP,reverse_pair,,0.0,,,,True,
+USHOU<->PECLL,reverse_pair,,0.0,,,,True,
+USHOU<->ARBUE,reverse_pair,,0.0,,,,True,
+USHOU<->BRRIO,reverse_pair,,0.0,,,,True,
+USHOU<->DEHAM,reverse_pair,,0.0,,,,True,
+USHOU<->BEANR,reverse_pair,,0.0,,,,True,
+NLRTM<->ZADUR,reverse_pair,,0.0,,,,True,
+NLRTM<->CLTOQ,reverse_pair,,0.0,,,,True,
+NLRTM<->USNYC,reverse_pair,,0.0,,,,True,
+NLRTM<->BRSSZ,reverse_pair,,0.0,,,,True,
+NLRTM<->CNSHA,reverse_pair,,0.0,,,,True,
+NLRTM<->HKHKG,reverse_pair,,0.0,,,,True,
+NLRTM<->LKCMB,reverse_pair,,0.0,,,,True,
+NLRTM<->INBOM,reverse_pair,,0.0,,,,True,
+NLRTM<->AEFJR,reverse_pair,,0.0,,,,True,
+NLRTM<->EGPSD,reverse_pair,,0.0,,,,True,
+NLRTM<->EGSUZ,reverse_pair,,0.0,,,,True,
+NLRTM<->GIIBZ,reverse_pair,,0.0,,,,True,
+NLRTM<->ESALG,reverse_pair,,0.0,,,,True,
+NLRTM<->ZACPT,reverse_pair,,0.0,,,,True,
+NLRTM<->ZARCB,reverse_pair,,0.0,,,,True,
+NLRTM<->AUFRE,reverse_pair,,0.0,,,,True,
+NLRTM<->AUMEL,reverse_pair,,0.0,,,,True,
+NLRTM<->AUSYD,reverse_pair,,0.0,,,,True,
+NLRTM<->PAPTY,reverse_pair,,0.0,,,,True,
+NLRTM<->PAMIT,reverse_pair,,0.0,,,,True,
+NLRTM<->CLVAP,reverse_pair,,0.0,,,,True,
+NLRTM<->PECLL,reverse_pair,,0.0,,,,True,
+NLRTM<->ARBUE,reverse_pair,,0.0,,,,True,
+NLRTM<->BRRIO,reverse_pair,,0.0,,,,True,
+NLRTM<->DEHAM,reverse_pair,,0.0,,,,True,
+NLRTM<->BEANR,reverse_pair,,0.0,,,,True,
+ZADUR<->CLTOQ,reverse_pair,,0.0,,,,True,
+ZADUR<->USNYC,reverse_pair,,0.0,,,,True,
+ZADUR<->BRSSZ,reverse_pair,,0.0,,,,True,
+ZADUR<->CNSHA,reverse_pair,,0.0,,,,True,
+ZADUR<->HKHKG,reverse_pair,,0.0,,,,True,
+ZADUR<->LKCMB,reverse_pair,,0.0,,,,True,
+ZADUR<->INBOM,reverse_pair,,0.0,,,,True,
+ZADUR<->AEFJR,reverse_pair,,0.0,,,,True,
+ZADUR<->EGPSD,reverse_pair,,0.0,,,,True,
+ZADUR<->EGSUZ,reverse_pair,,0.0,,,,True,
+ZADUR<->GIIBZ,reverse_pair,,0.0,,,,True,
+ZADUR<->ESALG,reverse_pair,,0.0,,,,True,
+ZADUR<->ZACPT,reverse_pair,,0.0,,,,True,
+ZADUR<->ZARCB,reverse_pair,,0.0,,,,True,
+ZADUR<->AUFRE,reverse_pair,,0.0,,,,True,
+ZADUR<->AUMEL,reverse_pair,,0.0,,,,True,
+ZADUR<->AUSYD,reverse_pair,,0.0,,,,True,
+ZADUR<->PAPTY,reverse_pair,,0.0,,,,True,
+ZADUR<->PAMIT,reverse_pair,,0.0,,,,True,
+ZADUR<->CLVAP,reverse_pair,,0.0,,,,True,
+ZADUR<->PECLL,reverse_pair,,0.0,,,,True,
+ZADUR<->ARBUE,reverse_pair,,0.0,,,,True,
+ZADUR<->BRRIO,reverse_pair,,0.0,,,,True,
+ZADUR<->DEHAM,reverse_pair,,0.0,,,,True,
+ZADUR<->BEANR,reverse_pair,,0.0,,,,True,
+CLTOQ<->USNYC,reverse_pair,,0.0,,,,True,
+CLTOQ<->BRSSZ,reverse_pair,,0.0,,,,True,
+CLTOQ<->CNSHA,reverse_pair,,0.0,,,,True,
+CLTOQ<->HKHKG,reverse_pair,,0.0,,,,True,
+CLTOQ<->LKCMB,reverse_pair,,0.0,,,,True,
+CLTOQ<->INBOM,reverse_pair,,0.0,,,,True,
+CLTOQ<->AEFJR,reverse_pair,,0.0,,,,True,
+CLTOQ<->EGPSD,reverse_pair,,0.0,,,,True,
+CLTOQ<->EGSUZ,reverse_pair,,0.0,,,,True,
+CLTOQ<->GIIBZ,reverse_pair,,0.0,,,,True,
+CLTOQ<->ESALG,reverse_pair,,0.0,,,,True,
+CLTOQ<->ZACPT,reverse_pair,,0.0,,,,True,
+CLTOQ<->ZARCB,reverse_pair,,0.0,,,,True,
+CLTOQ<->AUFRE,reverse_pair,,0.0,,,,True,
+CLTOQ<->AUMEL,reverse_pair,,0.0,,,,True,
+CLTOQ<->AUSYD,reverse_pair,,0.0,,,,True,
+CLTOQ<->PAPTY,reverse_pair,,0.0,,,,True,
+CLTOQ<->PAMIT,reverse_pair,,0.0,,,,True,
+CLTOQ<->CLVAP,reverse_pair,,0.0,,,,True,
+CLTOQ<->PECLL,reverse_pair,,0.0,,,,True,
+CLTOQ<->ARBUE,reverse_pair,,0.0,,,,True,
+CLTOQ<->BRRIO,reverse_pair,,0.0,,,,True,
+CLTOQ<->DEHAM,reverse_pair,,0.0,,,,True,
+CLTOQ<->BEANR,reverse_pair,,0.0,,,,True,
+USNYC<->BRSSZ,reverse_pair,,0.0,,,,True,
+USNYC<->CNSHA,reverse_pair,,0.0,,,,True,
+USNYC<->HKHKG,reverse_pair,,0.0,,,,True,
+USNYC<->LKCMB,reverse_pair,,0.0,,,,True,
+USNYC<->INBOM,reverse_pair,,0.0,,,,True,
+USNYC<->AEFJR,reverse_pair,,0.0,,,,True,
+USNYC<->EGPSD,reverse_pair,,0.0,,,,True,
+USNYC<->EGSUZ,reverse_pair,,0.0,,,,True,
+USNYC<->GIIBZ,reverse_pair,,0.0,,,,True,
+USNYC<->ESALG,reverse_pair,,0.0,,,,True,
+USNYC<->ZACPT,reverse_pair,,0.0,,,,True,
+USNYC<->ZARCB,reverse_pair,,0.0,,,,True,
+USNYC<->AUFRE,reverse_pair,,0.0,,,,True,
+USNYC<->AUMEL,reverse_pair,,0.0,,,,True,
+USNYC<->AUSYD,reverse_pair,,0.0,,,,True,
+USNYC<->PAPTY,reverse_pair,,0.0,,,,True,
+USNYC<->PAMIT,reverse_pair,,0.0,,,,True,
+USNYC<->CLVAP,reverse_pair,,0.0,,,,True,
+USNYC<->PECLL,reverse_pair,,0.0,,,,True,
+USNYC<->ARBUE,reverse_pair,,0.0,,,,True,
+USNYC<->BRRIO,reverse_pair,,0.0,,,,True,
+USNYC<->DEHAM,reverse_pair,,0.0,,,,True,
+USNYC<->BEANR,reverse_pair,,0.0,,,,True,
+BRSSZ<->CNSHA,reverse_pair,,0.0,,,,True,
+BRSSZ<->HKHKG,reverse_pair,,0.0,,,,True,
+BRSSZ<->LKCMB,reverse_pair,,0.0,,,,True,
+BRSSZ<->INBOM,reverse_pair,,0.0,,,,True,
+BRSSZ<->AEFJR,reverse_pair,,0.0,,,,True,
+BRSSZ<->EGPSD,reverse_pair,,0.0,,,,True,
+BRSSZ<->EGSUZ,reverse_pair,,0.0,,,,True,
+BRSSZ<->GIIBZ,reverse_pair,,0.0,,,,True,
+BRSSZ<->ESALG,reverse_pair,,0.0,,,,True,
+BRSSZ<->ZACPT,reverse_pair,,0.0,,,,True,
+BRSSZ<->ZARCB,reverse_pair,,0.0,,,,True,
+BRSSZ<->AUFRE,reverse_pair,,0.0,,,,True,
+BRSSZ<->AUMEL,reverse_pair,,0.0,,,,True,
+BRSSZ<->AUSYD,reverse_pair,,0.0,,,,True,
+BRSSZ<->PAPTY,reverse_pair,,0.0,,,,True,
+BRSSZ<->PAMIT,reverse_pair,,0.0,,,,True,
+BRSSZ<->CLVAP,reverse_pair,,0.0,,,,True,
+BRSSZ<->PECLL,reverse_pair,,0.0,,,,True,
+BRSSZ<->ARBUE,reverse_pair,,0.0,,,,True,
+BRSSZ<->BRRIO,reverse_pair,,0.0,,,,True,
+BRSSZ<->DEHAM,reverse_pair,,0.0,,,,True,
+BRSSZ<->BEANR,reverse_pair,,0.0,,,,True,
+CNSHA<->HKHKG,reverse_pair,,0.0,,,,True,
+CNSHA<->LKCMB,reverse_pair,,0.0,,,,True,
+CNSHA<->INBOM,reverse_pair,,0.0,,,,True,
+CNSHA<->AEFJR,reverse_pair,,0.0,,,,True,
+CNSHA<->EGPSD,reverse_pair,,0.0,,,,True,
+CNSHA<->EGSUZ,reverse_pair,,0.0,,,,True,
+CNSHA<->GIIBZ,reverse_pair,,0.0,,,,True,
+CNSHA<->ESALG,reverse_pair,,0.0,,,,True,
+CNSHA<->ZACPT,reverse_pair,,0.0,,,,True,
+CNSHA<->ZARCB,reverse_pair,,0.0,,,,True,
+CNSHA<->AUFRE,reverse_pair,,0.0,,,,True,
+CNSHA<->AUMEL,reverse_pair,,0.0,,,,True,
+CNSHA<->AUSYD,reverse_pair,,0.0,,,,True,
+CNSHA<->PAPTY,reverse_pair,,0.0,,,,True,
+CNSHA<->PAMIT,reverse_pair,,0.0,,,,True,
+CNSHA<->CLVAP,reverse_pair,,0.0,,,,True,
+CNSHA<->PECLL,reverse_pair,,0.0,,,,True,
+CNSHA<->ARBUE,reverse_pair,,0.0,,,,True,
+CNSHA<->BRRIO,reverse_pair,,0.0,,,,True,
+CNSHA<->DEHAM,reverse_pair,,0.0,,,,True,
+CNSHA<->BEANR,reverse_pair,,0.0,,,,True,
+HKHKG<->LKCMB,reverse_pair,,0.0,,,,True,
+HKHKG<->INBOM,reverse_pair,,0.0,,,,True,
+HKHKG<->AEFJR,reverse_pair,,0.0,,,,True,
+HKHKG<->EGPSD,reverse_pair,,0.0,,,,True,
+HKHKG<->EGSUZ,reverse_pair,,0.0,,,,True,
+HKHKG<->GIIBZ,reverse_pair,,0.0,,,,True,
+HKHKG<->ESALG,reverse_pair,,0.0,,,,True,
+HKHKG<->ZACPT,reverse_pair,,0.0,,,,True,
+HKHKG<->ZARCB,reverse_pair,,0.0,,,,True,
+HKHKG<->AUFRE,reverse_pair,,0.0,,,,True,
+HKHKG<->AUMEL,reverse_pair,,0.0,,,,True,
+HKHKG<->AUSYD,reverse_pair,,0.0,,,,True,
+HKHKG<->PAPTY,reverse_pair,,0.0,,,,True,
+HKHKG<->PAMIT,reverse_pair,,0.0,,,,True,
+HKHKG<->CLVAP,reverse_pair,,0.0,,,,True,
+HKHKG<->PECLL,reverse_pair,,0.0,,,,True,
+HKHKG<->ARBUE,reverse_pair,,0.0,,,,True,
+HKHKG<->BRRIO,reverse_pair,,0.0,,,,True,
+HKHKG<->DEHAM,reverse_pair,,0.0,,,,True,
+HKHKG<->BEANR,reverse_pair,,0.0,,,,True,
+LKCMB<->INBOM,reverse_pair,,0.0,,,,True,
+LKCMB<->AEFJR,reverse_pair,,0.0,,,,True,
+LKCMB<->EGPSD,reverse_pair,,0.0,,,,True,
+LKCMB<->EGSUZ,reverse_pair,,0.0,,,,True,
+LKCMB<->GIIBZ,reverse_pair,,0.0,,,,True,
+LKCMB<->ESALG,reverse_pair,,0.0,,,,True,
+LKCMB<->ZACPT,reverse_pair,,0.0,,,,True,
+LKCMB<->ZARCB,reverse_pair,,0.0,,,,True,
+LKCMB<->AUFRE,reverse_pair,,0.0,,,,True,
+LKCMB<->AUMEL,reverse_pair,,0.0,,,,True,
+LKCMB<->AUSYD,reverse_pair,,0.0,,,,True,
+LKCMB<->PAPTY,reverse_pair,,0.0,,,,True,
+LKCMB<->PAMIT,reverse_pair,,0.0,,,,True,
+LKCMB<->CLVAP,reverse_pair,,0.0,,,,True,
+LKCMB<->PECLL,reverse_pair,,0.0,,,,True,
+LKCMB<->ARBUE,reverse_pair,,0.0,,,,True,
+LKCMB<->BRRIO,reverse_pair,,0.0,,,,True,
+LKCMB<->DEHAM,reverse_pair,,0.0,,,,True,
+LKCMB<->BEANR,reverse_pair,,0.0,,,,True,
+INBOM<->AEFJR,reverse_pair,,0.0,,,,True,
+INBOM<->EGPSD,reverse_pair,,0.0,,,,True,
+INBOM<->EGSUZ,reverse_pair,,0.0,,,,True,
+INBOM<->GIIBZ,reverse_pair,,0.0,,,,True,
+INBOM<->ESALG,reverse_pair,,0.0,,,,True,
+INBOM<->ZACPT,reverse_pair,,0.0,,,,True,
+INBOM<->ZARCB,reverse_pair,,0.0,,,,True,
+INBOM<->AUFRE,reverse_pair,,0.0,,,,True,
+INBOM<->AUMEL,reverse_pair,,0.0,,,,True,
+INBOM<->AUSYD,reverse_pair,,0.0,,,,True,
+INBOM<->PAPTY,reverse_pair,,0.0,,,,True,
+INBOM<->PAMIT,reverse_pair,,0.0,,,,True,
+INBOM<->CLVAP,reverse_pair,,0.0,,,,True,
+INBOM<->PECLL,reverse_pair,,0.0,,,,True,
+INBOM<->ARBUE,reverse_pair,,0.0,,,,True,
+INBOM<->BRRIO,reverse_pair,,0.0,,,,True,
+INBOM<->DEHAM,reverse_pair,,0.0,,,,True,
+INBOM<->BEANR,reverse_pair,,0.0,,,,True,
+AEFJR<->EGPSD,reverse_pair,,0.0,,,,True,
+AEFJR<->EGSUZ,reverse_pair,,0.0,,,,True,
+AEFJR<->GIIBZ,reverse_pair,,0.0,,,,True,
+AEFJR<->ESALG,reverse_pair,,0.0,,,,True,
+AEFJR<->ZACPT,reverse_pair,,0.0,,,,True,
+AEFJR<->ZARCB,reverse_pair,,0.0,,,,True,
+AEFJR<->AUFRE,reverse_pair,,0.0,,,,True,
+AEFJR<->AUMEL,reverse_pair,,0.0,,,,True,
+AEFJR<->AUSYD,reverse_pair,,0.0,,,,True,
+AEFJR<->PAPTY,reverse_pair,,0.0,,,,True,
+AEFJR<->PAMIT,reverse_pair,,0.0,,,,True,
+AEFJR<->CLVAP,reverse_pair,,0.0,,,,True,
+AEFJR<->PECLL,reverse_pair,,0.0,,,,True,
+AEFJR<->ARBUE,reverse_pair,,0.0,,,,True,
+AEFJR<->BRRIO,reverse_pair,,0.0,,,,True,
+AEFJR<->DEHAM,reverse_pair,,0.0,,,,True,
+AEFJR<->BEANR,reverse_pair,,0.0,,,,True,
+EGPSD<->EGSUZ,reverse_pair,,0.0,,,,True,
+EGPSD<->GIIBZ,reverse_pair,,0.0,,,,True,
+EGPSD<->ESALG,reverse_pair,,0.0,,,,True,
+EGPSD<->ZACPT,reverse_pair,,0.0,,,,True,
+EGPSD<->ZARCB,reverse_pair,,0.0,,,,True,
+EGPSD<->AUFRE,reverse_pair,,0.0,,,,True,
+EGPSD<->AUMEL,reverse_pair,,0.0,,,,True,
+EGPSD<->AUSYD,reverse_pair,,0.0,,,,True,
+EGPSD<->PAPTY,reverse_pair,,0.0,,,,True,
+EGPSD<->PAMIT,reverse_pair,,0.0,,,,True,
+EGPSD<->CLVAP,reverse_pair,,0.0,,,,True,
+EGPSD<->PECLL,reverse_pair,,0.0,,,,True,
+EGPSD<->ARBUE,reverse_pair,,0.0,,,,True,
+EGPSD<->BRRIO,reverse_pair,,0.0,,,,True,
+EGPSD<->DEHAM,reverse_pair,,0.0,,,,True,
+EGPSD<->BEANR,reverse_pair,,0.0,,,,True,
+EGSUZ<->GIIBZ,reverse_pair,,0.0,,,,True,
+EGSUZ<->ESALG,reverse_pair,,0.0,,,,True,
+EGSUZ<->ZACPT,reverse_pair,,0.0,,,,True,
+EGSUZ<->ZARCB,reverse_pair,,0.0,,,,True,
+EGSUZ<->AUFRE,reverse_pair,,0.0,,,,True,
+EGSUZ<->AUMEL,reverse_pair,,0.0,,,,True,
+EGSUZ<->AUSYD,reverse_pair,,0.0,,,,True,
+EGSUZ<->PAPTY,reverse_pair,,0.0,,,,True,
+EGSUZ<->PAMIT,reverse_pair,,0.0,,,,True,
+EGSUZ<->CLVAP,reverse_pair,,0.0,,,,True,
+EGSUZ<->PECLL,reverse_pair,,0.0,,,,True,
+EGSUZ<->ARBUE,reverse_pair,,0.0,,,,True,
+EGSUZ<->BRRIO,reverse_pair,,0.0,,,,True,
+EGSUZ<->DEHAM,reverse_pair,,0.0,,,,True,
+EGSUZ<->BEANR,reverse_pair,,0.0,,,,True,
+GIIBZ<->ESALG,reverse_pair,,0.0,,,,True,
+GIIBZ<->ZACPT,reverse_pair,,0.0,,,,True,
+GIIBZ<->ZARCB,reverse_pair,,0.0,,,,True,
+GIIBZ<->AUFRE,reverse_pair,,0.0,,,,True,
+GIIBZ<->AUMEL,reverse_pair,,0.0,,,,True,
+GIIBZ<->AUSYD,reverse_pair,,0.0,,,,True,
+GIIBZ<->PAPTY,reverse_pair,,0.0,,,,True,
+GIIBZ<->PAMIT,reverse_pair,,0.0,,,,True,
+GIIBZ<->CLVAP,reverse_pair,,0.0,,,,True,
+GIIBZ<->PECLL,reverse_pair,,0.0,,,,True,
+GIIBZ<->ARBUE,reverse_pair,,0.0,,,,True,
+GIIBZ<->BRRIO,reverse_pair,,0.0,,,,True,
+GIIBZ<->DEHAM,reverse_pair,,0.0,,,,True,
+GIIBZ<->BEANR,reverse_pair,,0.0,,,,True,
+ESALG<->ZACPT,reverse_pair,,0.0,,,,True,
+ESALG<->ZARCB,reverse_pair,,0.0,,,,True,
+ESALG<->AUFRE,reverse_pair,,0.0,,,,True,
+ESALG<->AUMEL,reverse_pair,,0.0,,,,True,
+ESALG<->AUSYD,reverse_pair,,0.0,,,,True,
+ESALG<->PAPTY,reverse_pair,,0.0,,,,True,
+ESALG<->PAMIT,reverse_pair,,0.0,,,,True,
+ESALG<->CLVAP,reverse_pair,,0.0,,,,True,
+ESALG<->PECLL,reverse_pair,,0.0,,,,True,
+ESALG<->ARBUE,reverse_pair,,0.0,,,,True,
+ESALG<->BRRIO,reverse_pair,,0.0,,,,True,
+ESALG<->DEHAM,reverse_pair,,0.0,,,,True,
+ESALG<->BEANR,reverse_pair,,0.0,,,,True,
+ZACPT<->ZARCB,reverse_pair,,0.0,,,,True,
+ZACPT<->AUFRE,reverse_pair,,0.0,,,,True,
+ZACPT<->AUMEL,reverse_pair,,0.0,,,,True,
+ZACPT<->AUSYD,reverse_pair,,0.0,,,,True,
+ZACPT<->PAPTY,reverse_pair,,0.0,,,,True,
+ZACPT<->PAMIT,reverse_pair,,0.0,,,,True,
+ZACPT<->CLVAP,reverse_pair,,0.0,,,,True,
+ZACPT<->PECLL,reverse_pair,,0.0,,,,True,
+ZACPT<->ARBUE,reverse_pair,,0.0,,,,True,
+ZACPT<->BRRIO,reverse_pair,,0.0,,,,True,
+ZACPT<->DEHAM,reverse_pair,,0.0,,,,True,
+ZACPT<->BEANR,reverse_pair,,0.0,,,,True,
+ZARCB<->AUFRE,reverse_pair,,0.0,,,,True,
+ZARCB<->AUMEL,reverse_pair,,0.0,,,,True,
+ZARCB<->AUSYD,reverse_pair,,0.0,,,,True,
+ZARCB<->PAPTY,reverse_pair,,0.0,,,,True,
+ZARCB<->PAMIT,reverse_pair,,0.0,,,,True,
+ZARCB<->CLVAP,reverse_pair,,0.0,,,,True,
+ZARCB<->PECLL,reverse_pair,,0.0,,,,True,
+ZARCB<->ARBUE,reverse_pair,,0.0,,,,True,
+ZARCB<->BRRIO,reverse_pair,,0.0,,,,True,
+ZARCB<->DEHAM,reverse_pair,,0.0,,,,True,
+ZARCB<->BEANR,reverse_pair,,0.0,,,,True,
+AUFRE<->AUMEL,reverse_pair,,0.0,,,,True,
+AUFRE<->AUSYD,reverse_pair,,0.0,,,,True,
+AUFRE<->PAPTY,reverse_pair,,0.0,,,,True,
+AUFRE<->PAMIT,reverse_pair,,0.0,,,,True,
+AUFRE<->CLVAP,reverse_pair,,0.0,,,,True,
+AUFRE<->PECLL,reverse_pair,,0.0,,,,True,
+AUFRE<->ARBUE,reverse_pair,,0.0,,,,True,
+AUFRE<->BRRIO,reverse_pair,,0.0,,,,True,
+AUFRE<->DEHAM,reverse_pair,,0.0,,,,True,
+AUFRE<->BEANR,reverse_pair,,0.0,,,,True,
+AUMEL<->AUSYD,reverse_pair,,0.0,,,,True,
+AUMEL<->PAPTY,reverse_pair,,0.0,,,,True,
+AUMEL<->PAMIT,reverse_pair,,0.0,,,,True,
+AUMEL<->CLVAP,reverse_pair,,0.0,,,,True,
+AUMEL<->PECLL,reverse_pair,,0.0,,,,True,
+AUMEL<->ARBUE,reverse_pair,,0.0,,,,True,
+AUMEL<->BRRIO,reverse_pair,,0.0,,,,True,
+AUMEL<->DEHAM,reverse_pair,,0.0,,,,True,
+AUMEL<->BEANR,reverse_pair,,0.0,,,,True,
+AUSYD<->PAPTY,reverse_pair,,0.0,,,,True,
+AUSYD<->PAMIT,reverse_pair,,0.0,,,,True,
+AUSYD<->CLVAP,reverse_pair,,0.0,,,,True,
+AUSYD<->PECLL,reverse_pair,,0.0,,,,True,
+AUSYD<->ARBUE,reverse_pair,,0.0,,,,True,
+AUSYD<->BRRIO,reverse_pair,,0.0,,,,True,
+AUSYD<->DEHAM,reverse_pair,,0.0,,,,True,
+AUSYD<->BEANR,reverse_pair,,0.0,,,,True,
+PAPTY<->PAMIT,reverse_pair,,0.0,,,,True,
+PAPTY<->CLVAP,reverse_pair,,0.0,,,,True,
+PAPTY<->PECLL,reverse_pair,,0.0,,,,True,
+PAPTY<->ARBUE,reverse_pair,,0.0,,,,True,
+PAPTY<->BRRIO,reverse_pair,,0.0,,,,True,
+PAPTY<->DEHAM,reverse_pair,,0.0,,,,True,
+PAPTY<->BEANR,reverse_pair,,0.0,,,,True,
+PAMIT<->CLVAP,reverse_pair,,0.0,,,,True,
+PAMIT<->PECLL,reverse_pair,,0.0,,,,True,
+PAMIT<->ARBUE,reverse_pair,,0.0,,,,True,
+PAMIT<->BRRIO,reverse_pair,,0.0,,,,True,
+PAMIT<->DEHAM,reverse_pair,,0.0,,,,True,
+PAMIT<->BEANR,reverse_pair,,0.0,,,,True,
+CLVAP<->PECLL,reverse_pair,,0.0,,,,True,
+CLVAP<->ARBUE,reverse_pair,,0.0,,,,True,
+CLVAP<->BRRIO,reverse_pair,,0.0,,,,True,
+CLVAP<->DEHAM,reverse_pair,,0.0,,,,True,
+CLVAP<->BEANR,reverse_pair,,0.0,,,,True,
+PECLL<->ARBUE,reverse_pair,,0.0,,,,True,
+PECLL<->BRRIO,reverse_pair,,0.0,,,,True,
+PECLL<->DEHAM,reverse_pair,,0.0,,,,True,
+PECLL<->BEANR,reverse_pair,,0.0,,,,True,
+ARBUE<->BRRIO,reverse_pair,,0.0,,,,True,
+ARBUE<->DEHAM,reverse_pair,,0.0,,,,True,
+ARBUE<->BEANR,reverse_pair,,0.0,,,,True,
+BRRIO<->DEHAM,reverse_pair,,0.0,,,,True,
+BRRIO<->BEANR,reverse_pair,,0.0,,,,True,
+DEHAM<->BEANR,reverse_pair,,0.0,,,,True,
+route 0,invalid_request,,,,,,True,
+route 1,invalid_request,,,,,,True,
+route 2,invalid_request,,,,,,True,
+route 3,invalid_request,,,,,,True,
+route 4,invalid_request,,,,,,True,
+route 5,invalid_request,,,,,,True,
+route 6,invalid_request,,,,,,True,
+disconnected itinerary,invalid_request,,,,,,True,
+0,concurrency_repeatability,,,,,,True,
+1,concurrency_repeatability,,,,,,True,
+2,concurrency_repeatability,,,,,,True,
+3,concurrency_repeatability,,,,,,True,
+4,concurrency_repeatability,,,,,,True,
+5,concurrency_repeatability,,,,,,True,
+6,concurrency_repeatability,,,,,,True,
+7,concurrency_repeatability,,,,,,True,
+8,concurrency_repeatability,,,,,,True,
+9,concurrency_repeatability,,,,,,True,
+10,concurrency_repeatability,,,,,,True,
+11,concurrency_repeatability,,,,,,True,
+12,concurrency_repeatability,,,,,,True,
+13,concurrency_repeatability,,,,,,True,
+14,concurrency_repeatability,,,,,,True,
+15,concurrency_repeatability,,,,,,True,
+16,concurrency_repeatability,,,,,,True,
+17,concurrency_repeatability,,,,,,True,
+18,concurrency_repeatability,,,,,,True,
+19,concurrency_repeatability,,,,,,True,
+20,concurrency_repeatability,,,,,,True,
+21,concurrency_repeatability,,,,,,True,
+22,concurrency_repeatability,,,,,,True,
+23,concurrency_repeatability,,,,,,True,
+graph edges + attributes unchanged,graph_immutability,,,,,,True,
