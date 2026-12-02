@@ -79,6 +79,7 @@ st.markdown(
 
     /* Keep enough scroll room to clear the cover even before results are shown. */
     [data-testid="stMainBlockContainer"]:has(.voyage-cover) {
+        padding-top: 3rem;
         min-height: 200vh;
         min-height: 200svh;
     }
@@ -87,8 +88,8 @@ st.markdown(
         display: grid;
         grid-template-rows: 1fr auto 1fr;
         justify-items: center;
-        min-height: calc(100vh - 6rem);
-        min-height: calc(100svh - 6rem);
+        min-height: calc(100vh - 4rem);
+        min-height: calc(100svh - 4rem);
         margin-bottom: 5rem;
         padding: clamp(1.25rem, 4vw, 3rem);
         border-radius: 0.75rem;
