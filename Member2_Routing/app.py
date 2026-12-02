@@ -1,3 +1,4 @@
+from base64 import b64encode
 import json
 import os
 
@@ -22,7 +23,71 @@ st.set_page_config(
     layout="wide"
 )
 
-st.title("🚢 Maritime Voyage Planner")
+# Scope the red treatment to primary action and download buttons.
+st.markdown(
+    """
+    <style>
+    .stButton button:is([data-testid="baseButton-primary"], [data-testid="stBaseButton-primary"]):enabled,
+    .stDownloadButton button:is([data-testid="baseButton-primary"], [data-testid="stBaseButton-primary"]):enabled {
+        background-color: #D32F2F;
+        border-color: #D32F2F;
+        color: #FFFFFF;
+    }
+
+    [data-testid="stHorizontalBlock"]:has(:is(.st-key_calculate_port, .st-key-calculate_port)):has(:is(.st-key_compare_port, .st-key-compare_port)),
+    [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"] .stDownloadButton) {
+        justify-content: flex-start;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+    }
+
+    [data-testid="stHorizontalBlock"]:has(:is(.st-key_calculate_port, .st-key-calculate_port)):has(:is(.st-key_compare_port, .st-key-compare_port)) > [data-testid="stColumn"],
+    [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"] .stDownloadButton) > [data-testid="stColumn"] {
+        flex: 0 0 auto;
+        width: auto;
+        min-width: 0;
+    }
+
+    :is(.st-key_calculate_port, .st-key-calculate_port, .st-key_compare_port, .st-key-compare_port) button {
+        min-height: 3rem;
+        padding: 0.625rem 1.125rem;
+    }
+
+    :is(.st-key_calculate_port, .st-key-calculate_port, .st-key_compare_port, .st-key-compare_port) button p {
+        font-size: 1rem;
+        font-weight: 600;
+    }
+
+    .voyage-title {
+        background:
+            linear-gradient(90deg, #102a43b3, #102a431f 70%),
+            var(--voyage-world-map) center 37% / max(100%, 42rem) auto no-repeat,
+            linear-gradient(115deg, #102a43 0%, #164962 60%, #17646e 100%);
+        border: 1px solid #3c7186;
+        border-radius: 0.75rem;
+        padding: clamp(1rem, 3vw, 2rem);
+    }
+
+    .voyage-title h1 {
+        color: #ffffff;
+        font-size: clamp(1.625rem, 4vw, 2.625rem);
+        line-height: 1.15;
+        margin: 0;
+        padding: 0;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
+# Map silhouette derived from Natural Earth 1:110m land polygons (public domain).
+banner_map = Path(__file__).resolve().parent / "assets" / "banner-world-map.png"
+banner_map_url = "data:image/png;base64," + b64encode(banner_map.read_bytes()).decode("ascii")
+st.markdown(
+    f'<div class="voyage-title" style="--voyage-world-map: url({banner_map_url})">'
+    '<h1 id="maritime-voyage-planner">🚢 Maritime Voyage Planner</h1></div>',
+    unsafe_allow_html=True,
+)
 
 
 # ============================================================
@@ -554,7 +619,8 @@ def export_voyage_results(voyage_type, voyage_mode, rows, itinerary=None,
             data=csv_data,
             file_name=f"{voyage_type.lower().replace('-', '_')}_{voyage_mode.lower()}.csv",
             mime="text/csv",
-            key=f"export_{voyage_type}_{voyage_mode}_csv"
+            key=f"export_{voyage_type}_{voyage_mode}_csv",
+            type="primary"
         )
 
     with col2:
@@ -563,7 +629,8 @@ def export_voyage_results(voyage_type, voyage_mode, rows, itinerary=None,
             data=json_data,
             file_name=f"{voyage_type.lower().replace('-', '_')}_{voyage_mode.lower()}.json",
             mime="application/json",
-            key=f"export_{voyage_type}_{voyage_mode}_json"
+            key=f"export_{voyage_type}_{voyage_mode}_json",
+            type="primary"
         )
 
 
@@ -690,11 +757,11 @@ def validate_itinerary(stops):
 
 # RESULTS PERSISTENCE — STEP 8B
 # Retain a successful result only while its inputs remain unchanged.
-def persisted_action(action_key, signature, clicked):
+def persisted_action(action_key, signature, clicked, *, toggle=False):
     state_key = f"persist_{action_key}"
     if clicked:
-        st.session_state.pop(state_key, None)
-        return True
+        previous_signature = st.session_state.pop(state_key, None)
+        return not toggle or previous_signature != signature
     if state_key in st.session_state:
         if st.session_state[state_key] == signature:
             return True
@@ -732,7 +799,13 @@ with tab1:
         index=min(1, len(port_names) - 1)
     )
 
-    if persisted_action("calculate_port", (origin_name, destination_name, float(speed), tuple(restrictions)), st.button("Calculate Route", key="calculate_port")):
+    calculate_column, compare_column = st.columns(2)
+    calculate_clicked = calculate_column.button("Calculate Route", key="calculate_port", type="primary")
+    compare_clicked = compare_column.button("Compare Routes", key="compare_port", type="primary")
+    route_inputs = (origin_name, destination_name, float(speed), tuple(restrictions))
+
+    standard_export = None
+    if persisted_action("calculate_port", route_inputs, calculate_clicked, toggle=True):
 
         try:
 
@@ -751,7 +824,7 @@ with tab1:
                     destination
                 )
 
-                st.session_state["persist_calculate_port"] = (origin_name, destination_name, float(speed), tuple(restrictions))
+                st.session_state["persist_calculate_port"] = route_inputs
                 st.success("Route calculated successfully!")
 
                 col1, col2, col3 = st.columns(3)
@@ -785,18 +858,20 @@ with tab1:
                 )
 
 
-                export_voyage_results(
-                    "Port-to-Port",
-                    "Standard",
-                    [{
-                        "Origin": origin["port_name"],
-                        "Destination": destination["port_name"],
-                        "Distance (NM)": round(distance, 2),
-                        "Duration (Hours)": round(hours, 2),
-                        "Duration (Days)": round(days, 2)
-                    }],
-                    itinerary=[origin["port_name"], destination["port_name"]]
-                )
+                standard_export = st.empty()
+                with standard_export.container():
+                    export_voyage_results(
+                        "Port-to-Port",
+                        "Standard",
+                        [{
+                            "Origin": origin["port_name"],
+                            "Destination": destination["port_name"],
+                            "Distance (NM)": round(distance, 2),
+                            "Duration (Hours)": round(hours, 2),
+                            "Duration (Days)": round(days, 2)
+                        }],
+                        itinerary=[origin["port_name"], destination["port_name"]]
+                    )
 
         except Exception as error:
             # ERROR RECOVERY — STEP 8C.2
@@ -810,7 +885,7 @@ with tab1:
     # PORT-TO-PORT ROUTE COMPARISON
     # --------------------------------------------------------
 
-    if persisted_action("compare_port", (origin_name, destination_name, float(speed), tuple(restrictions)), st.button("Compare Routes", key="compare_port")):
+    if persisted_action("compare_port", route_inputs, compare_clicked, toggle=True):
 
         try:
 
@@ -844,7 +919,7 @@ with tab1:
                     restrictions
                 )
 
-                st.session_state["persist_compare_port"] = (origin_name, destination_name, float(speed), tuple(restrictions))
+                st.session_state["persist_compare_port"] = route_inputs
                 st.success("Routes compared successfully!")
 
                 display_comparison_results(
@@ -901,12 +976,34 @@ with tab1:
                     ],
                     itinerary=[origin["port_name"], destination["port_name"]]
                 )
+                if standard_export is not None:
+                    standard_export.empty()
 
         except Exception as error:
             # ERROR RECOVERY — STEP 8C.2
             st.session_state.pop("persist_compare_port", None)
 
             st.error(f"Route comparison failed: {error}")
+
+
+    completed_buttons = [
+        f":is(.st-key_{key}, .st-key-{key}) .stButton button:enabled"
+        for key in ("calculate_port", "compare_port")
+        if st.session_state.get(f"persist_{key}") == route_inputs
+    ]
+    if completed_buttons:
+        st.markdown(
+            f"""
+            <style>
+            {", ".join(completed_buttons)} {{
+                background-color: #616161;
+                border-color: #616161;
+                color: #FFFFFF;
+            }}
+            </style>
+            """,
+            unsafe_allow_html=True,
+        )
 
 
 # ============================================================
@@ -969,7 +1066,8 @@ with tab2:
     # Calculate multi-leg voyage
     if persisted_action("calculate_multi", (tuple(st.session_state.voyage_stops), float(speed), tuple(restrictions)), st.button(
         "Calculate Multi-Leg Voyage",
-        key="calculate_multi"
+        key="calculate_multi",
+        type="primary"
     )):
 
         if len(st.session_state.voyage_stops) < 2:
@@ -1129,7 +1227,7 @@ with tab2:
     # MULTI-LEG ROUTE COMPARISON
     # --------------------------------------------------------
 
-    if persisted_action("compare_multi", (tuple(st.session_state.voyage_stops), float(speed), tuple(restrictions)), st.button("Compare Multi-Leg Routes", key="compare_multi")):
+    if persisted_action("compare_multi", (tuple(st.session_state.voyage_stops), float(speed), tuple(restrictions)), st.button("Compare Multi-Leg Routes", key="compare_multi", type="primary")):
 
         if len(st.session_state.voyage_stops) < 2:
 
@@ -1302,7 +1400,8 @@ with tab3:
 
     if persisted_action("calculate_position", (float(latitude), float(longitude), position_destination_name, float(speed), tuple(restrictions)), st.button(
         "Calculate Position-to-Port Route",
-        key="calculate_position"
+        key="calculate_position",
+        type="primary"
     )):
 
         try:
@@ -1441,7 +1540,7 @@ with tab3:
     # POSITION-TO-PORT ROUTE COMPARISON
     # --------------------------------------------------------
 
-    if persisted_action("compare_position", (float(latitude), float(longitude), position_destination_name, float(speed), tuple(restrictions)), st.button("Compare Routes", key="compare_position")):
+    if persisted_action("compare_position", (float(latitude), float(longitude), position_destination_name, float(speed), tuple(restrictions)), st.button("Compare Routes", key="compare_position", type="primary")):
 
         try:
 
