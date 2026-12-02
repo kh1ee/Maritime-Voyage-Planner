@@ -1,4 +1,5 @@
 from base64 import b64encode
+from copy import deepcopy
 import json
 import math
 import os
@@ -218,7 +219,8 @@ speed = st.number_input(
     min_value=0.1,
     max_value=50.0,
     value=15.0,
-    step=0.5
+    step=0.5,
+    key="voyage_speed",
 )
 
 restriction_options = {
@@ -234,6 +236,7 @@ selected_passages = st.multiselect(
     "Passage Restrictions",
     list(restriction_options),
     placeholder="No additional exclusions",
+    key="selected_passages",
 )
 restrictions = [restriction_options[passage] for passage in selected_passages]
 
@@ -733,6 +736,29 @@ def persisted_action(action_key, signature, clicked, *, toggle=False):
         st.session_state.pop(state_key, None)
     return False
 
+def remember_route_search(action, label, route_keys):
+    if action and not st.session_state.get(action):
+        return
+
+    keys = ("voyage_speed", "selected_passages", *route_keys)
+    inputs = deepcopy({key: st.session_state[key] for key in keys})
+    exclusions = ", ".join(inputs["selected_passages"]) or "No extra exclusions"
+    entry = {
+        "label": f"{label} · {inputs['voyage_speed']:g} kn · {exclusions}",
+        "inputs": inputs,
+        "action": action,
+    }
+    history = st.session_state.get("recent_route_searches", [])
+    st.session_state["recent_route_searches"] = [entry, *[item for item in history if item != entry]][:10]
+
+
+def load_route_search(inputs):
+    st.session_state.update(deepcopy(inputs))
+    st.toast("Search inputs loaded. Open the matching voyage tab to run the search.")
+
+
+history_panel = st.expander("Recent Route Searches")
+
 # APPLICATION TABS
 # ============================================================
 
@@ -813,6 +839,15 @@ with alternatives_tab:
             st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
         show_route_notes(option_notes)
         if len(rows) == 2:
+            remember_route_search(
+                None,
+                f"Route Alternatives · {origin} → {destination}",
+                (
+                    "alternative_origin", "alternative_destination",
+                    "stops_Option A", "passage_Option A", "exclusions_Option A",
+                    "stops_Option B", "passage_Option B", "exclusions_Option B",
+                ),
+            )
             difference = rows[1]["Distance (NM)"] - rows[0]["Distance (NM)"]
             if difference == 0:
                 st.metric("Distance difference", "0.00 NM", help="Both options cover the same distance.")
@@ -869,6 +904,11 @@ with tab1:
                 )
 
                 st.session_state["persist_calculate_port"] = route_inputs
+                remember_route_search(
+                    "calculate_port",
+                    f"Port-to-Port · Calculate · {origin_name} → {destination_name}",
+                    ("origin", "destination"),
+                )
                 st.success("Route calculated successfully!")
                 show_route_notes(route.warnings)
 
@@ -963,6 +1003,11 @@ with tab1:
                 )
 
                 st.session_state["persist_compare_port"] = route_inputs
+                remember_route_search(
+                    "compare_port",
+                    f"Port-to-Port · Compare · {origin_name} → {destination_name}",
+                    ("origin", "destination"),
+                )
                 st.success("Routes compared successfully!")
 
                 display_comparison_results(
@@ -1199,6 +1244,11 @@ with tab2:
                 total_days = total_hours / 24
 
                 st.session_state["persist_calculate_multi"] = (tuple(st.session_state.voyage_stops), float(speed), tuple(restrictions))
+                remember_route_search(
+                    "calculate_multi",
+                    "Multi-Leg · Calculate · " + " → ".join(st.session_state.voyage_stops),
+                    ("voyage_stops",),
+                )
                 st.success("Multi-leg voyage calculated successfully!")
                 show_route_notes(leg_notes)
 
@@ -1348,6 +1398,11 @@ with tab2:
                     })
 
                 st.session_state["persist_compare_multi"] = (tuple(st.session_state.voyage_stops), float(speed), tuple(restrictions))
+                remember_route_search(
+                    "compare_multi",
+                    "Multi-Leg · Compare · " + " → ".join(st.session_state.voyage_stops),
+                    ("voyage_stops",),
+                )
                 st.success("Multi-leg routes compared successfully!")
 
                 st.subheader("Leg-by-Leg Comparison")
@@ -1471,6 +1526,11 @@ with tab3:
             days = hours / 24
 
             st.session_state["persist_calculate_position"] = (float(latitude), float(longitude), position_destination_name, float(speed), tuple(restrictions))
+            remember_route_search(
+                "calculate_position",
+                f"Position-to-Port · Calculate · {latitude:.4f}, {longitude:.4f} → {position_destination_name}",
+                ("position_latitude", "position_longitude", "position_destination"),
+            )
             st.success(
                 "Position-to-Port route calculated successfully!"
             )
@@ -1616,6 +1676,11 @@ with tab3:
                 )
 
                 st.session_state["persist_compare_position"] = (float(latitude), float(longitude), position_destination_name, float(speed), tuple(restrictions))
+                remember_route_search(
+                    "compare_position",
+                    f"Position-to-Port · Compare · {latitude:.4f}, {longitude:.4f} → {position_destination_name}",
+                    ("position_latitude", "position_longitude", "position_destination"),
+                )
                 st.success("Position-to-Port routes compared successfully!")
 
                 display_comparison_results(
@@ -1683,3 +1748,16 @@ with tab3:
             st.error(
                 f"Position-to-Port comparison failed: {error}"
             )
+
+with history_panel:
+    history = st.session_state.get("recent_route_searches", [])
+    if history:
+        searches = {f"{number}. {entry['label']}": entry["inputs"] for number, entry in enumerate(history, 1)}
+        selection = st.selectbox("Search", list(searches))
+        st.button(
+            "Load search inputs",
+            on_click=load_route_search,
+            args=(searches[selection],),
+        )
+    else:
+        st.caption("Successful route searches from this session will appear here.")
