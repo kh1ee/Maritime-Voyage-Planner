@@ -7,3 +7,7 @@ pytest>=7
 streamlit>=1.30
 pandas>=2.0
 folium>=0.15
+# routing service (voyage_planner/api.py) and its tests:
+fastapi>=0.110
+uvicorn>=0.29
+httpx>=0.27
