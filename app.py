@@ -766,7 +766,10 @@ def remember_route_search(action, label, route_keys):
         "action": action,
     }
     history = st.session_state.get("recent_route_searches", [])
-    st.session_state["recent_route_searches"] = [entry, *[item for item in history if item != entry]][:10]
+    group = route_search_group(entry)
+    same_type = [item for item in history if route_search_group(item) == group and item != entry]
+    other_types = [item for item in history if route_search_group(item) != group]
+    st.session_state["recent_route_searches"] = [entry, *same_type[:2], *other_types]
 
 
 def load_route_search(inputs):
@@ -780,7 +783,9 @@ def update_favourite(entry, *, save):
     st.session_state["favourite_route_searches"] = [deepcopy(entry), *others] if save else others
 
 
-history_panel = st.expander("Recent Route Searches")
+def route_search_group(entry):
+    action = entry["action"]
+    return action.split("_", 1)[1] if action else "alternatives"
 
 # APPLICATION TABS
 # ============================================================
@@ -792,6 +797,16 @@ tab1, tab2, tab3, alternatives_tab, favourites_tab = st.tabs([
     "Route Alternatives",
     "Favourite Searches",
 ])
+
+history_panels = {
+    group: tab.container()
+    for group, tab in (
+        ("port", tab1),
+        ("multi", tab2),
+        ("position", tab3),
+        ("alternatives", alternatives_tab),
+    )
+}
 
 with alternatives_tab:
     st.header("Compare Route Alternatives")
@@ -1801,28 +1816,33 @@ with tab3:
             )
 
 favourites = st.session_state.get("favourite_route_searches", [])
-with history_panel:
-    history = st.session_state.get("recent_route_searches", [])
-    if history:
-        searches = {f"{number}. {entry['label']}": entry for number, entry in enumerate(history, 1)}
-        selection = st.selectbox("Search", list(searches))
-        entry = searches[selection]
-        st.button(
-            "Load search inputs",
-            on_click=load_route_search,
-            args=(entry["inputs"],),
-        )
-        if entry["action"] not in ("calculate_port", "compare_port"):
+history = st.session_state.get("recent_route_searches", [])
+for group, panel in history_panels.items():
+    with panel:
+        st.subheader("Recent Route Searches")
+        searches = [entry for entry in history if route_search_group(entry) == group][:3]
+        if not searches:
+            st.caption("Successful searches for this tab will appear here.")
+        for index, entry in enumerate(searches):
+            description, load_column, heart_column = st.columns([5, 1, 1])
+            description.write(entry["label"])
+            load_column.button(
+                "Load inputs",
+                key=f"load_recent_{group}_{index}",
+                help=f"Load {entry['label']}",
+                on_click=load_route_search,
+                args=(entry["inputs"],),
+            )
             saved = entry in favourites
-            st.button(
-                "Favourited" if saved else "Favourite route",
-                disabled=saved,
+            heart_column.button(
+                "♥" if saved else "♡",
+                key=f"favourite_recent_{group}_{index}",
+                type="primary",
+                help="Remove from Favourite Searches" if saved else "Add to Favourite Searches",
                 on_click=update_favourite,
                 args=(entry,),
-                kwargs={"save": True},
+                kwargs={"save": not saved},
             )
-    else:
-        st.caption("Successful route searches from this session will appear here.")
 
 with favourites_tab:
     if favourites:
@@ -1842,4 +1862,4 @@ with favourites_tab:
             kwargs={"save": False},
         )
     else:
-        st.caption("Use the heart beside Compare Routes to save a Port-to-Port search. You can save searches from other tabs in Recent Route Searches.")
+        st.caption("Select the heart beside any recent search to save it here.")
