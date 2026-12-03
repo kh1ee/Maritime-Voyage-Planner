@@ -160,6 +160,17 @@ st.markdown(
     .voyage-title {
         scroll-margin-top: 5rem;
     }
+    .voyage-results-table {
+        width: 100%;
+        table-layout: fixed;
+    }
+
+    .voyage-results-table td,
+    .voyage-results-table th {
+        white-space: normal;
+        overflow-wrap: anywhere;
+        text-align: left;
+    }
     </style>
     """,
     unsafe_allow_html=True,
@@ -171,7 +182,7 @@ banner_map_url = "data:image/png;base64," + b64encode(banner_map.read_bytes()).d
 st.markdown(
     f'<section class="voyage-cover" aria-labelledby="voyage-cover-title" style="--voyage-world-map: url({banner_map_url})">'
     '<div class="voyage-cover-copy">'
-    '<h1 id="voyage-cover-title">Maritime Voyage Planner</h1>'
+    '<h1 id="voyage-cover-title">Plan your voyage</h1>'
     '<p>Plan sea voyages between ports or from a vessel position. Compare routes with passage restrictions, '
     'estimate distance and sailing time, and download your results.</p>'
     '</div>'
@@ -257,7 +268,11 @@ selected_passages = st.multiselect(
 )
 restrictions = [restriction_options[passage] for passage in selected_passages]
 
-st.caption("The routing engine excludes the Northwest Passage by default.")
+st.caption(
+    "Passage Restrictions apply across all voyage tabs and to every leg. "
+    "Route Alternatives adds each option’s exclusions to this list. "
+    "The routing engine excludes the Northwest Passage by default."
+)
 
 
 # ============================================================
@@ -269,10 +284,15 @@ def api_route(origin, destination, excluded_passages):
     if excluded_passages:
         payload["excluded_passage"] = [passage.upper() for passage in excluded_passages]
     result = request_routing_api("route", payload)
+    return route_from_response(result)
+
+
+def route_from_response(result):
     return SimpleNamespace(
         properties={"length": result["distance_nm"]},
         geometry=result["route_geometry"],
         warnings=result.get("warnings", []),
+        routing_points=result.get("routing_points", []),
     )
 
 
@@ -317,11 +337,64 @@ def fetch_routing_result(api_url, endpoint, payload):
 
 
 def show_route_notes(*warning_groups):
-    warnings = list(dict.fromkeys(warning for group in warning_groups for warning in group))
-    if warnings:
-        with st.expander("Route notes"):
-            for warning in warnings:
-                st.write(warning)
+    warnings = dict.fromkeys(warning for group in warning_groups for warning in group)
+    st.warning("Academic estimate; not for navigation.")
+    for warning in warnings:
+        if "not for navigation" not in warning.lower():
+            st.warning(warning)
+
+
+def add_network_connections(voyage_map, route):
+    requested_locations = []
+    for point in route.routing_points:
+        requested = [point.get("requested_latitude"), point.get("requested_longitude")]
+        network_lat = point.get("network_latitude")
+        network_lon = point.get("network_longitude")
+        if not point.get("snap_distance_nm") or None in (*requested, network_lat, network_lon):
+            continue
+        network_lon = requested[1] + (network_lon - requested[1] + 180) % 360 - 180
+        folium.PolyLine(
+            [requested, [network_lat, network_lon]],
+            color="#525252",
+            weight=3,
+            dash_array="6 6",
+            tooltip=f"Network access gap: {point['snap_distance_nm']:,.2f} NM (excluded from route distance)",
+        ).add_to(voyage_map)
+        requested_locations.append(requested)
+    return requested_locations
+
+
+def display_route_table(rows):
+    frame = pd.DataFrame(rows)
+    formatters = {
+        column: "{:,.2f}".format
+        for column in frame.select_dtypes(include="number")
+        if "(Days)" in column or "(NM)" in column or "(days)" in column
+    }
+    st.markdown(
+        frame.to_html(index=False, classes="voyage-results-table", formatters=formatters, border=0),
+        unsafe_allow_html=True,
+    )
+
+
+def request_multi_leg(stops, required_passages, excluded_passages):
+    legs = []
+    for origin, destination, required in zip(stops, stops[1:], required_passages):
+        leg = {
+            "origin_port_id": str(port_options[origin]["port_id"]),
+            "destination_port_id": str(port_options[destination]["port_id"]),
+        }
+        if required != "None":
+            leg["required_passage"] = restriction_options[required].upper()
+        legs.append(leg)
+
+    result = request_routing_api("voyage", {
+        "legs": legs,
+        "excluded_passage": [passage.upper() for passage in excluded_passages],
+    })
+    if len(result.get("legs", [])) != len(legs):
+        raise ValueError("The routing API returned an incomplete voyage.")
+    return result
 
 
 def route_coordinates(role, point):
@@ -383,7 +456,7 @@ def create_route_map(route, origin, destination):
         icon=folium.Icon(color="purple")
     ).add_to(voyage_map)
 
-    voyage_map.fit_bounds(coordinates)
+    voyage_map.fit_bounds(coordinates + add_network_connections(voyage_map, route))
 
     return voyage_map
 
@@ -400,7 +473,10 @@ def calculate_comparison_route(origin, destination, restrictions_list):
         destination,
         restrictions_list,
     )
+    return comparison_route_details(route)
 
+
+def comparison_route_details(route):
     distance = float(route.properties["length"])
 
     if distance <= 0:
@@ -451,6 +527,7 @@ def create_comparison_map(unrestricted_routes, restricted_routes, markers):
         ).add_to(comparison_map)
 
         all_coordinates.extend(route["coordinates"])
+        all_coordinates.extend(add_network_connections(comparison_map, route["route"]))
 
     # Draw restricted routes — SOLID RED
     for index, route in enumerate(restricted_routes, start=1):
@@ -467,6 +544,7 @@ def create_comparison_map(unrestricted_routes, restricted_routes, markers):
         ).add_to(comparison_map)
 
         all_coordinates.extend(route["coordinates"])
+        all_coordinates.extend(add_network_connections(comparison_map, route["route"]))
 
     # Add markers
     for marker in markers:
@@ -498,7 +576,8 @@ def create_comparison_map(unrestricted_routes, restricted_routes, markers):
         <span style="color: blue;">━━━━━</span>
         Unrestricted Route<br>
         <span style="color: red;">━━━━━</span>
-        Restricted Route
+        Restricted Route<br>
+        <span style="color: #525252;">– – –</span> Network access gap (excluded)
     </div>
     """
 
@@ -511,7 +590,7 @@ def create_comparison_map(unrestricted_routes, restricted_routes, markers):
     return comparison_map
 
 
-def display_comparison_results(unrestricted_routes, restricted_routes):
+def display_comparison_results(unrestricted_routes, restricted_routes, *voyage_warnings):
 
     unrestricted_distance = sum(
         route["distance"] for route in unrestricted_routes
@@ -548,13 +627,9 @@ def display_comparison_results(unrestricted_routes, restricted_routes):
 
     st.subheader("Route Comparison")
 
-    st.dataframe(
-        comparison_df,
-        use_container_width=True,
-        hide_index=True
-    )
+    display_route_table(comparison_df)
 
-    show_route_notes(*(route["warnings"] for route in unrestricted_routes + restricted_routes))
+    show_route_notes(*voyage_warnings, *(route["warnings"] for route in unrestricted_routes + restricted_routes))
 
     return unrestricted_distance, restricted_distance
 
@@ -760,6 +835,13 @@ def remember_route_search(action, label, route_keys):
     keys = ("voyage_speed", "selected_passages", *route_keys)
     inputs = deepcopy({key: st.session_state[key] for key in keys})
     exclusions = ", ".join(inputs["selected_passages"]) or "No extra exclusions"
+    leg_requirements = [
+        f"Leg {key.split('_', 3)[2]} via {value}"
+        for key, value in inputs.items()
+        if key.startswith("leg_passage_") and value != "None"
+    ]
+    if leg_requirements:
+        label += " · " + ", ".join(leg_requirements)
     entry = {
         "label": f"{label} · {inputs['voyage_speed']:g} kn · {exclusions}",
         "inputs": inputs,
@@ -833,6 +915,7 @@ with alternatives_tab:
         submitted = st.form_submit_button("Compare Alternatives")
 
     if submitted:
+        passage_names = {value.upper(): name for name, value in restriction_options.items()}
         rows = []
         option_notes = []
         for label, stops, passage, exclusions in alternatives:
@@ -869,13 +952,19 @@ with alternatives_tab:
                 "Option": label,
                 "Itinerary": " → ".join(itinerary),
                 "Required passage": passage,
-                "Passages used": ", ".join(result.get("passages_used", [])),
+                "Passages used": ", ".join(passage_names.get(value, value.replace("_", " ").title()) for value in result.get("passages_used", [])),
                 "Distance (NM)": round(distance, 2),
                 "Sailing duration (days)": round(distance / speed / 24, 2),
             })
 
         if rows:
-            st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
+            display_route_table(rows)
+            st.download_button(
+                "Download comparison CSV",
+                data=pd.DataFrame(rows).to_csv(index=False),
+                file_name="route_alternatives.csv",
+                mime="text/csv",
+            )
         show_route_notes(option_notes)
         if len(rows) == 2:
             remember_route_search(
@@ -1131,9 +1220,9 @@ with tab1:
         favourite_column.button("♡", key="favourite_port", type="primary", disabled=True, help="Run a route to favourite it.")
     else:
         favourite_column.button(
-            "♥" if saved else "♡",
+            "♥ Saved" if saved else "♡",
             key="favourite_port",
-            type="primary",
+            type="secondary" if saved else "primary",
             help="Remove from Favourite Searches" if saved else "Add to Favourite Searches",
             on_click=update_favourite,
             args=(active_search,),
@@ -1217,8 +1306,24 @@ with tab2:
     else:
         st.info("No ports added yet.")
 
+    leg_passage_keys = []
+    leg_passages = []
+    stops = st.session_state.voyage_stops
+    if len(stops) >= 2:
+        st.subheader("Required passages by leg")
+        for index, (origin, destination) in enumerate(zip(stops, stops[1:]), start=1):
+            key = f"leg_passage_{index}_{port_options[origin]['port_id']}_{port_options[destination]['port_id']}"
+            leg_passage_keys.append(key)
+            leg_passages.append(st.selectbox(
+                f"Leg {index} · {origin} → {destination}",
+                ["None", *restriction_options],
+                key=key,
+            ))
+
+    multi_inputs = (tuple(stops), float(speed), tuple(restrictions), tuple(leg_passages))
+
     # Calculate multi-leg voyage
-    if persisted_action("calculate_multi", (tuple(st.session_state.voyage_stops), float(speed), tuple(restrictions)), st.button(
+    if persisted_action("calculate_multi", multi_inputs, st.button(
         "Calculate Multi-Leg Voyage",
         key="calculate_multi",
         type="primary"
@@ -1234,10 +1339,10 @@ with tab2:
                 validate_itinerary(stops)
 
                 leg_results = []
-                leg_notes = []
                 all_coordinates = []
 
-                total_distance = 0
+                voyage = request_multi_leg(stops, leg_passages, restrictions)
+                total_distance = float(voyage["total_distance_nm"])
 
                 voyage_map = folium.Map(
                     location=[0, 0],
@@ -1254,13 +1359,9 @@ with tab2:
                     origin = port_options[stops[i]]
                     destination = port_options[stops[i + 1]]
 
-                    route, distance, hours, days = calculate_route(
-                        origin,
-                        destination
-                    )
-
-                    total_distance += distance
-                    leg_notes.extend(f"Leg {i + 1}: {warning}" for warning in route.warnings)
+                    route = route_from_response(voyage["legs"][i])
+                    distance = float(route.properties["length"])
+                    days = distance / speed / 24
 
                     coordinates = [
                         [lat, lon]
@@ -1268,6 +1369,7 @@ with tab2:
                     ]
 
                     all_coordinates.extend(coordinates)
+                    all_coordinates.extend(add_network_connections(voyage_map, route))
 
                     folium.PolyLine(
                         locations=coordinates,
@@ -1280,6 +1382,7 @@ with tab2:
                         "Leg": i + 1,
                         "Origin": origin["port_name"],
                         "Destination": destination["port_name"],
+                        "Required passage": leg_passages[i],
                         "Distance (NM)": round(distance, 2),
                         "Duration (Days)": round(days, 2)
                     })
@@ -1294,6 +1397,7 @@ with tab2:
                         float(port["approach_longitude"])
                     ]
 
+                    all_coordinates.append(location)
                     marker_color = (
                         "green" if i == 0
                         else "purple" if i == len(stops) - 1
@@ -1309,14 +1413,14 @@ with tab2:
                 total_hours = total_distance / speed
                 total_days = total_hours / 24
 
-                st.session_state["persist_calculate_multi"] = (tuple(st.session_state.voyage_stops), float(speed), tuple(restrictions))
+                st.session_state["persist_calculate_multi"] = multi_inputs
                 remember_route_search(
                     "calculate_multi",
                     "Multi-Leg · Calculate · " + " → ".join(st.session_state.voyage_stops),
-                    ("voyage_stops",),
+                    ("voyage_stops", *leg_passage_keys),
                 )
                 st.success("Multi-leg voyage calculated successfully!")
-                show_route_notes(leg_notes)
+                show_route_notes(voyage.get("warnings", []))
 
                 col1, col2, col3 = st.columns(3)
 
@@ -1337,10 +1441,7 @@ with tab2:
 
                 st.subheader("Leg-by-Leg Breakdown")
 
-                st.dataframe(
-                    pd.DataFrame(leg_results),
-                    use_container_width=True
-                )
+                display_route_table(leg_results)
 
                 voyage_map.fit_bounds(all_coordinates)
 
@@ -1358,6 +1459,7 @@ with tab2:
                             "Leg": row["Leg"],
                             "Origin": row["Origin"],
                             "Destination": row["Destination"],
+                            "Required passage": row["Required passage"],
                             "Distance (NM)": row["Distance (NM)"],
                             "Duration (Days)": row["Duration (Days)"]
                         }
@@ -1383,16 +1485,16 @@ with tab2:
     # MULTI-LEG ROUTE COMPARISON
     # --------------------------------------------------------
 
-    if persisted_action("compare_multi", (tuple(st.session_state.voyage_stops), float(speed), tuple(restrictions)), st.button("Compare Multi-Leg Routes", key="compare_multi", type="primary")):
+    if persisted_action("compare_multi", multi_inputs, st.button("Compare Multi-Leg Routes", key="compare_multi", type="primary")):
 
         if len(st.session_state.voyage_stops) < 2:
 
             st.error("Please add at least two ports.")
 
-        elif not restrictions:
+        elif not restrictions and not any(passage != "None" for passage in leg_passages):
 
             st.warning(
-                "Select a passage restriction before comparing routes."
+                "Set a required passage on a leg or choose a passage exclusion before comparing routes."
             )
 
         else:
@@ -1402,6 +1504,8 @@ with tab2:
                 stops = st.session_state.voyage_stops
                 validate_itinerary(stops)
 
+                unrestricted_voyage = request_multi_leg(stops, ["None"] * (len(stops) - 1), [])
+                restricted_voyage = request_multi_leg(stops, leg_passages, restrictions)
                 unrestricted_routes = []
                 restricted_routes = []
                 markers = []
@@ -1412,20 +1516,8 @@ with tab2:
                     origin = port_options[stops[i]]
                     destination = port_options[stops[i + 1]]
 
-                    origin_request = {"origin_port_id": str(origin["port_id"])}
-                    destination_request = {"destination_port_id": str(destination["port_id"])}
-
-                    unrestricted = calculate_comparison_route(
-                        origin_request,
-                        destination_request,
-                        []
-                    )
-
-                    restricted = calculate_comparison_route(
-                        origin_request,
-                        destination_request,
-                        restrictions
-                    )
+                    unrestricted = comparison_route_details(route_from_response(unrestricted_voyage["legs"][i]))
+                    restricted = comparison_route_details(route_from_response(restricted_voyage["legs"][i]))
 
                     unrestricted_routes.append(unrestricted)
                     restricted_routes.append(restricted)
@@ -1434,6 +1526,7 @@ with tab2:
                         "Leg": i + 1,
                         "Origin": origin["port_name"],
                         "Destination": destination["port_name"],
+                        "Required passage": leg_passages[i],
                         "Unrestricted (NM)": round(
                             unrestricted["distance"], 2
                         ),
@@ -1463,25 +1556,23 @@ with tab2:
                         )
                     })
 
-                st.session_state["persist_compare_multi"] = (tuple(st.session_state.voyage_stops), float(speed), tuple(restrictions))
+                st.session_state["persist_compare_multi"] = multi_inputs
                 remember_route_search(
                     "compare_multi",
                     "Multi-Leg · Compare · " + " → ".join(st.session_state.voyage_stops),
-                    ("voyage_stops",),
+                    ("voyage_stops", *leg_passage_keys),
                 )
                 st.success("Multi-leg routes compared successfully!")
 
                 st.subheader("Leg-by-Leg Comparison")
 
-                st.dataframe(
-                    pd.DataFrame(leg_results),
-                    use_container_width=True,
-                    hide_index=True
-                )
+                display_route_table(leg_results)
 
                 display_comparison_results(
                     unrestricted_routes,
-                    restricted_routes
+                    restricted_routes,
+                    unrestricted_voyage.get("warnings", []),
+                    restricted_voyage.get("warnings", []),
                 )
 
                 comparison_map = create_comparison_map(
@@ -1504,6 +1595,7 @@ with tab2:
                             "Leg": row["Leg"],
                             "Origin": row["Origin"],
                             "Destination": row["Destination"],
+                            "Required passage": row["Required passage"],
                             "Unrestricted (NM)": row["Unrestricted (NM)"],
                             "Restricted (NM)": row["Restricted (NM)"],
                             "Difference (NM)": row["Difference (NM)"]
@@ -1670,6 +1762,7 @@ with tab3:
                 map_coordinates
                 + [[latitude, longitude]]
                 + [destination_location]
+                + add_network_connections(voyage_map, route)
             )
 
             html(
@@ -1835,9 +1928,9 @@ for group, panel in history_panels.items():
             )
             saved = entry in favourites
             heart_column.button(
-                "♥" if saved else "♡",
+                "♥ Saved" if saved else "♡",
                 key=f"favourite_recent_{group}_{index}",
-                type="primary",
+                type="secondary" if saved else "primary",
                 help="Remove from Favourite Searches" if saved else "Add to Favourite Searches",
                 on_click=update_favourite,
                 args=(entry,),
